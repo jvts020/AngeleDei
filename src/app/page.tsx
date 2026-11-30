@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Imagem } from "@/components/ui/Imagem";
+import { imagemPorChave } from "@/lib/dados/imagens";
 
 const TITULO = "AngeleDei · Os Santos Anjos na fé católica";
 const DESCRICAO =
@@ -21,7 +23,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Home provisória: apenas o hero (docs/mockup/Main.dc.html e Mobile.dc.html).
 // As demais seções virão na próxima etapa.
-export default function Home() {
+export default async function Home() {
+  const hero = await imagemPorChave("hero-home");
+
   return (
     <section className="bg-fundo-hero px-5 pb-12 pt-7 text-texto md:px-8 md:pb-[120px] md:pt-24">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:gap-16">
@@ -53,11 +57,21 @@ export default function Home() {
         </div>
 
         <figure className="order-first m-0 flex flex-col gap-3.5 md:order-none md:flex-[1_1_420px]">
-          {/* Placeholder: arte sacra de domínio público (anjo da guarda conduzindo uma criança). */}
-          <div
-            aria-hidden="true"
-            className="aspect-square rounded-[180px_180px_12px_12px] border border-borda bg-superficie-alt md:aspect-[4/5] md:rounded-[220px_220px_12px_12px]"
-          />
+          {hero ? (
+            <Imagem
+              imagem={hero}
+              arco
+              preload
+              sizes="(min-width: 1024px) 560px, (min-width: 768px) 90vw, 100vw"
+              className="aspect-square border border-borda bg-superficie-alt md:aspect-[4/5]"
+            />
+          ) : (
+            // Sem imagem "hero-home" no banco: placeholder no formato do mockup.
+            <div
+              aria-hidden="true"
+              className="aspect-square rounded-[180px_180px_12px_12px] border border-borda bg-superficie-alt md:aspect-[4/5] md:rounded-[220px_220px_12px_12px]"
+            />
+          )}
           <figcaption className="hidden text-center font-serif text-xl italic text-destaque md:block">
             “Aos seus anjos ele mandou que te guardem em todos os teus
             caminhos.” — Sl 91,11
