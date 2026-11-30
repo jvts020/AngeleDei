@@ -30,7 +30,12 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       type="button"
       onClick={() => setTheme(escuro ? "light" : "dark")}
       aria-label={escuro ? "Ativar tema claro" : "Ativar tema escuro"}
-      className={`flex h-11 w-11 items-center justify-center rounded-full text-titulo transition-colors hover:text-destaque ${className}`}
+      // Ícone gira de leve no hover/foco (sol 45°, lua -15°).
+      className={`group flex h-11 w-11 items-center justify-center rounded-full text-titulo transition duration-200 hover:bg-titulo/5 hover:text-destaque active:scale-95 [&>svg]:transition-transform [&>svg]:duration-500 [&>svg]:ease-out ${
+        escuro
+          ? "motion-safe:hover:[&>svg]:rotate-45 motion-safe:focus-visible:[&>svg]:rotate-45"
+          : "motion-safe:hover:[&>svg]:-rotate-[15deg] motion-safe:focus-visible:[&>svg]:-rotate-[15deg]"
+      } ${className}`}
     >
       {escuro ? (
         <svg

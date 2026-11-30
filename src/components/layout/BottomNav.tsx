@@ -29,7 +29,7 @@ export function BottomNav() {
               <Link
                 href={href}
                 aria-current={ativo ? "page" : undefined}
-                className={`flex min-h-11 items-center justify-center py-3 ${
+                className={`flex min-h-11 items-center justify-center py-3 transition duration-150 hover:text-titulo active:scale-95 ${
                   ativo ? "font-semibold text-titulo" : "text-texto-suave"
                 }`}
               >

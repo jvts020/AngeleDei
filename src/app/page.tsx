@@ -44,13 +44,14 @@ export default async function Home() {
           <div className="anim-entrada [--i:4] flex flex-col gap-3.5 md:mt-2 md:flex-row md:flex-wrap">
             <Link
               href="/historias"
-              className="rounded-full bg-dourado px-[22px] py-3.5 text-center text-[15px] font-semibold text-sobre-dourado transition hover:brightness-105 md:px-[26px] md:py-[15px]"
+              // Botão sobe 2px com sombra dourada; volta ao clicar.
+              className="rounded-full bg-dourado px-[22px] py-3.5 text-center text-[15px] font-semibold text-sobre-dourado transition duration-200 ease-out hover:shadow-[0_10px_24px_-10px] hover:shadow-dourado hover:brightness-105 focus-visible:shadow-[0_10px_24px_-10px] focus-visible:shadow-dourado motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5 motion-safe:active:translate-y-0 active:scale-[0.98] md:px-[26px] md:py-[15px]"
             >
               Ler as histórias
             </Link>
             <Link
               href="/catequese"
-              className="hidden rounded-full border border-titulo/30 px-[26px] py-[15px] text-[15px] font-medium text-titulo transition-colors hover:border-destaque hover:text-destaque md:inline-block"
+              className="hidden rounded-full border border-titulo/30 px-[26px] py-[15px] text-[15px] font-medium text-titulo transition duration-200 ease-out hover:border-destaque hover:bg-destaque/5 hover:text-destaque motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5 motion-safe:active:translate-y-0 active:scale-[0.98] md:inline-block"
             >
               Começar a catequese
             </Link>
@@ -59,10 +60,10 @@ export default async function Home() {
 
         {/*
           Sem fade na figura: a imagem é o LCP. No desktop a largura do arco é
-          limitada pela altura da tela (arco 4:5 cabe em 100svh − 22rem), para
+          limitada pela altura da tela (arco 3:4 cabe em 100svh − 22rem), para
           o início da próxima seção aparecer na primeira tela.
         */}
-        <figure className="order-first m-0 flex flex-col gap-3.5 md:order-none md:flex-[1_1_420px] lg:max-w-[max(18rem,calc((100svh_-_22rem)_*_0.8))]">
+        <figure className="order-first m-0 flex flex-col gap-3.5 md:order-none md:flex-[1_1_420px] lg:max-w-[max(18rem,calc((100svh_-_22rem)_*_0.75))]">
           <HeroFigura>
             {hero ? (
               <Imagem
@@ -70,13 +71,13 @@ export default async function Home() {
                 arco
                 prioritaria
                 sizes="(min-width: 1024px) 560px, (min-width: 768px) 90vw, 100vw"
-                className="aspect-square border border-borda bg-superficie-alt md:aspect-[4/5]"
+                className="aspect-[4/5] border border-borda bg-superficie-alt md:aspect-[3/4]"
               />
             ) : (
               // Sem imagem "hero-home" no banco: placeholder no formato do mockup.
               <div
                 aria-hidden="true"
-                className="aspect-square rounded-[180px_180px_12px_12px] border border-borda bg-superficie-alt md:aspect-[4/5] md:rounded-[220px_220px_12px_12px]"
+                className="aspect-[4/5] rounded-[180px_180px_12px_12px] border border-borda bg-superficie-alt md:aspect-[3/4] md:rounded-[220px_220px_12px_12px]"
               />
             )}
           </HeroFigura>

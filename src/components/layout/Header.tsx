@@ -37,7 +37,7 @@ export function Header() {
       <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-5 py-3 lg:px-8 lg:py-[18px]">
         <Link
           href="/"
-          className="flex min-h-11 items-center gap-3 text-titulo"
+          className="group flex min-h-11 items-center gap-3 text-titulo"
         >
           <svg
             aria-hidden="true"
@@ -47,7 +47,7 @@ export function Header() {
             fill="none"
             stroke="currentColor"
             strokeWidth="1.6"
-            className="hidden text-dourado lg:block"
+            className="hidden text-dourado transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:group-focus-visible:scale-110 lg:block"
           >
             <path d="M17 4v26M10 11h14" />
             <path d="M17 11c-6-6-13-5-15 1 5-1 9 1 15 6M17 11c6-6 13-5 15 1-5-1-9 1-15 6" />
@@ -67,8 +67,11 @@ export function Header() {
                     <Link
                       href={href}
                       aria-current={ativo ? "page" : undefined}
-                      className={`inline-flex min-h-11 items-center transition-colors hover:text-destaque ${
-                        ativo ? "text-destaque" : "text-texto"
+                      // Sublinhado que cresce da esquerda (scaleX) no hover/foco.
+                      className={`relative inline-flex min-h-11 items-center transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:bg-destaque after:transition-transform after:duration-300 after:ease-out hover:text-destaque hover:after:scale-x-100 focus-visible:after:scale-x-100 ${
+                        ativo
+                          ? "text-destaque after:scale-x-100"
+                          : "text-texto after:scale-x-0"
                       }`}
                     >
                       {label}
@@ -83,7 +86,7 @@ export function Header() {
 
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center text-titulo lg:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full text-titulo transition duration-200 hover:bg-titulo/5 active:scale-95 lg:hidden"
           aria-label={aberto ? "Fechar menu" : "Abrir menu"}
           aria-expanded={aberto}
           aria-controls="menu-mobile"
@@ -122,7 +125,7 @@ export function Header() {
                     href={href}
                     aria-current={ativo ? "page" : undefined}
                     onClick={() => setAberto(false)}
-                    className={`flex min-h-11 items-center text-[15px] ${
+                    className={`flex min-h-11 items-center text-[15px] transition duration-200 hover:text-destaque motion-safe:hover:translate-x-1 motion-safe:focus-visible:translate-x-1 ${
                       ativo ? "text-destaque" : "text-texto"
                     }`}
                   >
