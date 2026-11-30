@@ -11,7 +11,10 @@ Site católico sobre os Santos Anjos: histórias dos santos com seus anjos da gu
 ## Regras de arquitetura
 - Páginas públicas são Server Components com geração estática/ISR (SEO e preview no WhatsApp são prioridade). Toda página pública exporta `generateMetadata` com title, description e Open Graph.
 - Client Components só onde há interação (formulários, menu mobile, admin).
-- Acesso ao Supabase: `src/lib/supabase/server.ts` (server) e `src/lib/supabase/client.ts` (browser). Nunca expor a service role key no client.
+- Páginas públicas: `src/lib/supabase/public.ts` (sem cookies) dentro de `"use cache"` com `cacheLife`; nunca chamar `cookies()` nelas.
+- Admin e rotas autenticadas: `src/lib/supabase/server.ts` (com cookies). Browser: `src/lib/supabase/client.ts`. Nunca expor a service role key no client.
+- Proxy (`src/proxy.ts`) só roda em `/admin` e `/login`.
+- Projeto usa Next 16 com `cacheComponents: true`.
 - Segurança via RLS no Postgres: leitura pública apenas de `status = 'publicado'`; escrita só para `perfis.papel in ('admin','editor')`.
 - Migrations SQL versionadas em `supabase/migrations/`. Nunca alterar schema só pelo painel.
 - Conteúdo longo (histórias, catequeses) em Markdown no campo `corpo_md`.
