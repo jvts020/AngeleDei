@@ -39,11 +39,14 @@ export function HistoriasDestaque({
                 key={h.id}
                 className="w-[220px] shrink-0 snap-start md:w-auto"
               >
+                {/* O card inteiro (imagem, nome e título) leva à história. */}
                 <Link
                   href={`/historias/${h.slug}`}
-                  className="group flex flex-col gap-2 md:gap-3.5"
+                  className="group flex flex-col gap-2 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-destaque md:gap-3.5"
                 >
-                  <div className="overflow-hidden rounded-xl">
+                  {/* Hover/foco: a imagem sobe 4px, ganha sombra e zoom; a faixa
+                      "Ler história" aparece na base. Só transform e opacity. */}
+                  <div className="relative overflow-hidden rounded-xl transition duration-300 ease-out group-hover:shadow-[0_18px_36px_-14px] group-hover:shadow-noite-escuro/50 group-focus-visible:shadow-[0_18px_36px_-14px] group-focus-visible:shadow-noite-escuro/50 motion-safe:group-hover:-translate-y-1 motion-safe:group-focus-visible:-translate-y-1">
                     {imagem ? (
                       // Capa da história → retrato do santo. Enquadramento no topo:
                       // nessas pinturas os rostos ficam na parte de cima.
@@ -51,14 +54,35 @@ export function HistoriasDestaque({
                         imagem={imagem}
                         posicao="topo"
                         sizes={SIZES_CARD}
-                        className="aspect-[3/4] bg-superficie-alt transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
+                        className="aspect-[3/4] bg-superficie-alt transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.06] motion-safe:group-focus-visible:scale-[1.06]"
                       />
                     ) : (
                       // Sem imagem: bloco mais baixo (4:3) para não ocupar espaço à toa.
                       <div className="flex aspect-[4/3] items-center justify-center bg-superficie-alt text-dourado">
-                        <Cruz className="h-10 w-10" />
+                        <Cruz className="h-10 w-10 transition-transform duration-500 ease-out motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:scale-110" />
                       </div>
                     )}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end bg-linear-to-t from-noite-escuro/75 via-noite-escuro/25 to-transparent px-4 pb-4 pt-16 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                    >
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-rodape-titulo px-3.5 py-1.5 text-sm font-semibold text-noite transition-transform duration-300 ease-out motion-safe:translate-y-2 motion-safe:group-hover:translate-y-0 motion-safe:group-focus-visible:translate-y-0">
+                        Ler história
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="transition-transform duration-300 motion-safe:group-hover:translate-x-0.5"
+                        >
+                          <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                      </span>
+                    </span>
                   </div>
                   {h.santo && (
                     // Uma linha só (truncate) para alinhar os títulos entre os cards;
