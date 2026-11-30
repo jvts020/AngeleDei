@@ -25,10 +25,10 @@ export async function generateMetadata(): Promise<Metadata> {
 // Home provisória: apenas o hero (docs/mockup/Main.dc.html e Mobile.dc.html).
 // As demais seções virão na próxima etapa.
 export default async function Home() {
-  const hero = await imagemPorChave("hero-home");
+  const hero = await imagemPorChave("hero-home2");
 
   return (
-    <section className="overflow-hidden bg-fundo-hero px-5 pb-12 pt-7 text-texto md:px-8 md:pb-[120px] md:pt-24">
+    <section className="overflow-hidden bg-fundo-hero px-5 pb-12 pt-7 text-texto md:px-8 md:pb-24 md:pt-16 lg:pb-20 lg:pt-12">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:gap-16">
         <div className="flex flex-col gap-4 md:flex-[1_1_520px] md:gap-6">
           <span className="anim-entrada [--i:1] text-[11px] uppercase tracking-[2.5px] text-destaque md:text-[13px] md:tracking-[3px]">
@@ -57,13 +57,18 @@ export default async function Home() {
           </div>
         </div>
 
-        <figure className="anim-entrada [--i:0] order-first m-0 flex flex-col gap-3.5 md:order-none md:flex-[1_1_420px]">
+        {/*
+          Sem fade na figura: a imagem é o LCP. No desktop a largura do arco é
+          limitada pela altura da tela (arco 4:5 cabe em 100svh − 22rem), para
+          o início da próxima seção aparecer na primeira tela.
+        */}
+        <figure className="order-first m-0 flex flex-col gap-3.5 md:order-none md:flex-[1_1_420px] lg:max-w-[max(18rem,calc((100svh_-_22rem)_*_0.8))]">
           <HeroFigura>
             {hero ? (
               <Imagem
                 imagem={hero}
                 arco
-                preload
+                prioritaria
                 sizes="(min-width: 1024px) 560px, (min-width: 768px) 90vw, 100vw"
                 className="aspect-square border border-borda bg-superficie-alt md:aspect-[4/5]"
               />
@@ -77,7 +82,8 @@ export default async function Home() {
           </HeroFigura>
           <figcaption className="hidden text-center font-serif text-xl italic text-destaque md:block">
             “Aos seus anjos ele mandou que te guardem em todos os teus
-            caminhos.” — Sl 91,11
+            caminhos.”{" "}
+            <span className="whitespace-nowrap">—&nbsp;Sl 91,11</span>
           </figcaption>
         </figure>
       </div>

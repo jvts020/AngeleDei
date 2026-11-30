@@ -7,8 +7,12 @@ type Props = {
   arco?: boolean;
   /** Padrão: largura total no celular, metade no desktop. */
   sizes?: string;
-  /** Pré-carrega (use só na imagem principal acima da dobra, ex.: hero). */
-  preload?: boolean;
+  /**
+   * Imagem principal acima da dobra (LCP, ex.: hero): carrega já e com
+   * prioridade alta. No Next 16 isso substitui `priority` (obsoleto); a doc
+   * recomenda loading/fetchPriority em vez de `preload` na maioria dos casos.
+   */
+  prioritaria?: boolean;
   /**
    * Classes do container. Sem largura/altura no banco a imagem usa `fill`,
    * então o container precisa de tamanho (ex.: `aspect-[4/5]`).
@@ -23,11 +27,14 @@ export function Imagem({
   imagem,
   arco = false,
   sizes = "(min-width: 768px) 50vw, 100vw",
-  preload = false,
+  prioritaria = false,
   className = "",
 }: Props) {
   const src = urlImagem(imagem.storage_path);
   const temDimensoes = imagem.largura != null && imagem.altura != null;
+  const carregamento = prioritaria
+    ? ({ loading: "eager", fetchPriority: "high" } as const)
+    : {};
   const container = `${arco ? ARCO : ""} ${className}`.trim();
 
   if (temDimensoes) {
@@ -39,7 +46,7 @@ export function Imagem({
           width={imagem.largura!}
           height={imagem.altura!}
           sizes={sizes}
-          preload={preload}
+          {...carregamento}
           className="block h-full w-full object-cover"
         />
       </div>
@@ -53,7 +60,7 @@ export function Imagem({
         alt={imagem.alt}
         fill
         sizes={sizes}
-        preload={preload}
+        {...carregamento}
         className="object-cover"
       />
     </div>
