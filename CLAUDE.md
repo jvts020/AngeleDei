@@ -30,7 +30,7 @@ Site católico sobre os Santos Anjos: histórias dos santos com seus anjos da gu
   | `fundo` | `#fbf9f4` | `#0b1427` | fundo da página, header |
   | `fundo-hero` | `#f7f3ea` | `#0f1a33` | hero |
   | `superficie` | `#ffffff` | `#131f3a` | cards, barra inferior |
-  | `superficie-alt` | `#f3ede0` | `#0f1a33` | placeholders de imagem, arco do hero |
+  | `superficie-alt` | `#f3ede0` | `#121f3d` | placeholders de imagem, arco do hero |
   | `titulo` | `#0f1a33` | `#f7f3ea` | títulos, logo |
   | `texto` | `#1c2233` | `#e8ebf2` | texto corrido |
   | `texto-suave` | `#4a5168` | `#c9cfdd` | subtítulos, itens inativos |

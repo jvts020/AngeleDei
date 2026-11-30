@@ -6,7 +6,7 @@ export function FestasCalendario({ festas }: { festas: FestaProxima[] }) {
   return (
     <section
       aria-labelledby="festas-titulo"
-      className="flex flex-col gap-3.5 rounded-[14px] bg-noite p-6 text-rodape-titulo md:flex-[1_1_520px] md:rounded-2xl md:p-11"
+      className="flex flex-col gap-3.5 rounded-[14px] bg-noite p-6 text-rodape-titulo dark:border dark:border-borda dark:border-t-2 dark:border-t-dourado md:flex-[1_1_520px] md:rounded-2xl md:p-11"
     >
       <p className="text-[11px] font-semibold uppercase tracking-[2px] text-noite-destaque md:text-[13px] md:tracking-[3px]">
         Calendário litúrgico
