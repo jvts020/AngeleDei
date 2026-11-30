@@ -1,8 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CatequeseLista } from "@/components/home/CatequeseLista";
+import { CorosFaixa } from "@/components/home/CorosFaixa";
+import { FestasCalendario } from "@/components/home/FestasCalendario";
 import { HeroFigura } from "@/components/home/HeroFigura";
+import { HistoriasDestaque } from "@/components/home/HistoriasDestaque";
+import { NewsletterForm } from "@/components/home/NewsletterForm";
 import { OracaoDoDia } from "@/components/home/OracaoDoDia";
+import { CONTAINER, ESPACO_SECAO } from "@/components/home/Secao";
 import { Imagem } from "@/components/ui/Imagem";
+import { catequesesLista } from "@/lib/dados/catequeses";
+import { corosPorHierarquia } from "@/lib/dados/coros";
+import { proximasFestas } from "@/lib/dados/festas";
+import { historiasDestaque } from "@/lib/dados/historias";
 import { imagemPorChave } from "@/lib/dados/imagens";
 import { oracaoDoDia } from "@/lib/dados/oracoes";
 
@@ -24,13 +34,19 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-// Home (docs/mockup/Main.dc.html e Mobile.dc.html): hero + oração do dia.
-// As demais seções virão nas próximas etapas.
+// Home (docs/mockup/Main.dc.html e Mobile.dc.html).
+// Ordem: Hero → Oração do Dia → Histórias → Catequese → Coros → Festas + Newsletter.
+// Cada seção some se a consulta vier vazia.
 export default async function Home() {
-  const [hero, oracao] = await Promise.all([
-    imagemPorChave("hero-home2"),
-    oracaoDoDia(),
-  ]);
+  const [hero, oracao, historias, licoes, hierarquias, festas] =
+    await Promise.all([
+      imagemPorChave("hero-home2"),
+      oracaoDoDia(),
+      historiasDestaque(4),
+      catequesesLista(),
+      corosPorHierarquia(),
+      proximasFestas(),
+    ]);
 
   return (
     <>
@@ -96,6 +112,24 @@ export default async function Home() {
         </div>
       </section>
       {oracao && <OracaoDoDia oracao={oracao} />}
+      {/* Histórias e Catequese dividem o mesmo fundo: o espaço entre elas é o gap. */}
+      {(historias.length > 0 || licoes.length > 0) && (
+        <div className={`${ESPACO_SECAO} flex flex-col gap-[72px] md:gap-28`}>
+          {historias.length > 0 && <HistoriasDestaque historias={historias} />}
+          {licoes.length > 0 && <CatequeseLista licoes={licoes} />}
+        </div>
+      )}
+      {hierarquias.length > 0 && <CorosFaixa hierarquias={hierarquias} />}
+
+      {/* Festas + Newsletter: lado a lado no desktop, empilhados no celular. */}
+      <section aria-label="Festas e newsletter" className={ESPACO_SECAO}>
+        <div
+          className={`${CONTAINER} flex flex-col gap-5 md:flex-row md:flex-wrap md:gap-7`}
+        >
+          {festas.length > 0 && <FestasCalendario festas={festas} />}
+          <NewsletterForm />
+        </div>
+      </section>
     </>
   );
 }

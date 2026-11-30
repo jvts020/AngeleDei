@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import { createClient } from "@/lib/supabase/public";
+import { hojeSaoPaulo, numeroDoDia } from "./tempo";
 
 export type Oracao = {
   id: number;
@@ -8,22 +9,6 @@ export type Oracao = {
   texto: string;
   origem: string | null;
 };
-
-const DIA_MS = 24 * 60 * 60 * 1000;
-
-// Número de dias desde 1970-01-01 no fuso de São Paulo (vira à meia-noite local).
-function diaAtualSaoPaulo(agora: Date): number {
-  const [ano, mes, dia] = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Sao_Paulo",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  })
-    .format(agora)
-    .split("-")
-    .map(Number);
-  return Math.floor(Date.UTC(ano, mes - 1, dia) / DIA_MS);
-}
 
 /**
  * Oração do dia: alterna entre as orações publicadas, na ordem do campo
@@ -48,5 +33,5 @@ export async function oracaoDoDia(): Promise<Oracao | null> {
   }
   if (!data || data.length === 0) return null;
 
-  return data[diaAtualSaoPaulo(new Date()) % data.length];
+  return data[numeroDoDia(hojeSaoPaulo()) % data.length];
 }
