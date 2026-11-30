@@ -21,6 +21,7 @@ Site católico sobre os Santos Anjos: histórias dos santos com seus anjos da gu
 - Rotas: `/`, `/historias`, `/historias/[slug]`, `/catequese`, `/catequese/[slug]`, `/coros`, `/oracoes`, `/calendario`, `/sobre`, `/admin/*`.
 
 ## Identidade visual (do mockup aprovado)
+- Referência visual: docs/mockup/*.dc.html — seguir estrutura, textos e espaçamentos; placeholders [..] viram conteúdo do banco.
 - Cores: noite `#0f1a33`, noite-escuro `#0b1427`, dourado `#c9a24a`, dourado-claro `#d9bb6e`, dourado-texto `#8a6a1f`, marfim `#f7f3ea`, areia `#ece4d2`, borda `#e4dccb`, texto `#1c2233`, texto-suave `#4a5168`.
 - Fontes: Cormorant Garamond (títulos, citações, corpo das histórias) e Inter (UI e texto corrido), via `next/font/google`.
 - Botões em pílula (`rounded-full`), cards com `rounded-xl` e borda fina, imagens de destaque com topo em arco.

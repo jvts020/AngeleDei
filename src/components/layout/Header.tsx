@@ -32,30 +32,32 @@ export function Header() {
   }, [aberto]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-borda bg-marfim/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-6">
+    <header className="bg-noite text-marfim">
+      <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-5 py-3 lg:px-8 lg:py-[18px]">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center gap-2 font-serif text-2xl font-semibold tracking-wide text-noite"
+          className="flex min-h-11 items-center gap-3 text-marfim hover:text-marfim"
         >
           <svg
             aria-hidden="true"
-            viewBox="0 0 24 24"
-            className="h-6 w-6 text-dourado"
+            width="34"
+            height="34"
+            viewBox="0 0 34 34"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            strokeWidth="1.6"
+            className="hidden text-dourado lg:block"
           >
-            <ellipse cx="12" cy="5" rx="5" ry="1.8" />
-            <path d="M12 9v12M8.5 13h7" />
+            <path d="M17 4v26M10 11h14" />
+            <path d="M17 11c-6-6-13-5-15 1 5-1 9 1 15 6M17 11c6-6 13-5 15 1-5-1-9 1-15 6" />
           </svg>
-          AngeleDei
+          <span className="font-serif text-[22px] font-semibold lg:text-[26px] lg:tracking-[0.5px]">
+            AngeleDei
+          </span>
         </Link>
 
-        <nav aria-label="Principal" className="hidden md:block">
-          <ul className="flex items-center gap-1">
+        <nav aria-label="Principal" className="hidden lg:block">
+          <ul className="flex flex-wrap gap-7 text-[15px]">
             {LINKS.map(({ href, label }) => {
               const ativo = isAtivo(pathname, href);
               return (
@@ -63,8 +65,8 @@ export function Header() {
                   <Link
                     href={href}
                     aria-current={ativo ? "page" : undefined}
-                    className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium transition-colors hover:text-dourado-texto ${
-                      ativo ? "text-dourado-texto" : "text-texto-suave"
+                    className={`inline-flex min-h-11 items-center transition-colors hover:text-dourado-claro ${
+                      ativo ? "text-dourado-claro" : "text-marfim"
                     }`}
                   >
                     {label}
@@ -77,7 +79,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-noite transition-colors hover:bg-areia md:hidden"
+          className="flex h-11 w-11 items-center justify-center text-marfim lg:hidden"
           aria-label={aberto ? "Fechar menu" : "Abrir menu"}
           aria-expanded={aberto}
           aria-controls="menu-mobile"
@@ -85,12 +87,12 @@ export function Header() {
         >
           <svg
             aria-hidden="true"
+            width="22"
+            height="22"
             viewBox="0 0 24 24"
-            className="h-6 w-6"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
+            strokeWidth="2"
           >
             {aberto ? (
               <path d="M6 6l12 12M18 6L6 18" />
@@ -105,19 +107,22 @@ export function Header() {
         id="menu-mobile"
         aria-label="Principal (celular)"
         hidden={!aberto}
-        className="border-t border-borda bg-marfim md:hidden"
+        className="border-t border-[#2c3a5e] lg:hidden"
       >
-        <ul className="mx-auto flex max-w-6xl flex-col px-4 py-2">
+        <ul className="mx-auto flex max-w-[1240px] flex-col px-5 py-2">
           {LINKS.map(({ href, label }) => {
             const ativo = isAtivo(pathname, href);
             return (
-              <li key={href} className="border-b border-borda/60 last:border-0">
+              <li
+                key={href}
+                className="border-b border-[#2c3a5e] last:border-0"
+              >
                 <Link
                   href={href}
                   aria-current={ativo ? "page" : undefined}
                   onClick={() => setAberto(false)}
-                  className={`flex min-h-11 items-center text-base font-medium ${
-                    ativo ? "text-dourado-texto" : "text-texto"
+                  className={`flex min-h-11 items-center text-[15px] ${
+                    ativo ? "text-dourado-claro" : "text-marfim"
                   }`}
                 >
                   {label}

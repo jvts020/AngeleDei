@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const TITULO = "AngeleDei · Os Santos Anjos na fé católica";
 const DESCRICAO =
-  "Histórias dos santos com seus anjos da guarda, catequese sobre os nove coros e orações aos Santos Anjos.";
+  "Histórias dos santos com seus anjos da guarda, catequeses fiéis ao Magistério e orações para viver na companhia dos Santos Anjos.";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -19,43 +19,50 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-// Home provisória: apenas o hero. As demais seções virão na próxima etapa.
+// Home provisória: apenas o hero (docs/mockup/Main.dc.html e Mobile.dc.html).
+// As demais seções virão na próxima etapa.
 export default function Home() {
   return (
-    <section className="relative overflow-hidden bg-noite text-marfim">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-10 h-[34rem] w-[22rem] -translate-x-1/2 rounded-t-full border border-dourado/25 md:h-[40rem] md:w-[28rem]"
-      />
-      <div className="relative mx-auto flex max-w-3xl flex-col items-center px-4 py-24 text-center md:py-32">
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-dourado-claro">
-          Os Santos Anjos na fé católica
-        </p>
-        <h1 className="mt-6 font-serif text-5xl font-semibold leading-tight md:text-7xl">
-          Ao seu lado,{" "}
-          <em className="font-medium text-dourado-claro">
-            desde o primeiro dia.
-          </em>
-        </h1>
-        <p className="mt-6 max-w-xl text-base leading-relaxed text-marfim/80 md:text-lg">
-          Conheça os anjos que Deus colocou junto de cada pessoa: as histórias
-          dos santos com seus anjos da guarda, a doutrina da Igreja e as orações
-          para rezar com eles.
-        </p>
-        <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <Link
-            href="/historias"
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-dourado px-7 text-sm font-semibold text-noite-escuro transition-colors hover:bg-dourado-claro"
-          >
-            Ler as histórias
-          </Link>
-          <Link
-            href="/catequese"
-            className="inline-flex min-h-12 items-center justify-center rounded-full border border-marfim/40 px-7 text-sm font-semibold text-marfim transition-colors hover:border-dourado-claro hover:text-dourado-claro"
-          >
-            Conhecer a catequese
-          </Link>
+    <section className="bg-noite px-5 pb-12 pt-7 text-marfim md:px-8 md:pb-[120px] md:pt-24">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:gap-16">
+        <div className="flex flex-col gap-4 md:flex-[1_1_520px] md:gap-6">
+          <span className="text-[11px] uppercase tracking-[2.5px] text-dourado-claro md:text-[13px] md:tracking-[3px]">
+            A fé católica sobre os anjos
+          </span>
+          <h1 className="m-0 font-serif text-[42px] font-semibold leading-[1.05] md:text-[56px] lg:text-[72px] lg:leading-[1.02]">
+            Ao seu lado, desde o primeiro dia.
+          </h1>
+          <p className="m-0 hidden max-w-[560px] text-[19px] leading-[1.6] text-[#c9cfdd] md:block">
+            Histórias dos santos com seus anjos da guarda, catequeses fiéis ao
+            Magistério e orações para viver na companhia dos Santos Anjos.
+          </p>
+          <div className="flex flex-col gap-3.5 md:mt-2 md:flex-row md:flex-wrap">
+            <Link
+              href="/historias"
+              className="rounded-full bg-dourado px-[22px] py-3.5 text-center text-[15px] font-semibold text-noite transition-colors hover:bg-dourado-claro md:px-[26px] md:py-[15px]"
+            >
+              Ler as histórias
+            </Link>
+            <Link
+              href="/catequese"
+              className="hidden rounded-full border border-[#5a6684] px-[26px] py-[15px] text-[15px] font-medium text-marfim transition-colors hover:border-dourado-claro hover:text-dourado-claro md:inline-block"
+            >
+              Começar a catequese
+            </Link>
+          </div>
         </div>
+
+        <figure className="order-first m-0 flex flex-col gap-3.5 md:order-none md:flex-[1_1_420px]">
+          {/* Placeholder: arte sacra de domínio público (anjo da guarda conduzindo uma criança). */}
+          <div
+            aria-hidden="true"
+            className="aspect-square rounded-[180px_180px_12px_12px] border border-[#34436a] bg-[#1b2848] md:aspect-[4/5] md:rounded-[220px_220px_12px_12px]"
+          />
+          <figcaption className="hidden text-center font-serif text-xl italic text-dourado-claro md:block">
+            “Aos seus anjos ele mandou que te guardem em todos os teus
+            caminhos.” — Sl 91,11
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Catequese — Os nove coros</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f3ea}
+a{color:#0f1a33;text-decoration:none}a:hover{color:#8a6a1f}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1c2233; background: #f7f3ea">
+
+<header style="background: #0f1a33">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: #f7f3ea">Santos Anjos</a>
+<nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px">
+<a href="Historia.dc.html" style="color: #f7f3ea">Histórias</a>
+<a href="#" style="color: #d9bb6e">Catequese</a>
+<a href="#" style="color: #f7f3ea">Orações</a>
+<a href="#" style="color: #f7f3ea">Sobre</a>
+</nav>
+</div>
+</header>
+
+<section style="background: #0f1a33; color: #f7f3ea; padding: 56px 32px 72px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #d9bb6e">Catequese · Lição 2 de 6</span>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 64px; line-height: 1.04">Os nove coros angélicos</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #c9cfdd; max-width: 720px">A Tradição da Igreja, a partir de Pseudo-Dionísio e São Tomás de Aquino, organiza os anjos em três hierarquias de três coros cada.</p>
+<div role="progressbar" aria-label="Progresso da catequese" aria-valuenow="2" aria-valuemin="0" aria-valuemax="6" style="margin-top: 12px; height: 6px; max-width: 420px; background: #2c3a5e; border-radius: 999px"><div style="width: 33%; height: 6px; background: #c9a24a; border-radius: 999px"></div></div>
+</div>
+</section>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: start">
+<nav aria-label="Lições" style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 4px; font-size: 15px">
+<strong style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #8a6a1f; padding-bottom: 10px">Lições</strong>
+<sc-for list="{{lessons}}" as="l" hint-placeholder-count="6">
+<a href="#" style="display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 10px; background: {{l.bg}}; color: {{l.fg}}"><span style="font-family: 'Cormorant Garamond', serif; font-size: 20px; color: #c9a24a; min-width: 26px">{{l.n}}</span>{{l.title}}</a>
+</sc-for>
+</nav>
+
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
+<sc-for list="{{spheres}}" as="h" hint-placeholder-count="3">
+<section style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 36px; color: #0f1a33">{{h.title}}</h2>
+<span style="font-size: 14px; color: #6b7088">{{h.sub}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<sc-for list="{{h.choirs}}" as="c" hint-placeholder-count="3">
+<div style="background: #ffffff; border: 1px solid #e4dccb; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="width: 44px; height: 44px; border-radius: 999px; background: #0f1a33; color: #d9bb6e; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 20px">{{c.n}}</span>
+<strong style="font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #0f1a33">{{c.name}}</strong>
+<span style="font-size: 14px; line-height: 1.5; color: #5a6178">[Missão e referências bíblicas]</span>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+
+<div style="background: #ece4d2; border-radius: 14px; padding: 28px 32px; display: flex; flex-direction: column; gap: 8px">
+<strong style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #8a6a1f">O que diz o Catecismo</strong>
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 21px; line-height: 1.55">[Trecho do CIC §328–330, com link para o texto oficial no vatican.va]</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid #e4dccb; padding-top: 28px">
+<a href="#" style="padding: 14px 0; font-weight: 600">← 01 · O que são os anjos</a>
+<a href="#" style="background: #0f1a33; color: #f7f3ea; padding: 14px 24px; border-radius: 999px; font-weight: 600">03 · Os três arcanjos →</a>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = ['O que são os anjos', 'Os nove coros', 'Os três arcanjos', 'O anjo da guarda', 'A queda dos anjos', 'Viver com os anjos'];
+    return {
+      lessons: t.map((title, i) => ({ n: String(i + 1).padStart(2, '0'), title, bg: i === 1 ? '#0f1a33' : 'transparent', fg: i === 1 ? '#f7f3ea' : '#1c2233' })),
+      spheres: [
+        { title: 'Primeira hierarquia', sub: 'Contemplam a Deus face a face', choirs: [{ n: '1', name: 'Serafins' }, { n: '2', name: 'Querubins' }, { n: '3', name: 'Tronos' }] },
+        { title: 'Segunda hierarquia', sub: 'Governam a ordem da criação', choirs: [{ n: '4', name: 'Dominações' }, { n: '5', name: 'Virtudes' }, { n: '6', name: 'Potestades' }] },
+        { title: 'Terceira hierarquia', sub: 'Servem diretamente os homens', choirs: [{ n: '7', name: 'Principados' }, { n: '8', name: 'Arcanjos' }, { n: '9', name: 'Anjos' }] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
