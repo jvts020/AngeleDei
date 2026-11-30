@@ -10,6 +10,7 @@ import {
   PASTAS,
   QUALIDADE,
 } from "@/lib/imagens-config";
+import { slugify } from "@/lib/slug";
 import { createClient } from "@/lib/supabase/client";
 import { BOTAO_PRIMARIO, CAMPO } from "../estilos";
 
@@ -24,16 +25,7 @@ const ETAPAS = [
 
 /** "São Miguel (1).JPG" → "sao-miguel-1" */
 function slugDoArquivo(nome: string): string {
-  const base = nome.replace(/\.[^.]+$/, "");
-  const slug = base
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 50)
-    .replace(/-+$/g, "");
-  return slug || "imagem";
+  return slugify(nome.replace(/\.[^.]+$/, ""), 50) || "imagem";
 }
 
 /** 6 caracteres hexadecimais aleatórios, ex.: "3f9a1c". */
