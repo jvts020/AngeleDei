@@ -18,6 +18,8 @@ type Props = {
    * então o container precisa de tamanho (ex.: `aspect-[4/5]`).
    */
   className?: string;
+  /** Enquadramento no corte (object-position). "topo" preserva rostos em retratos. */
+  posicao?: "centro" | "topo";
 };
 
 const ARCO =
@@ -29,7 +31,9 @@ export function Imagem({
   sizes = "(min-width: 768px) 50vw, 100vw",
   prioritaria = false,
   className = "",
+  posicao = "centro",
 }: Props) {
+  const enquadramento = posicao === "topo" ? "object-top" : "object-center";
   const src = urlImagem(imagem.storage_path);
   const temDimensoes = imagem.largura != null && imagem.altura != null;
   const carregamento = prioritaria
@@ -47,7 +51,7 @@ export function Imagem({
           height={imagem.altura!}
           sizes={sizes}
           {...carregamento}
-          className="block h-full w-full object-cover"
+          className={`block h-full w-full object-cover ${enquadramento}`}
         />
       </div>
     );
@@ -61,7 +65,7 @@ export function Imagem({
         fill
         sizes={sizes}
         {...carregamento}
-        className="object-cover"
+        className={`object-cover ${enquadramento}`}
       />
     </div>
   );
