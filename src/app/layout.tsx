@@ -50,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem={false}
         >
           <Header />
-          <main id="conteudo" className="flex flex-1 flex-col">
+          <main id="conteudo" className="flex flex-1 flex-col bg-fundo">
             {children}
           </main>
           <Footer />

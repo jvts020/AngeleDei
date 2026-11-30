@@ -1,0 +1,86 @@
+import Link from "next/link";
+import type { Oracao } from "@/lib/dados/oracoes";
+import { CopiarOracao } from "./CopiarOracao";
+
+// Seção "Oração do dia" em estilo de missal: faixa de largura total,
+// conteúdo centralizado e ornamento de fio dourado com cruz.
+export function OracaoDoDia({ oracao }: { oracao: Oracao }) {
+  const textoParaCopiar = [
+    oracao.titulo,
+    "",
+    oracao.texto,
+    ...(oracao.origem ? ["", `— ${oracao.origem}`] : []),
+  ].join("\n");
+
+  return (
+    <section
+      aria-labelledby="oracao-do-dia"
+      className="border-y border-borda bg-superficie-alt px-5 py-16 md:px-8 md:py-24"
+    >
+      <div className="mx-auto max-w-[680px] text-center">
+        <div
+          aria-hidden="true"
+          className="flex items-center justify-center gap-3 text-dourado"
+        >
+          <span className="h-px w-12 bg-dourado" />
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          >
+            <path d="M8 1.5v13M4 5.5h8" />
+          </svg>
+          <span className="h-px w-12 bg-dourado" />
+        </div>
+
+        <p className="mt-6 text-xs font-semibold uppercase tracking-[3px] text-destaque">
+          Oração do dia
+        </p>
+        <h2
+          id="oracao-do-dia"
+          className="mt-3 font-serif text-[26px] font-semibold leading-tight text-titulo md:text-[32px]"
+        >
+          {oracao.titulo}
+        </h2>
+
+        <p className="mt-6 whitespace-pre-line font-serif text-[19px] leading-relaxed text-texto md:text-[22px]">
+          {oracao.texto}
+        </p>
+
+        {oracao.origem && (
+          <p className="mt-4 font-serif text-[15px] italic text-texto-suave">
+            — {oracao.origem}
+          </p>
+        )}
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-1 md:gap-2">
+          <CopiarOracao texto={textoParaCopiar} />
+          <Link
+            href="/oracoes"
+            className="group inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm md:px-4 font-medium text-texto-suave transition duration-200 hover:bg-titulo/5 hover:text-destaque"
+          >
+            Ver todas as orações
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
