@@ -27,9 +27,34 @@ export async function proxy(request: NextRequest) {
 
   // Não insira código entre createServerClient e getClaims():
   // isso renova o token de sessão quando necessário.
-  await supabase.auth.getClaims();
+  const { data } = await supabase.auth.getClaims();
+  const logado = Boolean(data?.claims);
+
+  // Redirecionamentos rápidos (HTTP 307, antes de renderizar). A checagem
+  // definitiva de sessão e papel continua no layout do /admin.
+  const { pathname } = request.nextUrl;
+  if (!logado && pathname.startsWith("/admin")) {
+    return redirecionar(request, "/login", supabaseResponse);
+  }
+  if (logado && pathname === "/login") {
+    return redirecionar(request, "/admin", supabaseResponse);
+  }
 
   return supabaseResponse;
+}
+
+// Redirect que preserva os cookies de sessão renovados acima.
+function redirecionar(
+  request: NextRequest,
+  destino: string,
+  origem: NextResponse,
+) {
+  const url = request.nextUrl.clone();
+  url.pathname = destino;
+  url.search = "";
+  const resposta = NextResponse.redirect(url);
+  origem.cookies.getAll().forEach((c) => resposta.cookies.set(c));
+  return resposta;
 }
 
 export const config = {
