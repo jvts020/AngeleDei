@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { ThemeProvider } from "next-themes";
-import { BottomNav } from "@/components/layout/BottomNav";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
 import "./globals.css";
 
 // next/font combina pesos x estilos: o itálico vem nos mesmos pesos.
@@ -46,21 +43,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       {/* suppressHydrationWarning: extensões do navegador (ex.: ColorZilla,
           cz-shortcut-listen) injetam atributos no <body> antes da hidratação.
           Vale só para os atributos do próprio <body>, não para os filhos. */}
-      <body
-        suppressHydrationWarning
-        className="flex min-h-full flex-col pb-[calc(2.8125rem+env(safe-area-inset-bottom))] md:pb-0"
-      >
+      <body suppressHydrationWarning className="flex min-h-full flex-col">
         <ThemeProvider
           attribute="data-theme"
           defaultTheme="light"
           enableSystem={false}
         >
-          <Header />
-          <main id="conteudo" className="flex flex-1 flex-col bg-fundo">
-            {children}
-          </main>
-          <Footer />
-          <BottomNav />
+          {/* Header/Footer/BottomNav ficam em (site)/layout.tsx. */}
+          {children}
         </ThemeProvider>
       </body>
     </html>

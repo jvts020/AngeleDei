@@ -61,6 +61,11 @@
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
+/* Âncoras não ficam sob o header fixo: altura do header compacto (60px + borda). */
+html {
+  scroll-padding-top: 61px;
+}
+
 body {
   background-color: var(--fundo);
   color: var(--texto);
