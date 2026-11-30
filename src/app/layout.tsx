@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
+import { ThemeProvider } from "next-themes";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -39,15 +40,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
+      suppressHydrationWarning
       className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col pb-[calc(2.8125rem+env(safe-area-inset-bottom))] md:pb-0">
-        <Header />
-        <main id="conteudo" className="flex flex-1 flex-col">
-          {children}
-        </main>
-        <Footer />
-        <BottomNav />
+        <ThemeProvider
+          attribute="data-theme"
+          defaultTheme="light"
+          enableSystem={false}
+        >
+          <Header />
+          <main id="conteudo" className="flex flex-1 flex-col">
+            {children}
+          </main>
+          <Footer />
+          <BottomNav />
+        </ThemeProvider>
       </body>
     </html>
   );

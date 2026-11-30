@@ -1,23 +1,65 @@
 @import "tailwindcss";
 
+/* Variante dark: segue o atributo data-theme (next-themes), não o sistema. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Tokens semânticos. Componentes usam apenas estes nomes, nunca hex. */
+:root {
+  --fundo: #fbf9f4;
+  --fundo-hero: #f7f3ea;
+  --superficie: #ffffff;
+  --superficie-alt: #f3ede0;
+  --titulo: #0f1a33;
+  --texto: #1c2233;
+  --texto-suave: #4a5168;
+  /* #8a6a1f escurecido para passar AA (4,5:1) também sobre superficie-alt. */
+  --destaque: #85651a;
+  --borda: #e4dccb;
+  --dourado: #c9a24a;
+  --sobre-dourado: #0f1a33;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --fundo: #0b1427;
+  --fundo-hero: #0f1a33;
+  --superficie: #131f3a;
+  --superficie-alt: #0f1a33;
+  --titulo: #f7f3ea;
+  --texto: #e8ebf2;
+  --texto-suave: #c9cfdd;
+  --destaque: #d9bb6e;
+  --borda: #2c3a5e;
+  --dourado: #c9a24a;
+  --sobre-dourado: #0f1a33;
+  color-scheme: dark;
+}
+
 @theme inline {
+  --color-fundo: var(--fundo);
+  --color-fundo-hero: var(--fundo-hero);
+  --color-superficie: var(--superficie);
+  --color-superficie-alt: var(--superficie-alt);
+  --color-titulo: var(--titulo);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-destaque: var(--destaque);
+  --color-borda: var(--borda);
+  --color-dourado: var(--dourado);
+  --color-sobre-dourado: var(--sobre-dourado);
+
+  /* Fixos nos dois temas (rodapé sempre escuro). */
   --color-noite: #0f1a33;
   --color-noite-escuro: #0b1427;
-  --color-dourado: #c9a24a;
-  --color-dourado-claro: #d9bb6e;
-  --color-dourado-texto: #8a6a1f;
-  --color-marfim: #f7f3ea;
-  --color-areia: #ece4d2;
-  --color-borda: #e4dccb;
-  --color-texto: #1c2233;
-  --color-texto-suave: #4a5168;
+  --color-rodape-titulo: #f7f3ea;
+  --color-rodape-texto: #aab2c7;
 
   --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
 body {
-  background-color: var(--color-marfim);
-  color: var(--color-texto);
+  background-color: var(--fundo);
+  color: var(--texto);
   font-family: var(--font-sans);
 }

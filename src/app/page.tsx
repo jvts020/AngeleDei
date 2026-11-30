@@ -23,29 +23,29 @@ export async function generateMetadata(): Promise<Metadata> {
 // As demais seções virão na próxima etapa.
 export default function Home() {
   return (
-    <section className="bg-noite px-5 pb-12 pt-7 text-marfim md:px-8 md:pb-[120px] md:pt-24">
+    <section className="bg-fundo-hero px-5 pb-12 pt-7 text-texto md:px-8 md:pb-[120px] md:pt-24">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:gap-16">
         <div className="flex flex-col gap-4 md:flex-[1_1_520px] md:gap-6">
-          <span className="text-[11px] uppercase tracking-[2.5px] text-dourado-claro md:text-[13px] md:tracking-[3px]">
+          <span className="text-[11px] uppercase tracking-[2.5px] text-destaque md:text-[13px] md:tracking-[3px]">
             A fé católica sobre os anjos
           </span>
-          <h1 className="m-0 font-serif text-[42px] font-semibold leading-[1.05] md:text-[56px] lg:text-[72px] lg:leading-[1.02]">
+          <h1 className="m-0 font-serif text-[42px] font-semibold text-titulo leading-[1.05] md:text-[56px] lg:text-[72px] lg:leading-[1.02]">
             Ao seu lado, desde o primeiro dia.
           </h1>
-          <p className="m-0 hidden max-w-[560px] text-[19px] leading-[1.6] text-[#c9cfdd] md:block">
+          <p className="m-0 hidden max-w-[560px] text-[19px] leading-[1.6] text-texto-suave md:block">
             Histórias dos santos com seus anjos da guarda, catequeses fiéis ao
             Magistério e orações para viver na companhia dos Santos Anjos.
           </p>
           <div className="flex flex-col gap-3.5 md:mt-2 md:flex-row md:flex-wrap">
             <Link
               href="/historias"
-              className="rounded-full bg-dourado px-[22px] py-3.5 text-center text-[15px] font-semibold text-noite transition-colors hover:bg-dourado-claro md:px-[26px] md:py-[15px]"
+              className="rounded-full bg-dourado px-[22px] py-3.5 text-center text-[15px] font-semibold text-sobre-dourado transition hover:brightness-105 md:px-[26px] md:py-[15px]"
             >
               Ler as histórias
             </Link>
             <Link
               href="/catequese"
-              className="hidden rounded-full border border-[#5a6684] px-[26px] py-[15px] text-[15px] font-medium text-marfim transition-colors hover:border-dourado-claro hover:text-dourado-claro md:inline-block"
+              className="hidden rounded-full border border-titulo/30 px-[26px] py-[15px] text-[15px] font-medium text-titulo transition-colors hover:border-destaque hover:text-destaque md:inline-block"
             >
               Começar a catequese
             </Link>
@@ -56,9 +56,9 @@ export default function Home() {
           {/* Placeholder: arte sacra de domínio público (anjo da guarda conduzindo uma criança). */}
           <div
             aria-hidden="true"
-            className="aspect-square rounded-[180px_180px_12px_12px] border border-[#34436a] bg-[#1b2848] md:aspect-[4/5] md:rounded-[220px_220px_12px_12px]"
+            className="aspect-square rounded-[180px_180px_12px_12px] border border-borda bg-superficie-alt md:aspect-[4/5] md:rounded-[220px_220px_12px_12px]"
           />
-          <figcaption className="hidden text-center font-serif text-xl italic text-dourado-claro md:block">
+          <figcaption className="hidden text-center font-serif text-xl italic text-destaque md:block">
             “Aos seus anjos ele mandou que te guardem em todos os teus
             caminhos.” — Sl 91,11
           </figcaption>

@@ -16,7 +16,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Atalhos"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-borda bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-borda bg-superficie pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       <ul className="grid grid-cols-4 text-center text-[11px]">
         {ITENS.map(({ href, label }) => {
@@ -30,7 +30,7 @@ export function BottomNav() {
                 href={href}
                 aria-current={ativo ? "page" : undefined}
                 className={`flex min-h-11 items-center justify-center py-3 ${
-                  ativo ? "font-semibold text-noite" : "text-[#5a6178]"
+                  ativo ? "font-semibold text-titulo" : "text-texto-suave"
                 }`}
               >
                 {label}
