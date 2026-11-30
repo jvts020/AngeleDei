@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HeroFigura } from "@/components/home/HeroFigura";
 import { Imagem } from "@/components/ui/Imagem";
 import { imagemPorChave } from "@/lib/dados/imagens";
 
@@ -27,20 +28,20 @@ export default async function Home() {
   const hero = await imagemPorChave("hero-home");
 
   return (
-    <section className="bg-fundo-hero px-5 pb-12 pt-7 text-texto md:px-8 md:pb-[120px] md:pt-24">
+    <section className="overflow-hidden bg-fundo-hero px-5 pb-12 pt-7 text-texto md:px-8 md:pb-[120px] md:pt-24">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:gap-16">
         <div className="flex flex-col gap-4 md:flex-[1_1_520px] md:gap-6">
-          <span className="text-[11px] uppercase tracking-[2.5px] text-destaque md:text-[13px] md:tracking-[3px]">
+          <span className="anim-entrada [--i:1] text-[11px] uppercase tracking-[2.5px] text-destaque md:text-[13px] md:tracking-[3px]">
             A fé católica sobre os anjos
           </span>
-          <h1 className="m-0 font-serif text-[42px] font-semibold text-titulo leading-[1.05] md:text-[56px] lg:text-[72px] lg:leading-[1.02]">
+          <h1 className="anim-entrada [--i:2] m-0 font-serif text-[42px] font-semibold text-titulo leading-[1.05] md:text-[56px] lg:text-[72px] lg:leading-[1.02]">
             Ao seu lado, desde o primeiro dia.
           </h1>
-          <p className="m-0 hidden max-w-[560px] text-[19px] leading-[1.6] text-texto-suave md:block">
+          <p className="anim-entrada [--i:3] m-0 hidden max-w-[560px] text-[19px] leading-[1.6] text-texto-suave md:block">
             Histórias dos santos com seus anjos da guarda, catequeses fiéis ao
             Magistério e orações para viver na companhia dos Santos Anjos.
           </p>
-          <div className="flex flex-col gap-3.5 md:mt-2 md:flex-row md:flex-wrap">
+          <div className="anim-entrada [--i:4] flex flex-col gap-3.5 md:mt-2 md:flex-row md:flex-wrap">
             <Link
               href="/historias"
               className="rounded-full bg-dourado px-[22px] py-3.5 text-center text-[15px] font-semibold text-sobre-dourado transition hover:brightness-105 md:px-[26px] md:py-[15px]"
@@ -56,22 +57,24 @@ export default async function Home() {
           </div>
         </div>
 
-        <figure className="order-first m-0 flex flex-col gap-3.5 md:order-none md:flex-[1_1_420px]">
-          {hero ? (
-            <Imagem
-              imagem={hero}
-              arco
-              preload
-              sizes="(min-width: 1024px) 560px, (min-width: 768px) 90vw, 100vw"
-              className="aspect-square border border-borda bg-superficie-alt md:aspect-[4/5]"
-            />
-          ) : (
-            // Sem imagem "hero-home" no banco: placeholder no formato do mockup.
-            <div
-              aria-hidden="true"
-              className="aspect-square rounded-[180px_180px_12px_12px] border border-borda bg-superficie-alt md:aspect-[4/5] md:rounded-[220px_220px_12px_12px]"
-            />
-          )}
+        <figure className="anim-entrada [--i:0] order-first m-0 flex flex-col gap-3.5 md:order-none md:flex-[1_1_420px]">
+          <HeroFigura>
+            {hero ? (
+              <Imagem
+                imagem={hero}
+                arco
+                preload
+                sizes="(min-width: 1024px) 560px, (min-width: 768px) 90vw, 100vw"
+                className="aspect-square border border-borda bg-superficie-alt md:aspect-[4/5]"
+              />
+            ) : (
+              // Sem imagem "hero-home" no banco: placeholder no formato do mockup.
+              <div
+                aria-hidden="true"
+                className="aspect-square rounded-[180px_180px_12px_12px] border border-borda bg-superficie-alt md:aspect-[4/5] md:rounded-[220px_220px_12px_12px]"
+              />
+            )}
+          </HeroFigura>
           <figcaption className="hidden text-center font-serif text-xl italic text-destaque md:block">
             “Aos seus anjos ele mandou que te guardem em todos os teus
             caminhos.” — Sl 91,11
