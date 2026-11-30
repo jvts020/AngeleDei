@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { Container } from "@/components/ui/Container";
 import { Imagem } from "@/components/ui/Imagem";
 import type { HistoriaResumo } from "@/lib/dados/historias";
-import { CONTAINER, Cruz, Eyebrow, LinkSeta, TituloSecao } from "./Secao";
+import { Cruz, Eyebrow, LinkSeta, TituloSecao } from "./Secao";
 
 // Histórias em destaque: carrossel com scroll-snap no celular,
 // grid auto-fit (mín. 260px) no desktop.
@@ -12,7 +13,7 @@ export function HistoriasDestaque({
 }) {
   return (
     <section aria-labelledby="historias-titulo">
-      <div className={CONTAINER}>
+      <Container>
         <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 md:mb-10">
           <div>
             <Eyebrow>Histórias</Eyebrow>
@@ -39,13 +40,19 @@ export function HistoriasDestaque({
                       className="aspect-[3/4] bg-superficie-alt transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
                     />
                   ) : (
-                    <div className="flex aspect-[3/4] items-center justify-center bg-superficie-alt text-dourado">
+                    // Sem retrato: bloco mais baixo (4:3) para não ocupar espaço à toa.
+                    <div className="flex aspect-[4/3] items-center justify-center bg-superficie-alt text-dourado">
                       <Cruz className="h-10 w-10" />
                     </div>
                   )}
                 </div>
                 {h.santo && (
-                  <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-destaque md:text-xs">
+                  // Uma linha só (truncate) para alinhar os títulos entre os cards;
+                  // o nome completo fica no title.
+                  <span
+                    title={h.santo.nome}
+                    className="block truncate text-[11px] font-semibold uppercase tracking-[1.5px] text-destaque md:text-xs"
+                  >
                     {h.santo.nome}
                   </span>
                 )}
@@ -61,7 +68,7 @@ export function HistoriasDestaque({
             </li>
           ))}
         </ul>
-      </div>
+      </Container>
     </section>
   );
 }

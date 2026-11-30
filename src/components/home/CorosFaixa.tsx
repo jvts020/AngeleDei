@@ -1,6 +1,7 @@
 import { Imagem } from "@/components/ui/Imagem";
+import { Container } from "@/components/ui/Container";
 import type { Hierarquia } from "@/lib/dados/coros";
-import { CONTAINER, ESPACO_SECAO, LinkSeta } from "./Secao";
+import { ESPACO_SECAO, LinkSeta } from "./Secao";
 
 const NOMES_HIERARQUIA: Record<number, string> = {
   1: "Primeira hierarquia",
@@ -15,7 +16,7 @@ export function CorosFaixa({ hierarquias }: { hierarquias: Hierarquia[] }) {
       aria-labelledby="coros-titulo"
       className={`border-y border-borda bg-superficie-alt ${ESPACO_SECAO}`}
     >
-      <div className={`${CONTAINER} text-center`}>
+      <Container className="text-center">
         <h2
           id="coros-titulo"
           className="font-serif text-[30px] font-semibold leading-tight text-titulo md:text-5xl"
@@ -56,7 +57,7 @@ export function CorosFaixa({ hierarquias }: { hierarquias: Hierarquia[] }) {
         <LinkSeta href="/coros" className="mt-10 md:mt-14">
           Conhecer os coros
         </LinkSeta>
-      </div>
+      </Container>
     </section>
   );
 }

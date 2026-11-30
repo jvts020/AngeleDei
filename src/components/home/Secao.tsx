@@ -1,10 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-// Peças comuns das seções da home: container de 1240px, cabeçalho
-// (eyebrow + título) e link "Ver todas →".
+// Peças comuns das seções da home: espaçamento vertical, cabeçalho
+// (eyebrow + título) e link "Ver todas →". Largura: use <Container>.
 
-export const CONTAINER = "mx-auto max-w-[1240px] px-5 md:px-8";
 export const ESPACO_SECAO = "py-[72px] md:py-28";
 
 export function Eyebrow({ children }: { children: ReactNode }) {

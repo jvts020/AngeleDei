@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Container } from "@/components/ui/Container";
 import { ThemeToggle } from "./ThemeToggle";
 
 const LINKS = [
@@ -34,7 +35,7 @@ export function Header() {
 
   return (
     <header className="border-b border-borda bg-fundo text-titulo">
-      <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-5 py-3 lg:px-8 lg:py-[18px]">
+      <Container className="flex items-center justify-between gap-4 py-3 lg:py-[18px]">
         <Link
           href="/"
           className="group flex min-h-11 items-center gap-3 text-titulo"
@@ -108,38 +109,40 @@ export function Header() {
             )}
           </svg>
         </button>
-      </div>
+      </Container>
 
       <div
         id="menu-mobile"
         hidden={!aberto}
         className="border-t border-borda lg:hidden"
       >
-        <nav aria-label="Principal (celular)">
-          <ul className="mx-auto flex max-w-[1240px] flex-col px-5 py-2">
-            {LINKS.map(({ href, label }) => {
-              const ativo = isAtivo(pathname, href);
-              return (
-                <li key={href} className="border-b border-borda">
-                  <Link
-                    href={href}
-                    aria-current={ativo ? "page" : undefined}
-                    onClick={() => setAberto(false)}
-                    className={`flex min-h-11 items-center text-[15px] transition duration-200 hover:text-destaque motion-safe:hover:translate-x-1 motion-safe:focus-visible:translate-x-1 ${
-                      ativo ? "text-destaque" : "text-texto"
-                    }`}
-                  >
-                    {label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-        <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 pb-2">
-          <span className="text-[15px] text-texto-suave">Tema</span>
-          <ThemeToggle />
-        </div>
+        <Container>
+          <nav aria-label="Principal (celular)">
+            <ul className="flex flex-col py-2">
+              {LINKS.map(({ href, label }) => {
+                const ativo = isAtivo(pathname, href);
+                return (
+                  <li key={href} className="border-b border-borda">
+                    <Link
+                      href={href}
+                      aria-current={ativo ? "page" : undefined}
+                      onClick={() => setAberto(false)}
+                      className={`flex min-h-11 items-center text-[15px] transition duration-200 hover:text-destaque motion-safe:hover:translate-x-1 motion-safe:focus-visible:translate-x-1 ${
+                        ativo ? "text-destaque" : "text-texto"
+                      }`}
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+          <div className="flex items-center justify-between pb-2">
+            <span className="text-[15px] text-texto-suave">Tema</span>
+            <ThemeToggle />
+          </div>
+        </Container>
       </div>
     </header>
   );

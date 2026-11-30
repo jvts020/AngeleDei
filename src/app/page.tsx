@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Container } from "@/components/ui/Container";
 import Link from "next/link";
 import { CatequeseLista } from "@/components/home/CatequeseLista";
 import { CorosFaixa } from "@/components/home/CorosFaixa";
@@ -7,7 +8,7 @@ import { HeroFigura } from "@/components/home/HeroFigura";
 import { HistoriasDestaque } from "@/components/home/HistoriasDestaque";
 import { NewsletterForm } from "@/components/home/NewsletterForm";
 import { OracaoDoDia } from "@/components/home/OracaoDoDia";
-import { CONTAINER, ESPACO_SECAO } from "@/components/home/Secao";
+import { ESPACO_SECAO } from "@/components/home/Secao";
 import { Imagem } from "@/components/ui/Imagem";
 import { catequesesLista } from "@/lib/dados/catequeses";
 import { corosPorHierarquia } from "@/lib/dados/coros";
@@ -50,8 +51,8 @@ export default async function Home() {
 
   return (
     <>
-      <section className="overflow-hidden bg-fundo-hero px-5 pb-12 pt-7 text-texto md:px-8 md:pb-24 md:pt-16 lg:pb-20 lg:pt-12">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:gap-16">
+      <section className="overflow-hidden bg-fundo-hero pb-12 pt-7 text-texto md:pb-24 md:pt-16 lg:pb-20 lg:pt-12">
+        <Container className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:gap-16">
           <div className="flex flex-col gap-4 md:flex-[1_1_520px] md:gap-6">
             <span className="anim-entrada [--i:1] text-[11px] uppercase tracking-[2.5px] text-destaque md:text-[13px] md:tracking-[3px]">
               A fé católica sobre os anjos
@@ -109,7 +110,7 @@ export default async function Home() {
               <span className="whitespace-nowrap">—&nbsp;Sl 91,11</span>
             </figcaption>
           </figure>
-        </div>
+        </Container>
       </section>
       {oracao && <OracaoDoDia oracao={oracao} />}
       {/* Histórias e Catequese dividem o mesmo fundo: o espaço entre elas é o gap. */}
@@ -123,12 +124,10 @@ export default async function Home() {
 
       {/* Festas + Newsletter: lado a lado no desktop, empilhados no celular. */}
       <section aria-label="Festas e newsletter" className={ESPACO_SECAO}>
-        <div
-          className={`${CONTAINER} flex flex-col gap-5 md:flex-row md:flex-wrap md:gap-7`}
-        >
+        <Container className="flex flex-col gap-5 md:flex-row md:flex-wrap md:gap-7">
           {festas.length > 0 && <FestasCalendario festas={festas} />}
           <NewsletterForm />
-        </div>
+        </Container>
       </section>
     </>
   );

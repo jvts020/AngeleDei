@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { Container } from "@/components/ui/Container";
 import type { CatequeseResumo } from "@/lib/dados/catequeses";
-import { CONTAINER, Eyebrow, LinkSeta, TituloSecao } from "./Secao";
+import { Eyebrow, LinkSeta, TituloSecao } from "./Secao";
 
 const VISIVEIS_NO_CELULAR = 3;
 
@@ -10,7 +11,7 @@ export function CatequeseLista({ licoes }: { licoes: CatequeseResumo[] }) {
 
   return (
     <section aria-labelledby="catequese-titulo">
-      <div className={CONTAINER}>
+      <Container>
         <Eyebrow>Catequese</Eyebrow>
         <TituloSecao id="catequese-titulo">Conhecer para amar</TituloSecao>
 
@@ -47,7 +48,7 @@ export function CatequeseLista({ licoes }: { licoes: CatequeseResumo[] }) {
             Ver as {licoes.length} lições
           </LinkSeta>
         )}
-      </div>
+      </Container>
     </section>
   );
 }

@@ -20,7 +20,9 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
 
   // Reserva o espaço para o layout não pular antes de montar.
   if (!montado) {
-    return <span aria-hidden="true" className={`block h-11 w-11 ${className}`} />;
+    return (
+      <span aria-hidden="true" className={`block h-11 w-11 ${className}`} />
+    );
   }
 
   const escuro = resolvedTheme === "dark";

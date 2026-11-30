@@ -43,7 +43,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col pb-[calc(2.8125rem+env(safe-area-inset-bottom))] md:pb-0">
+      {/* suppressHydrationWarning: extensões do navegador (ex.: ColorZilla,
+          cz-shortcut-listen) injetam atributos no <body> antes da hidratação.
+          Vale só para os atributos do próprio <body>, não para os filhos. */}
+      <body
+        suppressHydrationWarning
+        className="flex min-h-full flex-col pb-[calc(2.8125rem+env(safe-area-inset-bottom))] md:pb-0"
+      >
         <ThemeProvider
           attribute="data-theme"
           defaultTheme="light"
