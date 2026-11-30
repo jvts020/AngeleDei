@@ -1,4 +1,4 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { createClient } from "@/lib/supabase/public";
 import { COLUNAS_IMAGEM, type Imagem } from "./imagens";
 
@@ -15,6 +15,7 @@ export type Hierarquia = { numero: number; coros: Coro[] };
 export async function corosPorHierarquia(): Promise<Hierarquia[]> {
   "use cache";
   cacheLife("hours");
+  cacheTag("coros", "imagens");
 
   const { data, error } = await createClient()
     .from("coros")

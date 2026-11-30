@@ -1,4 +1,4 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { createClient } from "@/lib/supabase/public";
 import { hojeSaoPaulo, numeroDoDia } from "./tempo";
 
@@ -18,6 +18,7 @@ export type Oracao = {
 export async function oracaoDoDia(): Promise<Oracao | null> {
   "use cache";
   cacheLife("hours");
+  cacheTag("oracoes");
 
   const { data, error } = await createClient()
     .from("oracoes")

@@ -1,4 +1,5 @@
 import "server-only";
+import { connection } from "next/server";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 
@@ -22,6 +23,9 @@ export type Sessao =
  * requisição (React cache): layout e página compartilham a mesma leitura.
  */
 export const lerSessao = cache(async (): Promise<Sessao> => {
+  // A pré-renderização para aqui: o Supabase usa Date.now() ao validar o
+  // token, e o Next não aceita valores instáveis durante o prerender.
+  await connection();
   const supabase = await createClient();
   const {
     data: { user },

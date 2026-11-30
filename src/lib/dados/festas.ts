@@ -1,4 +1,4 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { createClient } from "@/lib/supabase/public";
 import { hojeSaoPaulo } from "./tempo";
 
@@ -18,6 +18,7 @@ export type FestaProxima = Festa & { proxima: boolean };
 export async function proximasFestas(): Promise<FestaProxima[]> {
   "use cache";
   cacheLife("hours");
+  cacheTag("festas");
 
   const { data, error } = await createClient()
     .from("festas")

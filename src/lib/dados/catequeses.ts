@@ -1,4 +1,4 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { createClient } from "@/lib/supabase/public";
 
 export type CatequeseResumo = {
@@ -13,6 +13,7 @@ export type CatequeseResumo = {
 export async function catequesesLista(): Promise<CatequeseResumo[]> {
   "use cache";
   cacheLife("hours");
+  cacheTag("catequeses");
 
   const { data, error } = await createClient()
     .from("catequeses")

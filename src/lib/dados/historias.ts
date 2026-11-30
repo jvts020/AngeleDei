@@ -1,4 +1,4 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { createClient } from "@/lib/supabase/public";
 import { COLUNAS_IMAGEM, type Imagem } from "./imagens";
 
@@ -14,6 +14,7 @@ export type HistoriaResumo = {
 export async function historiasDestaque(limite = 4): Promise<HistoriaResumo[]> {
   "use cache";
   cacheLife("hours");
+  cacheTag("historias", "santos", "imagens");
 
   const { data, error } = await createClient()
     .from("historias")

@@ -115,7 +115,7 @@ async function Contagens() {
             <span className="text-sm font-medium text-texto-suave">
               {c.rotulo}
             </span>
-            <span className="mt-2 font-serif text-4xl font-semibold text-titulo">
+            <span className="mt-2 font-sans text-4xl font-semibold tabular-nums text-titulo">
               {c.valor ?? "—"}
             </span>
             {c.detalhe && (

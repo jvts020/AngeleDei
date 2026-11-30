@@ -1,4 +1,4 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { createClient } from "@/lib/supabase/public";
 
 // Linha da tabela public.imagens (supabase/migrations/20261130150000_imagens.sql).
@@ -28,6 +28,7 @@ export function urlImagem(storagePath: string): string {
 export async function imagemPorChave(chave: string): Promise<Imagem | null> {
   "use cache";
   cacheLife("hours");
+  cacheTag("imagens");
 
   const { data, error } = await createClient()
     .from("imagens")
