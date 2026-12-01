@@ -1,6 +1,5 @@
 import { Fragment, type ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
-import { Ornamento } from "@/components/ui/Ornamento";
 import { classeCorpo, componentes, PLUGINS } from "./componentes";
 
 // Variante "licao" do Markdown (catequese): o texto é dividido pelos títulos
@@ -79,15 +78,33 @@ const componentesRefletir: Components = {
   ),
 };
 
-// "Para rezar": a oração (primeiro bloco) em estilo missal.
-const componentesOracao: Components = {
+// "Para rezar": cartão compacto — frase curta em fonte de leitura e link
+// (normalmente para /oracoes) em destaque, com seta.
+const componentesRezar: Components = {
   ...componentes,
   p: ({ children }) => (
-    <p className="mx-auto my-3 max-w-[56ch] font-serif text-[21px] italic leading-relaxed text-texto md:text-[23px]">
+    <p className="my-2 max-w-[68ch] font-leitura text-[17px] leading-[1.7] text-texto first:mt-0 last:mb-0">
       {children}
     </p>
   ),
-  em: ({ children }) => <>{children}</>,
+  a: ({ href = "", children }) => {
+    const externo = /^https?:\/\//.test(href);
+    return (
+      <a
+        href={href}
+        {...(externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        className="group/link whitespace-nowrap font-medium text-destaque underline decoration-destaque/40 underline-offset-4 transition-colors hover:decoration-destaque"
+      >
+        {children}
+        <span
+          aria-hidden="true"
+          className="ml-1 inline-block no-underline transition-transform motion-safe:group-hover/link:translate-x-0.5"
+        >
+          →
+        </span>
+      </a>
+    );
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -169,25 +186,16 @@ function RenderSecao({ secao, primeira }: { secao: Secao; primeira: boolean }) {
   }
 
   if (chave === "para rezar") {
-    // Primeiro bloco = a oração; o que vier depois segue como texto normal.
-    const [oracao, ...resto] = corpo.trim().split(/\n\s*\n/);
+    // Cartão compacto: a oração completa fica em /oracoes.
     return (
-      <>
-        <section className="mt-14 rounded-2xl border border-borda bg-superficie-alt px-6 py-10 text-center md:mt-16 md:px-12 md:py-12">
-          <Ornamento />
-          <h2 className="mt-5 font-serif text-[24px] font-semibold text-titulo md:text-[28px]">
-            {titulo}
-          </h2>
-          <div className="mt-4">
-            <Md comp={componentesOracao}>{oracao ?? ""}</Md>
-          </div>
-        </section>
-        {resto.length > 0 && (
-          <div className="mt-10">
-            <Md>{resto.join("\n\n")}</Md>
-          </div>
-        )}
-      </>
+      <section className="mt-14 rounded-xl border border-borda bg-superficie-alt px-5 py-5 md:mt-16 md:px-7 md:py-6">
+        <h2 className="font-serif text-[22px] font-semibold leading-tight text-titulo md:text-[24px]">
+          {titulo}
+        </h2>
+        <div className="mt-2">
+          <Md comp={componentesRezar}>{corpo}</Md>
+        </div>
+      </section>
     );
   }
 
