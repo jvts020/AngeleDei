@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ancoraCoro, infoHierarquia } from "@/lib/coros-info";
 import type { Hierarquia } from "@/lib/dados/coros";
 import { atraso, REVELAR } from "@/lib/revelar";
@@ -47,11 +46,11 @@ export function MapaCoros({
               <ul className="mt-3 flex flex-col gap-1.5 md:mt-4 md:grid md:grid-cols-3 md:gap-3">
                 {h.coros.map((c) => (
                   <li key={c.id}>
-                    <Link
+                    <a
                       href={`#${ancoraCoro(c.nome)}`}
-                      className="group flex min-h-12 items-center gap-3 rounded-xl border border-borda bg-superficie px-4 py-2.5 transition duration-200 hover:border-destaque motion-safe:hover:-translate-y-0.5 md:h-full md:flex-col md:items-start md:gap-1 md:px-5 md:py-4"
+                      className="group flex min-h-12 items-center gap-3 rounded-xl border border-borda bg-superficie px-4 py-2.5 transition duration-200 hover:border-destaque hover:shadow-[0_14px_28px_-20px] hover:shadow-noite-escuro/40 motion-safe:hover:-translate-y-1 active:scale-[0.98] motion-reduce:transition-none md:h-full md:flex-col md:items-start md:gap-1 md:px-5 md:py-4"
                     >
-                      <span className="min-w-6 font-serif text-xl font-semibold text-destaque md:text-2xl">
+                      <span className="min-w-6 origin-left font-serif text-xl font-semibold text-destaque transition-transform duration-300 motion-safe:group-hover:scale-125 md:text-2xl">
                         {numeroDe(c.id)}
                       </span>
                       <span className="font-serif text-xl font-semibold text-titulo transition-colors group-hover:text-destaque md:text-[24px]">
@@ -62,7 +61,7 @@ export function MapaCoros({
                           {c.frase}
                         </span>
                       )}
-                    </Link>
+                    </a>
                   </li>
                 ))}
               </ul>

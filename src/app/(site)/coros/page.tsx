@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ChegadaCoro } from "@/components/coros/ChegadaCoro";
 import { MapaCoros } from "@/components/coros/MapaCoros";
 import { SecaoCoro } from "@/components/coros/SecaoCoro";
 import { VoltarAoMapa } from "@/components/coros/VoltarAoMapa";
@@ -11,7 +12,7 @@ import { SLUG_NOVE_COROS } from "@/lib/catequese-regras";
 import { infoHierarquia } from "@/lib/coros-info";
 import { corosPorHierarquia } from "@/lib/dados/coros";
 import { imagemPorChave, urlImagem } from "@/lib/dados/imagens";
-import { REVELAR } from "@/lib/revelar";
+import { REVELAR, REVELAR_LINHA } from "@/lib/revelar";
 
 const DESCRICAO =
   "Serafins, Querubins, Tronos, Dominações, Virtudes, Potestades, Principados, Arcanjos e Anjos: guia ilustrado dos nove coros angélicos, com o significado, a missão e as passagens da Escritura de cada um.";
@@ -58,6 +59,7 @@ export default async function CorosPage() {
     <div className="pb-16 pt-12 md:pb-24 md:pt-20">
       <RevelarAoRolar />
       <VoltarAoMapa />
+      <ChegadaCoro />
       <Container>
         {/* a) Abertura: texto + imagem "coros-hero" em arco, se houver. */}
         <header
@@ -120,7 +122,7 @@ export default async function CorosPage() {
                     {...REVELAR}
                     className="mb-12 mt-20 text-center md:mb-16 md:mt-28"
                   >
-                    <Ornamento />
+                    <Ornamento fio={REVELAR_LINHA} />
                     <h2
                       id={`hierarquia-${h.numero}`}
                       className="mt-5 font-serif text-[32px] font-semibold text-titulo md:text-[40px]"
@@ -157,7 +159,7 @@ export default async function CorosPage() {
           aria-labelledby="luz-desce"
           className="mx-auto mt-20 max-w-[760px] rounded-2xl border border-borda bg-superficie-alt px-6 py-10 text-center md:mt-28 md:px-12 md:py-12"
         >
-          <Ornamento />
+          <Ornamento fio={REVELAR_LINHA} />
           <h2
             id="luz-desce"
             className="mt-5 font-serif text-[28px] font-semibold text-titulo md:text-[34px]"
