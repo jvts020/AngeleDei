@@ -27,7 +27,9 @@ function Lista({
               }`}
             >
               <span
-                className={`min-w-[26px] font-serif text-xl ${ativa ? "text-dourado" : "text-destaque"}`}
+                // text-destaque (não dourado): número é texto e precisa de AA
+                // sobre superficie nos dois temas.
+                className="min-w-[26px] font-serif text-xl text-destaque"
               >
                 {numeroLicao(i + 1)}
               </span>
