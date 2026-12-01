@@ -8,15 +8,17 @@ import { ThemeToggle } from "./ThemeToggle";
 import { useScrollHeader } from "./useScrollHeader";
 
 const LINKS = [
+  { href: "/", label: "Início" },
   { href: "/historias", label: "Histórias" },
   { href: "/catequese", label: "Catequese" },
   { href: "/coros", label: "Os nove coros" },
   { href: "/oracoes", label: "Orações" },
   { href: "/calendario", label: "Calendário" },
-  { href: "/sobre", label: "Sobre" },
 ];
 
 function isAtivo(pathname: string, href: string) {
+  // Início só fica ativo na própria home.
+  if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
