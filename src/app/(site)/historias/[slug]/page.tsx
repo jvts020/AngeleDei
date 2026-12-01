@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cruz } from "@/components/home/Secao";
+import { BarraLeitura } from "@/components/historias/BarraLeitura";
 import { Compartilhar } from "@/components/historias/Compartilhar";
 import { Container } from "@/components/ui/Container";
 import { Imagem } from "@/components/ui/Imagem";
@@ -9,7 +10,7 @@ import { Markdown } from "@/components/ui/Markdown";
 import { RevelarAoRolar } from "@/components/ui/RevelarAoRolar";
 import {
   historiaPorSlug,
-  historiasDestaque,
+  outrasHistorias,
   slugsPublicados,
   type HistoriaCompleta,
 } from "@/lib/dados/historias";
@@ -40,7 +41,9 @@ export async function generateMetadata({
   return {
     title: titulo,
     description: descricao,
+    alternates: { canonical: `/historias/${historia.slug}` },
     openGraph: {
+      url: `/historias/${historia.slug}`,
       title: historia.titulo,
       description: descricao,
       type: "article",
@@ -114,15 +117,17 @@ export default async function HistoriaPage({
   params,
 }: PageProps<"/historias/[slug]">) {
   const { slug } = await params;
-  const [historia, recentes] = await Promise.all([
-    historiaPorSlug(slug),
-    historiasDestaque(4),
-  ]);
+  const historia = await historiaPorSlug(slug);
   if (!historia) notFound();
+  // Outras histórias: prioriza as que têm tags em comum.
+  const outras = await outrasHistorias(
+    historia.id,
+    historia.tags.map((t) => t.slug),
+    3,
+  );
 
   const imagem = historia.capa ?? historia.santo?.retrato ?? null;
   const anos = anosDeVida(historia.santo);
-  const outras = recentes.filter((h) => h.id !== historia.id).slice(0, 3);
   const dadosSanto = historia.santo
     ? (
         [
@@ -153,6 +158,7 @@ export default async function HistoriaPage({
   return (
     <>
       <RevelarAoRolar />
+      <BarraLeitura alvoId="leitura" />
       <script
         type="application/ld+json"
         // "<" escapado para o JSON não fechar a tag <script>.
@@ -181,7 +187,7 @@ export default async function HistoriaPage({
               </li>
               <li aria-hidden="true">/</li>
               <li aria-current="page" className="text-texto">
-                {historia.santo?.nome ?? historia.titulo}
+                {historia.titulo}
               </li>
             </ol>
           </nav>
@@ -239,7 +245,10 @@ export default async function HistoriaPage({
 
           {/* Texto + lateral */}
           <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-16">
-            <div className="min-w-0 max-w-[720px] lg:flex-[999_1_560px]">
+            <div
+              id="leitura"
+              className="min-w-0 max-w-[720px] lg:flex-[999_1_560px]"
+            >
               {historia.corpo_md.trim() ? (
                 <Markdown>{historia.corpo_md}</Markdown>
               ) : (

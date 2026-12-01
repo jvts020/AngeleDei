@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // next/font combina pesos x estilos: o itálico vem nos mesmos pesos.
@@ -20,6 +21,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  // Base para canonical e Open Graph (NEXT_PUBLIC_SITE_URL).
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "AngeleDei · Os Santos Anjos na fé católica",
     template: "%s · AngeleDei",

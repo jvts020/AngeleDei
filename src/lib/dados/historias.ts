@@ -110,3 +110,108 @@ export async function slugsPublicados(): Promise<string[]> {
   }
   return (data ?? []).map((h) => h.slug);
 }
+
+// ---------------------------------------------------------------------------
+// Lista pública /historias e /historias/tema/[tag]
+
+export type Tag = { nome: string; slug: string };
+
+const COLUNAS_CARD = `id, slug, titulo, resumo, publicado_em, capa:imagens(${COLUNAS_IMAGEM}), santo:santos(nome, retrato:imagens(${COLUNAS_IMAGEM}))`;
+
+/** Histórias publicadas (mais recentes primeiro), opcionalmente de uma tag. */
+export async function historiasPublicadas(
+  tagSlug?: string,
+): Promise<HistoriaResumo[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("historias", "santos", "imagens");
+
+  const supabase = createClient();
+  const consulta = tagSlug
+    ? supabase
+        .from("historias")
+        .select(`${COLUNAS_CARD}, tags!inner(slug)`)
+        .eq("tags.slug", tagSlug)
+    : supabase.from("historias").select(COLUNAS_CARD);
+
+  const { data, error } = await consulta
+    .eq("status", "publicado")
+    .order("publicado_em", { ascending: false, nullsFirst: false })
+    .returns<HistoriaResumo[]>();
+  if (error) {
+    console.error("historiasPublicadas:", error.message);
+    return [];
+  }
+  return data ?? [];
+}
+
+/** Tags que têm pelo menos uma história publicada (para os chips de filtro). */
+export async function tagsComHistorias(): Promise<Tag[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("historias");
+
+  const { data, error } = await createClient()
+    .from("tags")
+    .select("nome, slug, historias!inner(id)")
+    .eq("historias.status", "publicado")
+    .order("nome");
+  if (error) {
+    console.error("tagsComHistorias:", error.message);
+    return [];
+  }
+  return (data ?? []).map(({ nome, slug }) => ({ nome, slug }));
+}
+
+/**
+ * Até `limite` outras histórias publicadas, priorizando as que compartilham
+ * mais tags com a atual; empate pela mais recente.
+ */
+export async function outrasHistorias(
+  id: number,
+  tagSlugs: string[],
+  limite = 3,
+): Promise<HistoriaResumo[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("historias", "santos", "imagens");
+
+  const { data, error } = await createClient()
+    .from("historias")
+    .select(`${COLUNAS_CARD}, tags(slug)`)
+    .eq("status", "publicado")
+    .neq("id", id)
+    .order("publicado_em", { ascending: false, nullsFirst: false })
+    .limit(60)
+    .returns<(HistoriaResumo & { tags: { slug: string }[] })[]>();
+  if (error) {
+    console.error("outrasHistorias:", error.message);
+    return [];
+  }
+  const minhas = new Set(tagSlugs);
+  const emComum = (h: { tags: { slug: string }[] }) =>
+    h.tags.filter((t) => minhas.has(t.slug)).length;
+  // sort é estável: dentro do mesmo número de tags, mantém a ordem por data.
+  return [...(data ?? [])]
+    .sort((a, b) => emComum(b) - emComum(a))
+    .slice(0, limite);
+}
+
+/** Slug e data de atualização das publicadas (sitemap). */
+export async function mapaDasHistorias(): Promise<
+  { slug: string; atualizado_em: string }[]
+> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("historias");
+
+  const { data, error } = await createClient()
+    .from("historias")
+    .select("slug, atualizado_em")
+    .eq("status", "publicado");
+  if (error) {
+    console.error("mapaDasHistorias:", error.message);
+    return [];
+  }
+  return data ?? [];
+}

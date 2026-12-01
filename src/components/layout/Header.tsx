@@ -47,7 +47,7 @@ export function Header() {
       }`}
     >
       <div
-        className={`pointer-events-auto border-b border-borda text-titulo transition-colors duration-200 motion-reduce:transition-none ${
+        className={`pointer-events-auto relative border-b border-borda text-titulo transition-colors duration-200 motion-reduce:transition-none ${
           compacto ? "bg-fundo/85 backdrop-blur-md" : "bg-fundo"
         }`}
       >
@@ -169,6 +169,11 @@ export function Header() {
             </div>
           </Container>
         </div>
+        {/* Espaço para a barra de progresso de leitura (BarraLeitura). */}
+        <div
+          id="barra-leitura-slot"
+          className="pointer-events-none absolute inset-x-0 top-full"
+        />
       </div>
     </header>
   );
