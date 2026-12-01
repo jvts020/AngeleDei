@@ -66,6 +66,19 @@ html {
   scroll-padding-top: 61px;
 }
 
+/*
+ * A Cormorant usa algarismos "old-style" por padrão (1, 3, 9 abaixo/acima da
+ * linha). Na serif, forçamos algarismos alinhados ("01", "§328–336").
+ * Em @layer base para não anular utilitários como tabular-nums: eles montam
+ * font-variant-numeric a partir de --tw-numeric-figure, que fica definido aqui.
+ */
+@layer base {
+  .font-serif {
+    --tw-numeric-figure: lining-nums;
+    font-variant-numeric: lining-nums;
+  }
+}
+
 body {
   background-color: var(--fundo);
   color: var(--texto);

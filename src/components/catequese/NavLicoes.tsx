@@ -18,14 +18,16 @@ function Lista({
             <Link
               href={`/catequese/${l.slug}`}
               aria-current={ativa ? "page" : undefined}
-              className={`flex min-h-11 items-center gap-3 rounded-[10px] px-3.5 py-2.5 transition-colors ${
+              // Ativo: fundo superficie, filete dourado de 2px à esquerda
+              // (a borda transparente nos demais mantém o alinhamento).
+              className={`flex min-h-11 items-center gap-3 rounded-r-[10px] border-l-2 px-3.5 py-2.5 transition-colors ${
                 ativa
-                  ? "bg-titulo text-superficie"
-                  : "text-texto hover:bg-superficie-alt"
+                  ? "border-dourado bg-superficie font-medium text-titulo"
+                  : "border-transparent text-texto hover:bg-superficie-alt"
               }`}
             >
               <span
-                className={`min-w-[26px] font-serif text-xl ${ativa ? "text-superficie" : "text-destaque"}`}
+                className={`min-w-[26px] font-serif text-xl ${ativa ? "text-dourado" : "text-destaque"}`}
               >
                 {numeroLicao(i + 1)}
               </span>
