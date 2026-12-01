@@ -275,7 +275,7 @@ export default async function HistoriaPage({
                   </li>
                   <li>
                     <Link
-                      href="/oracoes#santo-anjo-do-senhor"
+                      href="/oracoes/santo-anjo-do-senhor"
                       className="flex min-h-11 items-center gap-2 text-titulo hover:text-destaque"
                     >
                       <span aria-hidden="true">→</span> Oração ao Santo Anjo

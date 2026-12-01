@@ -22,6 +22,7 @@ export default function NovaOracaoPage() {
           slug: "",
           texto: "",
           origem: "",
+          categoria: "",
           status: "rascunho",
         }}
       />

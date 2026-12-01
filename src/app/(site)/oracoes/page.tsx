@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import { CopiarOracao } from "@/components/home/CopiarOracao";
-import { Eyebrow } from "@/components/home/Secao";
+import { Eyebrow, LinkSeta } from "@/components/home/Secao";
+import { CardOracao } from "@/components/oracoes/CardOracao";
+import { RedirecionarHash } from "@/components/oracoes/RedirecionarHash";
 import { Container } from "@/components/ui/Container";
 import { Ornamento } from "@/components/ui/Ornamento";
 import { RevelarAoRolar } from "@/components/ui/RevelarAoRolar";
-import { oracoesPublicadas } from "@/lib/dados/oracoes";
-import { textoParaCopiar } from "@/lib/oracao-texto";
+import {
+  oracaoDoDia,
+  oracoesPublicadas,
+  type Oracao,
+} from "@/lib/dados/oracoes";
+import { CATEGORIAS_ORACAO, INFO_CATEGORIA } from "@/lib/oracoes-regras";
 import { atraso, REVELAR, REVELAR_LINHA } from "@/lib/revelar";
 
 const DESCRICAO =
@@ -27,12 +32,34 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/** Seções na ordem das categorias; sem categoria → "Outras orações" no fim. */
+function agrupar(oracoes: Oracao[]) {
+  const secoes: { id: string; titulo: string; oracoes: Oracao[] }[] = [
+    ...CATEGORIAS_ORACAO.map((c) => ({
+      id: c,
+      titulo: INFO_CATEGORIA[c].secao,
+      oracoes: oracoes.filter((o) => o.categoria === c),
+    })),
+    {
+      id: "outras",
+      titulo: "Outras orações",
+      oracoes: oracoes.filter((o) => !o.categoria),
+    },
+  ];
+  return secoes.filter((s) => s.oracoes.length > 0);
+}
+
 export default async function OracoesPage() {
-  const oracoes = await oracoesPublicadas();
+  const [oracoes, doDia] = await Promise.all([
+    oracoesPublicadas(),
+    oracaoDoDia(),
+  ]);
+  const secoes = agrupar(oracoes);
 
   return (
     <div className="pb-16 pt-12 md:pb-24 md:pt-20">
       <RevelarAoRolar />
+      <RedirecionarHash slugs={oracoes.map((o) => o.slug)} />
       <Container>
         <header className="mx-auto max-w-[680px] text-center">
           <div className="anim-entrada">
@@ -52,71 +79,61 @@ export default async function OracoesPage() {
           </p>
         ) : (
           <>
-            {/* Índice: âncoras /oracoes#slug (o scroll-padding-top do <html>
-                deixa o título visível abaixo do header fixo). */}
-            <nav
-              aria-label="Índice das orações"
-              className="anim-entrada [--i:3] mx-auto mt-10 max-w-[680px]"
-            >
-              <ul className="flex flex-wrap justify-center gap-2">
-                {oracoes.map((o) => (
-                  <li key={o.id}>
-                    <a
-                      href={`#${o.slug}`}
-                      className="inline-flex min-h-11 items-center rounded-full border border-borda px-4 text-sm font-medium text-texto transition-colors hover:border-destaque hover:text-destaque"
-                    >
-                      {o.titulo}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div className="mt-12 flex flex-col gap-6 md:mt-16 md:gap-8">
-              {oracoes.map((o) => (
-                <section
-                  key={o.id}
-                  id={o.slug}
-                  aria-labelledby={`${o.slug}-titulo`}
-                  className="mx-auto w-full max-w-[760px] rounded-2xl border border-borda bg-superficie-alt px-6 py-12 text-center md:px-14 md:py-16"
+            {/* Destaque: a mesma oração do dia da home. */}
+            {doDia && (
+              <section
+                aria-labelledby="oracao-do-dia"
+                className="anim-entrada [--i:3] mx-auto mt-12 max-w-[880px] rounded-2xl border border-borda bg-superficie-alt px-6 py-10 text-center md:mt-16 md:px-14 md:py-14"
+              >
+                <Ornamento fio={{ ...REVELAR_LINHA, style: atraso(2) }} />
+                <p className="mt-6 text-xs font-semibold uppercase tracking-[3px] text-destaque">
+                  Oração do dia
+                </p>
+                <h2
+                  id="oracao-do-dia"
+                  className="mt-3 font-serif text-[28px] font-semibold leading-tight text-titulo md:text-[34px]"
                 >
-                  <div {...REVELAR}>
-                    <Ornamento fio={{ ...REVELAR_LINHA, style: atraso(1) }} />
-                  </div>
-                  <h2
-                    {...REVELAR}
-                    style={atraso(1)}
-                    id={`${o.slug}-titulo`}
-                    className="mt-6 font-serif text-[26px] font-semibold leading-tight text-titulo md:text-[32px]"
-                  >
-                    {o.titulo}
-                  </h2>
-                  <p
-                    {...REVELAR}
-                    style={atraso(2)}
-                    className="mx-auto mt-6 max-w-[620px] whitespace-pre-line font-serif text-[19px] leading-relaxed text-texto md:text-[22px]"
-                  >
-                    {o.texto}
+                  {doDia.titulo}
+                </h2>
+                <p className="mx-auto mt-6 max-w-[640px] whitespace-pre-line font-serif text-[19px] leading-relaxed text-texto md:text-[22px]">
+                  {doDia.texto}
+                </p>
+                {doDia.origem && (
+                  <p className="mt-4 font-serif text-[15px] italic text-texto-suave">
+                    — {doDia.origem}
                   </p>
-                  {o.origem && (
-                    <p
-                      {...REVELAR}
-                      style={atraso(3)}
-                      className="mt-4 font-serif text-[15px] italic text-texto-suave"
-                    >
-                      — {o.origem}
-                    </p>
-                  )}
-                  <div
-                    {...REVELAR}
-                    style={atraso(4)}
-                    className="mt-6 flex justify-center"
-                  >
-                    <CopiarOracao texto={textoParaCopiar(o)} />
-                  </div>
-                </section>
-              ))}
-            </div>
+                )}
+                <div className="mt-6">
+                  <LinkSeta href={`/oracoes/${doDia.slug}`}>
+                    Abrir oração
+                  </LinkSeta>
+                </div>
+              </section>
+            )}
+
+            {/* Orações por categoria. */}
+            {secoes.map((s) => (
+              <section
+                key={s.id}
+                aria-labelledby={`categoria-${s.id}`}
+                className="mx-auto mt-16 max-w-[880px] md:mt-20"
+              >
+                <h2
+                  {...REVELAR}
+                  id={`categoria-${s.id}`}
+                  className="font-serif text-[28px] font-semibold text-titulo md:text-[34px]"
+                >
+                  {s.titulo}
+                </h2>
+                <ul className="mt-6 grid gap-4 md:grid-cols-2 md:gap-5">
+                  {s.oracoes.map((o, i) => (
+                    <li key={o.id} {...REVELAR} style={atraso(i + 1)}>
+                      <CardOracao oracao={o} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
           </>
         )}
       </Container>

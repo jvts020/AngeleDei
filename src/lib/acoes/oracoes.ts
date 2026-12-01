@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { listarOracoes } from "@/lib/admin/oracoes-festas";
 import { lerSessao } from "@/lib/auth/sessao";
 import type { Status } from "@/lib/historias-regras";
+import { ehCategoriaOracao, type CategoriaOracao } from "@/lib/oracoes-regras";
 import { SLUG_RE } from "@/lib/slug";
 import { createClient } from "@/lib/supabase/server";
 
@@ -13,6 +14,7 @@ export type DadosOracao = {
   slug: string;
   texto: string;
   origem: string;
+  categoria: CategoriaOracao | "";
   status: Status;
 };
 export type ErrosOracao = Partial<Record<keyof DadosOracao | "geral", string>>;
@@ -31,6 +33,8 @@ function validar(e: DadosOracao): ErrosOracao {
   else if (e.texto.length > 10_000)
     erros.texto = "Máximo de 10.000 caracteres.";
   if (e.origem.length > 200) erros.origem = "Máximo de 200 caracteres.";
+  if (e.categoria !== "" && !ehCategoriaOracao(e.categoria))
+    erros.categoria = "Categoria inválida.";
   if (e.status !== "rascunho" && e.status !== "publicado")
     erros.status = "Status inválido.";
   return erros;
@@ -54,6 +58,7 @@ export async function salvarOracao(
       .replace(/\r\n/g, "\n")
       .trim(),
     origem: String(entrada.origem ?? "").trim(),
+    categoria: entrada.categoria ?? "",
     status: entrada.status,
   };
   const erros = validar(e);
@@ -65,6 +70,7 @@ export async function salvarOracao(
     slug: e.slug,
     texto: e.texto,
     origem: e.origem || null,
+    categoria: e.categoria || null,
     status: e.status,
   };
 

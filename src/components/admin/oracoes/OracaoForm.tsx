@@ -7,6 +7,11 @@ import {
   type DadosOracao,
   type ErrosOracao,
 } from "@/lib/acoes/oracoes";
+import {
+  CATEGORIAS_ORACAO,
+  INFO_CATEGORIA,
+  type CategoriaOracao,
+} from "@/lib/oracoes-regras";
 import { slugify } from "@/lib/slug";
 import { BOTAO_PRIMARIO, BOTAO_SECUNDARIO, CAMPO } from "../estilos";
 
@@ -78,11 +83,11 @@ export function OracaoForm({
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="o-slug" className="text-sm font-semibold text-texto">
-          Âncora (slug) <span aria-hidden="true">*</span>
+          Endereço (slug) <span aria-hidden="true">*</span>
         </label>
         <div className="flex items-center gap-1 text-sm text-texto-suave">
           <span aria-hidden="true" className="shrink-0 font-mono">
-            /oracoes#
+            /oracoes/
           </span>
           <input
             id="o-slug"
@@ -121,6 +126,35 @@ export function OracaoForm({
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
+        <div className="flex flex-col gap-1.5">
+          <label
+            htmlFor="o-categoria"
+            className="text-sm font-semibold text-texto"
+          >
+            Categoria
+          </label>
+          <select
+            id="o-categoria"
+            value={v.categoria}
+            onChange={(e) =>
+              alterar("categoria", e.target.value as CategoriaOracao | "")
+            }
+            aria-invalid={erros.categoria ? true : undefined}
+            aria-describedby={descrito("categoria", "o-categoria-dica")}
+            className={`${CAMPO} h-11`}
+          >
+            <option value="">Sem categoria (Outras orações)</option>
+            {CATEGORIAS_ORACAO.map((c) => (
+              <option key={c} value={c}>
+                {INFO_CATEGORIA[c].secao}
+              </option>
+            ))}
+          </select>
+          <p id="o-categoria-dica" className="text-xs text-texto-suave">
+            Define a seção em /oracoes e a lição indicada na página.
+          </p>
+          {erroDe("categoria")}
+        </div>
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="o-origem"

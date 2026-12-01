@@ -1,14 +1,16 @@
 import type { MetadataRoute } from "next";
 import { mapaDasCatequeses } from "@/lib/dados/catequeses";
 import { mapaDasHistorias, tagsComHistorias } from "@/lib/dados/historias";
+import { oracoesPublicadas } from "@/lib/dados/oracoes";
 import { urlAbsoluta } from "@/lib/site";
 
 // Todas as páginas públicas. Ao criar uma nova, adicione-a aqui.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [historias, tags, licoes] = await Promise.all([
+  const [historias, tags, licoes, oracoes] = await Promise.all([
     mapaDasHistorias(),
     tagsComHistorias(),
     mapaDasCatequeses(),
+    oracoesPublicadas(),
   ]);
 
   return [
@@ -41,6 +43,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     })),
     { url: urlAbsoluta("/oracoes"), changeFrequency: "monthly", priority: 0.7 },
+    ...oracoes.map((o) => ({
+      url: urlAbsoluta(`/oracoes/${o.slug}`),
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
     {
       url: urlAbsoluta("/calendario"),
       changeFrequency: "monthly",

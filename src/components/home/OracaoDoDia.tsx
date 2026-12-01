@@ -61,8 +61,26 @@ export function OracaoDoDia({ oracao }: { oracao: Oracao }) {
           >
             <CopiarOracao texto={textoParaCopiar(oracao)} />
             <Link
-              // Âncora da própria oração na página /oracoes.
-              href={`/oracoes#${oracao.slug}`}
+              href={`/oracoes/${oracao.slug}`}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm md:px-4 font-medium text-texto-suave transition duration-200 hover:bg-titulo/5 hover:text-destaque"
+            >
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" />
+              </svg>
+              Abrir oração
+            </Link>
+            <Link
+              href="/oracoes"
               className="group inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm md:px-4 font-medium text-texto-suave transition duration-200 hover:bg-titulo/5 hover:text-destaque"
             >
               Ver todas as orações

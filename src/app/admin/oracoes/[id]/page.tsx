@@ -53,6 +53,7 @@ async function Conteudo({
           slug: o.slug,
           texto: o.texto,
           origem: o.origem ?? "",
+          categoria: o.categoria ?? "",
           status: o.status,
         }}
       />

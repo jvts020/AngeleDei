@@ -1,4 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
+import type { CategoriaOracao } from "@/lib/oracoes-regras";
 import { createClient } from "@/lib/supabase/public";
 import { hojeSaoPaulo, numeroDoDia } from "./tempo";
 
@@ -8,7 +9,30 @@ export type Oracao = {
   titulo: string;
   texto: string;
   origem: string | null;
+  categoria: CategoriaOracao | null;
 };
+
+const COLUNAS = "id, slug, titulo, texto, origem, categoria";
+
+/** Todas as orações publicadas, na ordem do campo `ordem`. */
+export async function oracoesPublicadas(): Promise<Oracao[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("oracoes");
+
+  const { data, error } = await createClient()
+    .from("oracoes")
+    .select(COLUNAS)
+    .eq("status", "publicado")
+    .order("ordem", { ascending: true, nullsFirst: false })
+    .order("id")
+    .returns<Oracao[]>();
+  if (error) {
+    console.error("oracoesPublicadas:", error.message);
+    return [];
+  }
+  return data ?? [];
+}
 
 /**
  * Oração do dia: alterna entre as orações publicadas, na ordem do campo
@@ -20,39 +44,23 @@ export async function oracaoDoDia(): Promise<Oracao | null> {
   cacheLife("hours");
   cacheTag("oracoes");
 
-  const { data, error } = await createClient()
-    .from("oracoes")
-    .select("id, slug, titulo, texto, origem")
-    .eq("status", "publicado")
-    .order("ordem", { ascending: true, nullsFirst: false })
-    .order("id")
-    .returns<Oracao[]>();
-
-  if (error) {
-    console.error("oracaoDoDia:", error.message);
-    return null;
-  }
-  if (!data || data.length === 0) return null;
-
-  return data[numeroDoDia(hojeSaoPaulo()) % data.length];
+  const oracoes = await oracoesPublicadas();
+  if (oracoes.length === 0) return null;
+  return oracoes[numeroDoDia(hojeSaoPaulo()) % oracoes.length];
 }
 
-/** Todas as orações publicadas, na ordem do campo `ordem` (página /oracoes). */
-export async function oracoesPublicadas(): Promise<Oracao[]> {
+/** Oração publicada pelo slug (página /oracoes/[slug]); null se não houver. */
+export async function oracaoPorSlug(slug: string): Promise<Oracao | null> {
   "use cache";
   cacheLife("hours");
   cacheTag("oracoes");
 
   const { data, error } = await createClient()
     .from("oracoes")
-    .select("id, slug, titulo, texto, origem")
+    .select(COLUNAS)
     .eq("status", "publicado")
-    .order("ordem", { ascending: true, nullsFirst: false })
-    .order("id")
-    .returns<Oracao[]>();
-  if (error) {
-    console.error("oracoesPublicadas:", error.message);
-    return [];
-  }
-  return data ?? [];
+    .eq("slug", slug)
+    .maybeSingle<Oracao>();
+  if (error) console.error("oracaoPorSlug:", error.message);
+  return data ?? null;
 }

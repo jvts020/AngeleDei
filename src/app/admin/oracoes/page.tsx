@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { BOTAO_PRIMARIO } from "@/components/admin/estilos";
 import { moverOracao } from "@/lib/acoes/oracoes";
 import { listarOracoes } from "@/lib/admin/oracoes-festas";
+import { INFO_CATEGORIA } from "@/lib/oracoes-regras";
 import { lerSessao } from "@/lib/auth/sessao";
 
 export const metadata: Metadata = { title: "Orações" };
@@ -86,8 +87,11 @@ async function Lista({
             >
               <span className="block truncate">{o.titulo}</span>
               <span className="block truncate text-xs font-normal text-texto-suave">
-                {o.origem ?? "Sem origem"} ·{" "}
-                <span className="font-mono">#{o.slug}</span>
+                {o.categoria
+                  ? INFO_CATEGORIA[o.categoria].rotulo
+                  : "Sem categoria"}{" "}
+                · {o.origem ?? "Sem origem"} ·{" "}
+                <span className="font-mono">/oracoes/{o.slug}</span>
               </span>
             </Link>
             {o.status === "publicado" ? (
