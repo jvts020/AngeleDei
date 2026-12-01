@@ -6,6 +6,7 @@ import { BarraLeitura } from "@/components/historias/BarraLeitura";
 import { CardHistoria } from "@/components/historias/CardHistoria";
 import { Compartilhar } from "@/components/historias/Compartilhar";
 import { Container } from "@/components/ui/Container";
+import { Fontes } from "@/components/ui/Fontes";
 import { Imagem } from "@/components/ui/Imagem";
 import { Markdown } from "@/components/ui/Markdown";
 import { RevelarAoRolar } from "@/components/ui/RevelarAoRolar";
@@ -73,45 +74,6 @@ function anosDeVida(santo: HistoriaCompleta["santo"]): string | null {
   const primeiro = santo?.nascimento?.match(/\d{3,4}/)?.[0];
   const ultimo = santo?.morte?.match(/\d{3,4}(?!.*\d{3,4})/)?.[0];
   return primeiro && ultimo ? `${primeiro}–${ultimo}` : null;
-}
-
-/** Fontes: uma por linha; URLs viram links. */
-function Fontes({ texto }: { texto: string }) {
-  const linhas = texto
-    .split(/\r?\n/)
-    .map((l) => l.trim())
-    .filter(Boolean);
-  return (
-    <section
-      aria-labelledby="fontes"
-      className="mt-12 border-t border-borda pt-6 font-sans text-sm leading-relaxed text-texto-suave"
-    >
-      <h2 id="fontes" className="mb-2 font-semibold text-texto">
-        Fontes
-      </h2>
-      <ul className="flex flex-col gap-1.5">
-        {linhas.map((linha, i) => (
-          <li key={i} className="break-words">
-            {linha.split(/(https?:\/\/\S+)/g).map((parte, j) =>
-              /^https?:\/\//.test(parte) ? (
-                <a
-                  key={j}
-                  href={parte}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-destaque underline underline-offset-2"
-                >
-                  {parte}
-                </a>
-              ) : (
-                parte
-              ),
-            )}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
 }
 
 export default async function HistoriaPage({
