@@ -18,6 +18,7 @@ export function CardHistoria({
   nivel = "h3",
   resumoSempre = false,
   sizes = SIZES_CARD,
+  prioritaria = false,
 }: {
   historia: HistoriaResumo;
   /** Nível do título conforme a hierarquia da página. */
@@ -25,6 +26,8 @@ export function CardHistoria({
   /** Mostra o resumo também no celular (na home ele some no carrossel). */
   resumoSempre?: boolean;
   sizes?: string;
+  /** Imagem acima da dobra (LCP): carrega já, com prioridade alta. */
+  prioritaria?: boolean;
 }) {
   const imagem = imagemDoCard(h);
   const Titulo = nivel;
@@ -42,6 +45,7 @@ export function CardHistoria({
           <Imagem
             imagem={imagem}
             posicao="topo"
+            prioritaria={prioritaria}
             sizes={sizes}
             className="carregando-brilho aspect-[3/4] transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.06] motion-safe:group-focus-visible:scale-[1.06]"
           />

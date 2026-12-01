@@ -96,7 +96,13 @@ export function ListaHistorias({
         <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-[repeat(auto-fill,minmax(260px,1fr))] md:gap-x-7 md:gap-y-12">
           {historias.map((h, i) => (
             <li key={h.id} {...REVELAR} style={atraso((i % 4) + 1)}>
-              <CardHistoria historia={h} nivel="h2" sizes={SIZES_LISTA} />
+              {/* Os dois primeiros ficam acima da dobra (LCP). */}
+              <CardHistoria
+                historia={h}
+                nivel="h2"
+                sizes={SIZES_LISTA}
+                prioritaria={i < 2}
+              />
             </li>
           ))}
         </ul>
