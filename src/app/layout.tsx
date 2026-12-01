@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Cormorant_Garamond, Inter, Literata } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -9,6 +9,16 @@ const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+// Fonte de leitura dos textos longos (Markdown de histórias e catequeses).
+// next/font combina pesos x estilos: o itálico vem também em 600.
+const literata = Literata({
+  variable: "--font-literata",
+  subsets: ["latin"],
+  weight: ["400", "600"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -41,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${literata.variable} ${inter.variable} h-full antialiased`}
     >
       {/* suppressHydrationWarning: extensões do navegador (ex.: ColorZilla,
           cz-shortcut-listen) injetam atributos no <body> antes da hidratação.

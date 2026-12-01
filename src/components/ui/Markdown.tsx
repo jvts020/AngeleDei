@@ -4,6 +4,10 @@ import remarkGfm from "remark-gfm";
 // Renderiza o Markdown das histórias e catequeses (campo corpo_md).
 // Sem HTML cru: tags HTML no texto são descartadas (skipHtml).
 // Funciona em Server Components (página pública) e no cliente (prévia do admin).
+//
+// Corpo em Literata (font-leitura), mais legível em textos longos; títulos,
+// citações em destaque e regras decorativas continuam na Cormorant (font-serif).
+// Linhas limitadas a ~68 caracteres (max-w-[68ch]).
 
 const componentes: Components = {
   h1: ({ children }) => (
@@ -26,7 +30,9 @@ const componentes: Components = {
       {children}
     </h4>
   ),
-  p: ({ children }) => <p className="my-5 first:mt-0 last:mb-0">{children}</p>,
+  p: ({ children }) => (
+    <p className="my-[1.1em] max-w-[68ch] first:mt-0 last:mb-0">{children}</p>
+  ),
   a: ({ href = "", children }) => {
     const externo = /^https?:\/\//.test(href);
     return (
@@ -40,21 +46,26 @@ const componentes: Components = {
     );
   },
   blockquote: ({ children }) => (
-    <blockquote className="my-8 border-l-2 border-dourado pl-5 italic text-texto-suave md:pl-6 [&>p]:my-3">
+    // Citação em destaque: Cormorant itálica, maior, com filete dourado.
+    <blockquote className="my-10 max-w-[60ch] border-l-2 border-dourado pl-5 font-serif text-[22px] italic leading-[1.45] text-titulo md:pl-8 md:text-[26px] [&>p]:my-3 [&>p]:max-w-none">
       {children}
     </blockquote>
   ),
   ul: ({ children }) => (
-    <ul className="my-5 list-disc space-y-2 pl-6 marker:text-dourado">
+    <ul className="my-[1.1em] max-w-[68ch] list-disc space-y-2.5 pl-6 marker:text-destaque">
       {children}
     </ul>
   ),
   ol: ({ children }) => (
-    <ol className="my-5 list-decimal space-y-2 pl-6 marker:font-sans marker:text-sm marker:text-destaque">
+    <ol className="my-[1.1em] max-w-[68ch] list-decimal space-y-2.5 pl-6 marker:font-sans marker:text-[0.85em] marker:font-semibold marker:text-destaque">
       {children}
     </ol>
   ),
-  li: ({ children }) => <li className="pl-1">{children}</li>,
+  li: ({ children }) => (
+    <li className="pl-1.5 [&>p]:my-2 [&>ul]:mt-2.5 [&>ol]:mt-2.5">
+      {children}
+    </li>
+  ),
   hr: () => (
     <hr className="mx-auto my-12 w-24 border-0 border-t border-dourado" />
   ),
@@ -98,8 +109,8 @@ export function Markdown({
 }) {
   return (
     <div
-      className={`font-serif leading-relaxed text-texto ${
-        compacto ? "text-[17px] md:text-[18px]" : "text-[20px] md:text-[22px]"
+      className={`font-leitura leading-[1.7] text-texto ${
+        compacto ? "text-[16px] md:text-[17px]" : "text-[18px] md:text-[19px]"
       } ${className}`}
     >
       <ReactMarkdown

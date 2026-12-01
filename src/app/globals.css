@@ -58,6 +58,8 @@
   --color-noite-borda: #2c3a5e;
 
   --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  /* Leitura de textos longos (Markdown). Variável do next/font: --font-literata. */
+  --font-leitura: var(--font-literata), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
