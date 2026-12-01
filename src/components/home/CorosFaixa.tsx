@@ -1,14 +1,10 @@
+import Link from "next/link";
+import { ancoraCoro, infoHierarquia } from "@/lib/coros-info";
 import { atraso, REVELAR } from "@/lib/revelar";
 import { Imagem } from "@/components/ui/Imagem";
 import { Container } from "@/components/ui/Container";
 import type { Hierarquia } from "@/lib/dados/coros";
 import { ESPACO_SECAO, LinkSeta } from "./Secao";
-
-const NOMES_HIERARQUIA: Record<number, string> = {
-  1: "Primeira hierarquia",
-  2: "Segunda hierarquia",
-  3: "Terceira hierarquia",
-};
 
 // Seção nova (não está no mockup): os nove coros em três colunas.
 export function CorosFaixa({ hierarquias }: { hierarquias: Hierarquia[] }) {
@@ -43,21 +39,27 @@ export function CorosFaixa({ hierarquias }: { hierarquias: Hierarquia[] }) {
               className="md:px-8"
             >
               <h3 className="text-xs font-semibold uppercase tracking-[2px] text-destaque">
-                {NOMES_HIERARQUIA[h.numero] ?? `Hierarquia ${h.numero}`}
+                {infoHierarquia(h.numero).titulo}
               </h3>
-              <ul className="mt-4 flex flex-col items-center gap-3">
+              <ul className="mt-4 flex flex-col items-center gap-1">
                 {h.coros.map((c) => (
-                  <li key={c.id} className="flex items-center gap-3">
-                    {c.imagem && (
-                      <Imagem
-                        imagem={c.imagem}
-                        sizes="40px"
-                        className="carregando-brilho h-10 w-10 shrink-0 overflow-hidden rounded-full border border-borda"
-                      />
-                    )}
-                    <span className="font-serif text-2xl text-titulo md:text-[28px]">
-                      {c.nome}
-                    </span>
+                  <li key={c.id}>
+                    {/* Cada coro leva à sua âncora em /coros. */}
+                    <Link
+                      href={`/coros#${ancoraCoro(c.nome)}`}
+                      className="group inline-flex min-h-11 items-center gap-3 rounded-full px-3 transition-colors hover:text-destaque"
+                    >
+                      {c.imagem && (
+                        <Imagem
+                          imagem={c.imagem}
+                          sizes="40px"
+                          className="carregando-brilho h-10 w-10 shrink-0 overflow-hidden rounded-full border border-borda"
+                        />
+                      )}
+                      <span className="font-serif text-2xl text-titulo transition-colors group-hover:text-destaque md:text-[28px]">
+                        {c.nome}
+                      </span>
+                    </Link>
                   </li>
                 ))}
               </ul>

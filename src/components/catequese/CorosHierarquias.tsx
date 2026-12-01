@@ -1,13 +1,7 @@
 import { Imagem } from "@/components/ui/Imagem";
 import type { Hierarquia } from "@/lib/dados/coros";
+import { infoHierarquia } from "@/lib/coros-info";
 import { atraso, REVELAR } from "@/lib/revelar";
-
-// Textos das hierarquias conforme o mockup aprovado (Catequese.dc.html).
-const HIERARQUIAS: Record<number, { titulo: string; sub: string }> = {
-  1: { titulo: "Primeira hierarquia", sub: "Contemplam a Deus face a face" },
-  2: { titulo: "Segunda hierarquia", sub: "Governam a ordem da criação" },
-  3: { titulo: "Terceira hierarquia", sub: "Servem diretamente os homens" },
-};
 
 /** Bloco da lição "Os nove coros": três hierarquias com os coros do banco. */
 export function CorosHierarquias({
@@ -22,10 +16,7 @@ export function CorosHierarquias({
   return (
     <div className="flex flex-col gap-10">
       {hierarquias.map((h, hi) => {
-        const info = HIERARQUIAS[h.numero] ?? {
-          titulo: `Hierarquia ${h.numero}`,
-          sub: "",
-        };
+        const info = infoHierarquia(h.numero);
         return (
           <section
             key={h.numero}

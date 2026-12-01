@@ -11,12 +11,16 @@ export function EditorMarkdown({
   valor,
   onChange,
   erro,
+  curto = false,
 }: {
   rotulo?: string;
   valor: string;
   onChange: (valor: string) => void;
   erro?: string;
+  /** Texto curto (ex.: descrição de coro): caixa mais baixa. */
+  curto?: boolean;
 }) {
+  const altura = curto ? "min-h-[30vh]" : "min-h-[60vh]";
   const ids = useId();
   const [aba, setAba] = useState<"escrever" | "previa">("escrever");
   const palavras = useMemo(() => contarPalavras(valor), [valor]);
@@ -72,7 +76,7 @@ export function EditorMarkdown({
           aria-invalid={erro ? true : undefined}
           aria-describedby={descrito}
           spellCheck
-          className={`${CAMPO} min-h-[60vh] resize-y py-3 font-mono text-[15px] leading-relaxed`}
+          className={`${CAMPO} ${altura} resize-y py-3 font-mono text-[15px] leading-relaxed`}
         />
       </div>
       <div
@@ -80,10 +84,10 @@ export function EditorMarkdown({
         role="tabpanel"
         aria-labelledby={`${ids}-aba-previa`}
         hidden={aba !== "previa"}
-        className="min-h-[60vh] rounded-lg border border-borda bg-superficie px-5 py-6 md:px-8"
+        className={`${altura} rounded-lg border border-borda bg-superficie px-5 py-6 md:px-8`}
       >
         {valor.trim() ? (
-          <Markdown>{valor}</Markdown>
+          <Markdown compacto={curto}>{valor}</Markdown>
         ) : (
           <p className="text-sm text-texto-suave">
             Nada para pré-visualizar ainda.

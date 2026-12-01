@@ -89,13 +89,18 @@ const componentes: Components = {
 export function Markdown({
   children,
   className = "",
+  compacto = false,
 }: {
   children: string;
   className?: string;
+  /** Texto menor (ex.: descrições em cards). */
+  compacto?: boolean;
 }) {
   return (
     <div
-      className={`font-serif text-[20px] leading-relaxed text-texto md:text-[22px] ${className}`}
+      className={`font-serif leading-relaxed text-texto ${
+        compacto ? "text-[17px] md:text-[18px]" : "text-[20px] md:text-[22px]"
+      } ${className}`}
     >
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
