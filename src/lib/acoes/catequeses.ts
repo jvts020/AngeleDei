@@ -19,6 +19,7 @@ export type DadosCatequese = {
   resumo: string;
   corpo_md: string;
   referencias_cic: string;
+  fontes: string;
   status: Status;
   capa_id: number | null;
 };
@@ -43,6 +44,7 @@ const LIMITES = {
   slug: 100,
   resumo: RESUMO_MAX_CATEQUESE,
   referencias_cic: 300,
+  fontes: 4000,
   corpo_md: 200_000,
 } as const;
 
@@ -93,6 +95,9 @@ export async function salvarCatequese(
     resumo: String(entrada.resumo ?? "").trim(),
     corpo_md: String(entrada.corpo_md ?? ""),
     referencias_cic: String(entrada.referencias_cic ?? "").trim(),
+    fontes: String(entrada.fontes ?? "")
+      .replace(/\r\n/g, "\n")
+      .trim(),
   };
   const erros = validar(e);
   if (Object.keys(erros).length) return { ok: false, erros };
@@ -104,6 +109,7 @@ export async function salvarCatequese(
     resumo: e.resumo || null,
     corpo_md: e.corpo_md,
     referencias_cic: e.referencias_cic || null,
+    fontes: e.fontes || null,
     status: e.status,
     capa_id: e.capa_id,
   };

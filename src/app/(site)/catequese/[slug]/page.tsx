@@ -6,7 +6,9 @@ import { CorosHierarquias } from "@/components/catequese/CorosHierarquias";
 import { NavLicoes } from "@/components/catequese/NavLicoes";
 import { BarraLeitura } from "@/components/historias/BarraLeitura";
 import { Container } from "@/components/ui/Container";
+import { Fontes } from "@/components/ui/Fontes";
 import { Markdown } from "@/components/ui/Markdown";
+import { temMarcador } from "@/components/ui/markdown/Licao";
 import { RevelarAoRolar } from "@/components/ui/RevelarAoRolar";
 import { SLUG_NOVE_COROS } from "@/lib/catequese-regras";
 import { catequesePorSlug, catequesesLista } from "@/lib/dados/catequeses";
@@ -76,6 +78,8 @@ export default async function LicaoPage({
   const anterior = indice > 0 ? licoes[indice - 1] : null;
   const proxima = indice >= 0 && indice < total - 1 ? licoes[indice + 1] : null;
   const temTexto = licao.corpo_md.trim().length > 0;
+  // Marcador <!-- coros --> no texto: o bloco das hierarquias entra ali.
+  const corosNoMarcador = temTexto && temMarcador(licao.corpo_md, "coros");
   const hierarquias =
     licao.slug === SLUG_NOVE_COROS ? await corosPorHierarquia() : [];
   const referencias = licao.referencias_cic?.trim() || "§328–336";
@@ -143,16 +147,29 @@ export default async function LicaoPage({
           className="flex min-w-0 max-w-[720px] flex-1 flex-col gap-10"
         >
           {temTexto ? (
-            <Markdown>{licao.corpo_md}</Markdown>
+            // Bloco dos coros entra no marcador <!-- coros --> do texto;
+            // sem o marcador, vai para o fim (abaixo).
+            <Markdown
+              variante="licao"
+              insercoes={
+                corosNoMarcador
+                  ? { coros: <CorosHierarquias hierarquias={hierarquias} /> }
+                  : undefined
+              }
+            >
+              {licao.corpo_md}
+            </Markdown>
           ) : (
             <p className="py-6 text-center font-serif text-xl italic text-texto-suave">
               O texto desta lição está sendo preparado.
             </p>
           )}
 
-          {hierarquias.length > 0 && (
+          {hierarquias.length > 0 && !corosNoMarcador && (
             <CorosHierarquias hierarquias={hierarquias} />
           )}
+
+          {licao.fontes && <Fontes texto={licao.fontes} />}
 
           <aside
             {...REVELAR}

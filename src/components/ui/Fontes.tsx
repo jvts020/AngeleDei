@@ -49,7 +49,7 @@ function Linha({ texto }: { texto: string }) {
           target="_blank"
           rel="noopener noreferrer"
           title={href}
-          className="break-all text-destaque underline decoration-destaque/40 underline-offset-2 hover:decoration-destaque"
+          className="break-words text-destaque underline decoration-destaque/40 underline-offset-2 hover:decoration-destaque"
         >
           {encurtarUrl(href)}
           <span className="sr-only"> (abre em nova aba)</span>

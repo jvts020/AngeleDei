@@ -57,6 +57,7 @@ async function Conteudo({
           resumo: c.resumo ?? "",
           corpo_md: c.corpo_md,
           referencias_cic: c.referencias_cic ?? "",
+          fontes: c.fontes ?? "",
           status: c.status,
           capa: c.capa
             ? { id: c.capa.id, url: c.capa.url, alt: c.capa.alt }

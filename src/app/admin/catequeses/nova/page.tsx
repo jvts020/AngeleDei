@@ -40,6 +40,7 @@ async function Editor() {
         resumo: "",
         corpo_md: "",
         referencias_cic: "",
+        fontes: "",
         status: "rascunho",
         capa: null,
       }}

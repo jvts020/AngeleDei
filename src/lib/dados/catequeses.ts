@@ -43,6 +43,8 @@ export type CatequeseCompleta = {
   referencias_cic: string | null;
   criado_em: string;
   atualizado_em: string;
+  /** Uma fonte por linha (coluna da migration 20261201120000). */
+  fontes: string | null;
   capa: Imagem | null;
 };
 
@@ -54,14 +56,21 @@ export async function catequesePorSlug(
   cacheLife("hours");
   cacheTag("catequeses", "imagens");
 
-  const { data, error } = await createClient()
-    .from("catequeses")
-    .select(
-      `id, ordem, slug, titulo, resumo, corpo_md, referencias_cic, criado_em, atualizado_em, capa:imagens(${COLUNAS_IMAGEM})`,
-    )
-    .eq("slug", slug)
-    .eq("status", "publicado")
-    .maybeSingle<CatequeseCompleta>();
+  const colunas = `id, ordem, slug, titulo, resumo, corpo_md, referencias_cic, criado_em, atualizado_em, capa:imagens(${COLUNAS_IMAGEM})`;
+  const buscar = (extra: string) =>
+    createClient()
+      .from("catequeses")
+      .select(colunas + extra)
+      .eq("slug", slug)
+      .eq("status", "publicado")
+      .maybeSingle<CatequeseCompleta>();
+
+  let { data, error } = await buscar(", fontes");
+  // Antes da migration da coluna "fontes" (erro 42703), busca sem ela.
+  if (error?.code === "42703") {
+    ({ data, error } = await buscar(""));
+    if (data) data = { ...data, fontes: null };
+  }
   if (error) {
     console.error("catequesePorSlug:", error.message);
     return null;

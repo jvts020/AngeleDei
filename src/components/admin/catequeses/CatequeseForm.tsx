@@ -337,6 +337,29 @@ export function CatequeseForm({
           {erroDe("referencias_cic")}
         </div>
 
+        <div className="flex flex-col gap-1.5">
+          <label
+            htmlFor="c-fontes"
+            className="text-sm font-semibold text-texto"
+          >
+            Fontes
+          </label>
+          <textarea
+            id="c-fontes"
+            rows={6}
+            maxLength={4000}
+            value={v.fontes}
+            onChange={(e) => alterar("fontes", e.target.value)}
+            aria-invalid={erros.fontes ? true : undefined}
+            aria-describedby={descrito("fontes", "c-fontes-dica")}
+            className={`${CAMPO} py-2 text-sm`}
+          />
+          <p id="c-fontes-dica" className="text-xs text-texto-suave">
+            Uma fonte por linha. Links (https://…) viram links na página.
+          </p>
+          {erroDe("fontes")}
+        </div>
+
         <div>
           <SeletorImagem
             rotulo="Capa"

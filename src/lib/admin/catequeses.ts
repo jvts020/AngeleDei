@@ -22,6 +22,7 @@ export type CatequeseEdicao = {
   resumo: string | null;
   corpo_md: string;
   referencias_cic: string | null;
+  fontes: string | null;
   status: Status;
   capa: (Imagem & { url: string }) | null;
 };
@@ -47,7 +48,7 @@ export async function catequesePorId(
   const { data, error } = await supabase
     .from("catequeses")
     .select(
-      `id, ordem, titulo, slug, resumo, corpo_md, referencias_cic, status, capa:imagens(${COLUNAS_IMAGEM})`,
+      `id, ordem, titulo, slug, resumo, corpo_md, referencias_cic, fontes, status, capa:imagens(${COLUNAS_IMAGEM})`,
     )
     .eq("id", id)
     .maybeSingle<Omit<CatequeseEdicao, "capa"> & { capa: Imagem | null }>();
