@@ -1,3 +1,4 @@
+import { atraso, REVELAR } from "@/lib/revelar";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Imagem } from "@/components/ui/Imagem";
@@ -21,7 +22,7 @@ export function HistoriasDestaque({
     <section aria-labelledby="historias-titulo">
       <Container>
         <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 md:mb-10">
-          <div>
+          <div {...REVELAR}>
             <Eyebrow>Histórias</Eyebrow>
             <TituloSecao id="historias-titulo">
               Os santos e seus anjos
@@ -32,11 +33,13 @@ export function HistoriasDestaque({
         </div>
 
         <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3.5 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))] md:gap-7 md:overflow-visible md:px-0 md:pb-0">
-          {historias.map((h) => {
+          {historias.map((h, i) => {
             const imagem = imagemDoCard(h);
             return (
               <li
                 key={h.id}
+                {...REVELAR}
+                style={atraso(i + 1)}
                 className="w-[220px] shrink-0 snap-start md:w-auto"
               >
                 {/* O card inteiro (imagem, nome e título) leva à história. */}
@@ -54,7 +57,7 @@ export function HistoriasDestaque({
                         imagem={imagem}
                         posicao="topo"
                         sizes={SIZES_CARD}
-                        className="aspect-[3/4] bg-superficie-alt transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.06] motion-safe:group-focus-visible:scale-[1.06]"
+                        className="carregando-brilho aspect-[3/4] transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.06] motion-safe:group-focus-visible:scale-[1.06]"
                       />
                     ) : (
                       // Sem imagem: bloco mais baixo (4:3) para não ocupar espaço à toa.

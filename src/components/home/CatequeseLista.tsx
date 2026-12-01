@@ -1,3 +1,4 @@
+import { atraso, REVELAR } from "@/lib/revelar";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import type { CatequeseResumo } from "@/lib/dados/catequeses";
@@ -12,13 +13,17 @@ export function CatequeseLista({ licoes }: { licoes: CatequeseResumo[] }) {
   return (
     <section aria-labelledby="catequese-titulo">
       <Container>
-        <Eyebrow>Catequese</Eyebrow>
-        <TituloSecao id="catequese-titulo">Conhecer para amar</TituloSecao>
+        <div {...REVELAR}>
+          <Eyebrow>Catequese</Eyebrow>
+          <TituloSecao id="catequese-titulo">Conhecer para amar</TituloSecao>
+        </div>
 
         <ul className="mt-6 grid gap-3 md:mt-10 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
           {licoes.map((l, i) => (
             <li
               key={l.id}
+              {...REVELAR}
+              style={atraso(i + 1)}
               className={i >= VISIVEIS_NO_CELULAR ? "hidden md:block" : ""}
             >
               <Link

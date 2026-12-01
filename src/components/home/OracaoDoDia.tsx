@@ -1,3 +1,4 @@
+import { atraso, REVELAR, REVELAR_LINHA } from "@/lib/revelar";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import type { Oracao } from "@/lib/dados/oracoes";
@@ -22,9 +23,14 @@ export function OracaoDoDia({ oracao }: { oracao: Oracao }) {
         <div className="mx-auto max-w-[680px] text-center">
           <div
             aria-hidden="true"
+            {...REVELAR}
             className="flex items-center justify-center gap-3 text-dourado"
           >
-            <span className="h-px w-12 bg-dourado" />
+            <span
+              {...REVELAR_LINHA}
+              style={atraso(2)}
+              className="h-px w-12 bg-dourado"
+            />
             <svg
               width="16"
               height="16"
@@ -36,30 +42,52 @@ export function OracaoDoDia({ oracao }: { oracao: Oracao }) {
             >
               <path d="M8 1.5v13M4 5.5h8" />
             </svg>
-            <span className="h-px w-12 bg-dourado" />
+            <span
+              {...REVELAR_LINHA}
+              style={atraso(2)}
+              className="h-px w-12 bg-dourado"
+            />
           </div>
 
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[3px] text-destaque">
+          <p
+            {...REVELAR}
+            style={atraso(1)}
+            className="mt-6 text-xs font-semibold uppercase tracking-[3px] text-destaque"
+          >
             Oração do dia
           </p>
           <h2
+            {...REVELAR}
+            style={atraso(2)}
             id="oracao-do-dia"
             className="mt-3 font-serif text-[26px] font-semibold leading-tight text-titulo md:text-[32px]"
           >
             {oracao.titulo}
           </h2>
 
-          <p className="mt-6 whitespace-pre-line font-serif text-[19px] leading-relaxed text-texto md:text-[22px]">
+          <p
+            {...REVELAR}
+            style={atraso(3)}
+            className="mt-6 whitespace-pre-line font-serif text-[19px] leading-relaxed text-texto md:text-[22px]"
+          >
             {oracao.texto}
           </p>
 
           {oracao.origem && (
-            <p className="mt-4 font-serif text-[15px] italic text-texto-suave">
+            <p
+              {...REVELAR}
+              style={atraso(4)}
+              className="mt-4 font-serif text-[15px] italic text-texto-suave"
+            >
               — {oracao.origem}
             </p>
           )}
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-1 md:gap-2">
+          <div
+            {...REVELAR}
+            style={atraso(5)}
+            className="mt-8 flex flex-wrap items-center justify-center gap-1 md:gap-2"
+          >
             <CopiarOracao texto={textoParaCopiar} />
             <Link
               href="/oracoes"

@@ -1,5 +1,6 @@
 "use client";
 
+import { atraso, REVELAR } from "@/lib/revelar";
 import { useActionState } from "react";
 import { inscrever, type EstadoInscricao } from "@/lib/acoes/newsletter";
 
@@ -11,6 +12,8 @@ export function NewsletterForm() {
 
   return (
     <form
+      {...REVELAR}
+      style={atraso(1)}
       action={acao}
       aria-labelledby="newsletter-titulo"
       className="relative flex flex-col gap-3.5 rounded-[14px] border border-borda bg-superficie p-6 md:flex-[1_1_420px] md:rounded-2xl md:p-11"

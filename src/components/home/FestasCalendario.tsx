@@ -1,3 +1,4 @@
+import { REVELAR, atraso } from "@/lib/revelar";
 import type { FestaProxima } from "@/lib/dados/festas";
 import { dataCurta } from "@/lib/dados/tempo";
 
@@ -5,6 +6,7 @@ import { dataCurta } from "@/lib/dados/tempo";
 export function FestasCalendario({ festas }: { festas: FestaProxima[] }) {
   return (
     <section
+      {...REVELAR}
       aria-labelledby="festas-titulo"
       className="flex flex-col gap-3.5 rounded-[14px] bg-noite p-6 text-rodape-titulo dark:border dark:border-borda dark:border-t-2 dark:border-t-dourado md:flex-[1_1_520px] md:rounded-2xl md:p-11"
     >
@@ -18,9 +20,11 @@ export function FestasCalendario({ festas }: { festas: FestaProxima[] }) {
         Festas dos anjos
       </h2>
       <ul className="mt-2 flex flex-col gap-3">
-        {festas.map((f) => (
+        {festas.map((f, i) => (
           <li
             key={f.id}
+            {...REVELAR}
+            style={atraso(i + 2)}
             className="flex items-baseline gap-5 border-t border-noite-borda pt-3"
           >
             <strong className="min-w-[70px] font-semibold text-noite-destaque">

@@ -10,6 +10,7 @@ import { NewsletterForm } from "@/components/home/NewsletterForm";
 import { OracaoDoDia } from "@/components/home/OracaoDoDia";
 import { ESPACO_SECAO } from "@/components/home/Secao";
 import { Imagem } from "@/components/ui/Imagem";
+import { RevelarAoRolar } from "@/components/ui/RevelarAoRolar";
 import { catequesesLista } from "@/lib/dados/catequeses";
 import { corosPorHierarquia } from "@/lib/dados/coros";
 import { proximasFestas } from "@/lib/dados/festas";
@@ -51,6 +52,8 @@ export default async function Home() {
 
   return (
     <>
+      {/* Seções e cards aparecem ao entrar na tela (só transform/opacity). */}
+      <RevelarAoRolar />
       <section className="overflow-hidden bg-fundo-hero pb-12 pt-7 text-texto md:pb-24 md:pt-16 lg:pb-20 lg:pt-12">
         <Container className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:gap-16">
           <div className="flex flex-col gap-4 md:flex-[1_1_520px] md:gap-6">
@@ -94,7 +97,7 @@ export default async function Home() {
                   arco
                   prioritaria
                   sizes="(min-width: 1024px) 560px, (min-width: 768px) 90vw, 100vw"
-                  className="aspect-[4/5] border border-borda bg-superficie-alt md:aspect-[3/4]"
+                  className="carregando-brilho aspect-[4/5] border border-borda md:aspect-[3/4]"
                 />
               ) : (
                 // Sem imagem "hero-home" no banco: placeholder no formato do mockup.

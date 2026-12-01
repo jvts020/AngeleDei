@@ -181,3 +181,61 @@ body {
     transition: none;
   }
 }
+
+/* ---------- Revelar ao rolar (RevelarAoRolar) ---------- */
+/* Só esconde depois que o JS adiciona .revelar-ativo: sem JS, tudo aparece. */
+
+.revelar-ativo [data-revelar] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms ease-out,
+    transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.revelar-ativo [data-revelar="linha"] {
+  transform: scaleX(0);
+  transform-origin: center;
+}
+
+.revelar-ativo [data-revelar][data-visivel] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Brilho de carregamento das imagens ---------- */
+/* Fica atrás da imagem (é fundo do container) e para após ~7s. */
+
+.carregando-brilho {
+  background-color: var(--superficie-alt);
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in srgb, var(--superficie) 60%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: carregando-brilho 1.4s ease-in-out 5;
+}
+
+@keyframes carregando-brilho {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revelar-ativo [data-revelar] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .carregando-brilho {
+    animation: none;
+  }
+}
