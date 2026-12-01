@@ -6,6 +6,7 @@ export type Coro = {
   id: number;
   hierarquia: number;
   nome: string;
+  descricao_md: string | null;
   imagem: Imagem | null;
 };
 
@@ -19,7 +20,9 @@ export async function corosPorHierarquia(): Promise<Hierarquia[]> {
 
   const { data, error } = await createClient()
     .from("coros")
-    .select(`id, hierarquia, nome, imagem:imagens(${COLUNAS_IMAGEM})`)
+    .select(
+      `id, hierarquia, nome, descricao_md, imagem:imagens(${COLUNAS_IMAGEM})`,
+    )
     .order("id")
     .returns<Coro[]>();
 

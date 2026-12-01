@@ -1,13 +1,15 @@
 import type { MetadataRoute } from "next";
+import { mapaDasCatequeses } from "@/lib/dados/catequeses";
 import { mapaDasHistorias, tagsComHistorias } from "@/lib/dados/historias";
 import { urlAbsoluta } from "@/lib/site";
 
-// Só rotas que existem hoje. Ao criar /catequese, /coros, /oracoes,
+// Só rotas que existem hoje. Ao criar /coros, /oracoes,
 // /calendario e /sobre, adicione-as aqui.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [historias, tags] = await Promise.all([
+  const [historias, tags, licoes] = await Promise.all([
     mapaDasHistorias(),
     tagsComHistorias(),
+    mapaDasCatequeses(),
   ]);
 
   return [
@@ -27,6 +29,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: urlAbsoluta(`/historias/tema/${t.slug}`),
       changeFrequency: "weekly" as const,
       priority: 0.5,
+    })),
+    {
+      url: urlAbsoluta("/catequese"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    ...licoes.map((l) => ({
+      url: urlAbsoluta(`/catequese/${l.slug}`),
+      lastModified: new Date(l.atualizado_em),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     })),
   ];
 }

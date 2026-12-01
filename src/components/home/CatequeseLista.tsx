@@ -1,5 +1,5 @@
 import { atraso, REVELAR } from "@/lib/revelar";
-import Link from "next/link";
+import { CardLicao } from "@/components/catequese/CardLicao";
 import { Container } from "@/components/ui/Container";
 import type { CatequeseResumo } from "@/lib/dados/catequeses";
 import { Eyebrow, LinkSeta, TituloSecao } from "./Secao";
@@ -26,24 +26,7 @@ export function CatequeseLista({ licoes }: { licoes: CatequeseResumo[] }) {
               style={atraso(i + 1)}
               className={i >= VISIVEIS_NO_CELULAR ? "hidden md:block" : ""}
             >
-              <Link
-                href={`/catequese/${l.slug}`}
-                className="group flex h-full items-center gap-3.5 rounded-xl border border-borda bg-superficie px-[18px] py-4 transition duration-200 hover:border-destaque motion-safe:hover:-translate-y-0.5 md:items-start md:gap-5 md:px-7 md:py-[26px]"
-              >
-                <span className="min-w-10 font-serif text-[26px] leading-none text-destaque md:text-4xl">
-                  {String(l.ordem).padStart(2, "0")}
-                </span>
-                <span className="flex flex-col gap-1.5">
-                  <strong className="text-[15px] font-semibold text-titulo transition-colors group-hover:text-destaque md:text-[17px]">
-                    {l.titulo}
-                  </strong>
-                  {l.resumo && (
-                    <span className="hidden text-sm leading-normal text-texto-suave md:block">
-                      {l.resumo}
-                    </span>
-                  )}
-                </span>
-              </Link>
+              <CardLicao licao={l} posicao={i + 1} />
             </li>
           ))}
         </ul>

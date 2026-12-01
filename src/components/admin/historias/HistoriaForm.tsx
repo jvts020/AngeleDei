@@ -10,7 +10,6 @@ import {
   useState,
   useTransition,
 } from "react";
-import { Markdown } from "@/components/ui/Markdown";
 import {
   salvarHistoria,
   type DadosHistoria,
@@ -18,14 +17,14 @@ import {
 } from "@/lib/acoes/historias";
 import {
   RESUMO_MAX,
-  contarPalavras,
   pendenciasParaPublicar,
-  tempoDeLeitura,
   type Status,
 } from "@/lib/historias-regras";
 import { slugify } from "@/lib/slug";
+import { EditorMarkdown } from "../EditorMarkdown";
 import { BOTAO_PRIMARIO, BOTAO_SECUNDARIO, CAMPO } from "../estilos";
 import { SeletorImagem, type ImagemEscolhida } from "../imagens/SeletorImagem";
+import { useEditorProtegido } from "../useEditorProtegido";
 import { SeletorTags, type TagEscolhida } from "./SeletorTags";
 
 export type HistoriaInicial = {
@@ -98,18 +97,15 @@ export function HistoriaForm({
   const [slugSalvo, setSlugSalvo] = useState(inicial.slug);
   const [todasTags, setTodasTags] = useState(todasIniciais);
   const [slugManual, setSlugManual] = useState(idInicial !== null);
-  const [aba, setAba] = useState<"escrever" | "previa">("escrever");
   const [erros, setErros] = useState<ErrosHistoria>({});
   const [salvoEm, setSalvoEm] = useState<string | null>(null);
   const [pendente, iniciar] = useTransition();
 
   const sujo = retrato(v) !== salvo;
-  const sujoRef = useRef(sujo);
-  useEffect(() => {
-    sujoRef.current = sujo;
-  }, [sujo]);
+  // Ctrl+S e aviso de alterações não salvas (compartilhado com catequeses).
+  const salvarAtual = useRef<() => void>(() => {});
+  const sujoRef = useEditorProtegido(sujo, () => salvarAtual.current());
 
-  const palavras = useMemo(() => contarPalavras(v.corpo_md), [v.corpo_md]);
   const faltaPublicar = useMemo(() => pendenciasParaPublicar(v), [v]);
 
   function alterar<K extends keyof HistoriaInicial>(
@@ -176,48 +172,12 @@ export function HistoriaForm({
         router.replace(`/admin/historias/${r.id}`);
       }
     });
-  }, [id, v, pendente, router]);
+  }, [id, v, pendente, router, sujoRef]);
 
-  // Ctrl+S / Cmd+S salva.
+  // Mantém o atalho e o aviso de saída chamando sempre o salvar mais recente.
   useEffect(() => {
-    function aoTeclar(e: KeyboardEvent) {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
-        e.preventDefault();
-        salvar();
-      }
-    }
-    window.addEventListener("keydown", aoTeclar);
-    return () => window.removeEventListener("keydown", aoTeclar);
+    salvarAtual.current = salvar;
   }, [salvar]);
-
-  // Aviso ao sair com alterações não salvas: fechar/recarregar a aba e
-  // clicar em links internos (navegação do Next não dispara beforeunload).
-  useEffect(() => {
-    function antesDeSair(e: BeforeUnloadEvent) {
-      if (!sujoRef.current) return;
-      e.preventDefault();
-      e.returnValue = "";
-    }
-    function aoClicar(e: MouseEvent) {
-      if (!sujoRef.current || e.defaultPrevented || e.button !== 0) return;
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = (e.target as Element).closest?.("a[href]");
-      if (!(a instanceof HTMLAnchorElement) || a.target === "_blank") return;
-      const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || url.pathname === location.pathname)
-        return;
-      if (!window.confirm("Há alterações não salvas. Sair mesmo assim?")) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    }
-    window.addEventListener("beforeunload", antesDeSair);
-    document.addEventListener("click", aoClicar, true);
-    return () => {
-      window.removeEventListener("beforeunload", antesDeSair);
-      document.removeEventListener("click", aoClicar, true);
-    };
-  }, []);
 
   const descrito = (campo: keyof ErrosHistoria, ...extras: string[]) =>
     [erros[campo] ? `h-${campo}-erro` : "", ...extras]
@@ -317,85 +277,11 @@ export function HistoriaForm({
           {erroDe("resumo")}
         </div>
 
-        {/* Corpo: abas Escrever / Pré-visualizar */}
-        <div className="flex flex-col gap-1.5">
-          <div className="flex flex-wrap items-end justify-between gap-2">
-            <span
-              id="h-corpo-rotulo"
-              className="text-sm font-semibold text-texto"
-            >
-              Corpo (Markdown)
-            </span>
-            <div
-              role="tablist"
-              aria-labelledby="h-corpo-rotulo"
-              className="flex gap-1"
-            >
-              {(["escrever", "previa"] as const).map((a) => (
-                <button
-                  key={a}
-                  type="button"
-                  role="tab"
-                  id={`h-aba-${a}`}
-                  aria-selected={aba === a}
-                  aria-controls={`h-painel-${a}`}
-                  onClick={() => setAba(a)}
-                  className={`min-h-11 rounded-full px-4 text-sm font-semibold transition-colors ${
-                    aba === a
-                      ? "bg-titulo text-superficie"
-                      : "text-texto-suave hover:bg-superficie-alt"
-                  }`}
-                >
-                  {a === "escrever" ? "Escrever" : "Pré-visualizar"}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div
-            id="h-painel-escrever"
-            role="tabpanel"
-            aria-labelledby="h-aba-escrever"
-            hidden={aba !== "escrever"}
-          >
-            <label htmlFor="h-corpo" className="sr-only">
-              Corpo da história em Markdown
-            </label>
-            <textarea
-              id="h-corpo"
-              value={v.corpo_md}
-              onChange={(e) => alterar("corpo_md", e.target.value)}
-              aria-invalid={erros.corpo_md ? true : undefined}
-              aria-describedby={descrito("corpo_md", "h-corpo-dica")}
-              spellCheck
-              className={`${CAMPO} min-h-[60vh] resize-y py-3 font-mono text-[15px] leading-relaxed`}
-            />
-          </div>
-          <div
-            id="h-painel-previa"
-            role="tabpanel"
-            aria-labelledby="h-aba-previa"
-            hidden={aba !== "previa"}
-            className="min-h-[60vh] rounded-lg border border-borda bg-superficie px-5 py-6 md:px-8"
-          >
-            {v.corpo_md.trim() ? (
-              <Markdown>{v.corpo_md}</Markdown>
-            ) : (
-              <p className="text-sm text-texto-suave">
-                Nada para pré-visualizar ainda.
-              </p>
-            )}
-          </div>
-          <p
-            id="h-corpo-dica"
-            className="text-xs tabular-nums text-texto-suave"
-          >
-            {palavras.toLocaleString("pt-BR")}{" "}
-            {palavras === 1 ? "palavra" : "palavras"} · ~
-            {tempoDeLeitura(v.corpo_md)} min de leitura · ## título, &gt;
-            citação, **negrito**, *itálico*, - lista, [link](https://…)
-          </p>
-          {erroDe("corpo_md")}
-        </div>
+        <EditorMarkdown
+          valor={v.corpo_md}
+          onChange={(t) => alterar("corpo_md", t)}
+          erro={erros.corpo_md}
+        />
       </div>
 
       {/* Coluna lateral */}
