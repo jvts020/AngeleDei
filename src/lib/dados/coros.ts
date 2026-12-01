@@ -7,6 +7,12 @@ export type Coro = {
   hierarquia: number;
   nome: string;
   descricao_md: string | null;
+  /** Conteúdo estruturado (migration 20261201160000). */
+  significado: string | null;
+  missao: string | null;
+  /** Citações bíblicas separadas por ";". */
+  referencias: string | null;
+  frase: string | null;
   imagem: Imagem | null;
 };
 
@@ -21,7 +27,7 @@ export async function corosPorHierarquia(): Promise<Hierarquia[]> {
   const { data, error } = await createClient()
     .from("coros")
     .select(
-      `id, hierarquia, nome, descricao_md, imagem:imagens(${COLUNAS_IMAGEM})`,
+      `id, hierarquia, nome, descricao_md, significado, missao, referencias, frase, imagem:imagens(${COLUNAS_IMAGEM})`,
     )
     .order("id")
     .returns<Coro[]>();

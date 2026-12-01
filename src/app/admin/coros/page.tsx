@@ -85,11 +85,17 @@ async function Lista({
                       {c.nome}
                     </span>
                     <span className="block truncate text-sm text-texto-suave">
-                      {c.descricao_md
-                        ? c.descricao_md.replace(/\s+/g, " ")
-                        : "Sem descrição"}
+                      {c.frase ?? "Sem frase"}
                       {" · "}
-                      {c.imagem ? "com imagem" : "sem imagem"}
+                      {
+                        [
+                          c.significado,
+                          c.missao,
+                          c.referencias,
+                          c.frase,
+                        ].filter(Boolean).length
+                      }
+                      /4 campos · {c.imagem ? "com imagem" : "sem imagem"}
                     </span>
                   </span>
                   <span className="text-sm font-medium text-texto-suave">

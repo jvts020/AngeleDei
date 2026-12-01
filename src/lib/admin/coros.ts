@@ -9,12 +9,16 @@ export type CoroAdmin = {
   hierarquia: number;
   nome: string;
   descricao_md: string | null;
+  significado: string | null;
+  missao: string | null;
+  referencias: string | null;
+  frase: string | null;
   imagem: (Imagem & { url: string }) | null;
 };
 
 type Linha = Omit<CoroAdmin, "imagem"> & { imagem: Imagem | null };
 
-const COLUNAS = `id, hierarquia, nome, descricao_md, imagem:imagens(${COLUNAS_IMAGEM})`;
+const COLUNAS = `id, hierarquia, nome, descricao_md, significado, missao, referencias, frase, imagem:imagens(${COLUNAS_IMAGEM})`;
 
 function comUrl(c: Linha): CoroAdmin {
   return {

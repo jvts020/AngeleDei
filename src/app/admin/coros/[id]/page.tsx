@@ -59,6 +59,10 @@ async function Conteudo({
       <CoroForm
         id={c.id}
         inicial={{
+          significado: c.significado ?? "",
+          missao: c.missao ?? "",
+          referencias: c.referencias ?? "",
+          frase: c.frase ?? "",
           descricao_md: c.descricao_md ?? "",
           imagem: c.imagem
             ? { id: c.imagem.id, url: c.imagem.url, alt: c.imagem.alt }

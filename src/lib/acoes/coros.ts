@@ -5,10 +5,26 @@ import { redirect } from "next/navigation";
 import { lerSessao } from "@/lib/auth/sessao";
 import { createClient } from "@/lib/supabase/server";
 
-export type DadosCoro = { descricao_md: string; imagem_id: number | null };
+export type DadosCoro = {
+  significado: string;
+  missao: string;
+  referencias: string;
+  frase: string;
+  /** "Para saber mais" (Markdown, opcional). */
+  descricao_md: string;
+  imagem_id: number | null;
+};
 export type ErrosCoro = Partial<Record<keyof DadosCoro | "geral", string>>;
 
-/** Salva descrição e imagem de um dos 9 coros; sucesso volta à lista. */
+const LIMITES = {
+  significado: 300,
+  missao: 2000,
+  referencias: 300,
+  frase: 160,
+  descricao_md: 5000,
+} as const;
+
+/** Salva o conteúdo e a imagem de um dos 9 coros; sucesso volta à lista. */
 export async function salvarCoro(
   id: number,
   entrada: DadosCoro,
@@ -22,14 +38,33 @@ export async function salvarCoro(
     };
   }
 
-  const descricao = String(entrada.descricao_md ?? "")
-    .replace(/\r\n/g, "\n")
-    .trim();
+  const limpar = (t: unknown) =>
+    String(t ?? "")
+      .replace(/\r\n/g, "\n")
+      .trim();
+  const textos = {
+    significado: limpar(entrada.significado),
+    missao: limpar(entrada.missao),
+    // Normaliza "Ef 1,21 ;Cl 1,16" → "Ef 1,21; Cl 1,16".
+    referencias: limpar(entrada.referencias)
+      .split(";")
+      .map((r) => r.trim())
+      .filter(Boolean)
+      .join("; "),
+    frase: limpar(entrada.frase),
+    descricao_md: limpar(entrada.descricao_md),
+  };
   const imagemId = entrada.imagem_id;
+
   const erros: ErrosCoro = {};
   if (!Number.isInteger(id) || id < 1 || id > 9) erros.geral = "Coro inválido.";
-  if (descricao.length > 5000)
-    erros.descricao_md = "Máximo de 5.000 caracteres.";
+  for (const [campo, max] of Object.entries(LIMITES) as [
+    keyof typeof LIMITES,
+    number,
+  ][]) {
+    if (textos[campo].length > max)
+      erros[campo] = `Máximo de ${max.toLocaleString("pt-BR")} caracteres.`;
+  }
   if (imagemId !== null && !(Number.isInteger(imagemId) && imagemId > 0))
     erros.imagem_id = "Imagem inválida.";
   if (Object.keys(erros).length) return { ok: false, erros };
@@ -37,7 +72,14 @@ export async function salvarCoro(
   const supabase = await createClient();
   const { error } = await supabase
     .from("coros")
-    .update({ descricao_md: descricao || null, imagem_id: imagemId })
+    .update({
+      significado: textos.significado || null,
+      missao: textos.missao || null,
+      referencias: textos.referencias || null,
+      frase: textos.frase || null,
+      descricao_md: textos.descricao_md || null,
+      imagem_id: imagemId,
+    })
     .eq("id", id);
   if (error) {
     if (error.code === "23503")
