@@ -50,7 +50,7 @@ export function SecaoCoro({
             arco
             posicao="topo"
             sizes="(min-width: 1240px) 420px, (min-width: 768px) 42vw, 100vw"
-            className="coro-arco carregando-brilho aspect-[4/5] border border-borda"
+            className="coro-arco carregando-brilho aspect-[4/5]"
           />
         ) : (
           // Sem imagem: arco com o número do coro em destaque.

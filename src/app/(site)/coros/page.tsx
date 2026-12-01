@@ -93,7 +93,7 @@ export default async function CorosPage() {
                 prioritaria
                 posicao="topo"
                 sizes="(min-width: 1024px) 400px, (min-width: 768px) 340px, 100vw"
-                className="carregando-brilho aspect-[4/5] border border-borda"
+                className="carregando-brilho aspect-[4/5]"
               />
             </div>
           )}
