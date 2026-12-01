@@ -17,14 +17,7 @@ const nextConfig: NextConfig = {
     ],
   },
   partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  // Tailwind v4 roda via PostCSS (postcss.config.mjs), não por loader do Turbopack.
 };
 
 export default nextConfig;

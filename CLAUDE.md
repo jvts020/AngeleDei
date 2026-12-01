@@ -4,6 +4,7 @@ Site católico sobre os Santos Anjos: histórias dos santos com seus anjos da gu
 
 ## Stack
 - Next.js (App Router, TypeScript, `src/`), Tailwind CSS
+- Tailwind v4 via @tailwindcss/postcss (postcss.config.mjs); não usar loader turbopack
 - Supabase (Postgres + Auth + Storage), região São Paulo, plano free
 - Hospedagem: Vercel (deploy automático pela branch `main`)
 - Desenvolvimento no Windows, VS Code
