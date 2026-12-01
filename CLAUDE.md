@@ -23,7 +23,7 @@ Site católico sobre os Santos Anjos: histórias dos santos com seus anjos da gu
 
 ## Identidade visual (do mockup aprovado)
 - Referência visual: docs/mockup/*.dc.html — seguir estrutura, textos e espaçamentos; placeholders [..] viram conteúdo do banco.
-- Temas: claro (padrão) e escuro, via `next-themes` com `data-theme` no `<html>` (sem seguir o sistema). Alternância pelo `ThemeToggle` no header. Variante Tailwind `dark:` segue `[data-theme=dark]`.
+- Temas: escuro (padrão) e claro, via `next-themes` com `data-theme` no `<html>` (sem seguir o sistema). Alternância pelo `ThemeToggle` no header. Variante Tailwind `dark:` segue `[data-theme=dark]`.
 - **Componentes usam apenas tokens semânticos (classes como `bg-fundo`, `text-titulo`), nunca hex.** Os valores ficam só em `src/app/globals.css`.
 
   | Token | Claro | Escuro | Uso |

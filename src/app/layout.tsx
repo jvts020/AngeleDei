@@ -59,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body suppressHydrationWarning className="flex min-h-full flex-col">
         <ThemeProvider
           attribute="data-theme"
-          defaultTheme="light"
+          defaultTheme="dark"
           enableSystem={false}
         >
           {/* Header/Footer/BottomNav ficam em (site)/layout.tsx. */}
