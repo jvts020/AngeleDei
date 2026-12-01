@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
+// Pílula com borda, ícone + texto visível, alvo de 44px.
 const BOTAO =
-  "flex h-11 w-11 items-center justify-center rounded-full border border-texto-suave/50 text-titulo transition-colors hover:border-destaque hover:text-destaque";
+  "inline-flex min-h-11 items-center gap-2 rounded-full border border-texto-suave/50 px-4 text-sm font-medium text-titulo transition-colors hover:border-destaque hover:text-destaque";
 
 /** Compartilhar no WhatsApp e copiar o link da página atual. */
 export function Compartilhar({ titulo }: { titulo: string }) {
@@ -42,13 +43,8 @@ export function Compartilhar({ titulo }: { titulo: string }) {
   }
 
   return (
-    <div className="flex items-center gap-2.5">
-      <button
-        type="button"
-        onClick={whatsapp}
-        aria-label="Compartilhar no WhatsApp"
-        className={BOTAO}
-      >
+    <div className="flex flex-wrap items-center gap-2.5">
+      <button type="button" onClick={whatsapp} className={BOTAO}>
         <svg
           aria-hidden="true"
           width="18"
@@ -62,13 +58,9 @@ export function Compartilhar({ titulo }: { titulo: string }) {
         >
           <path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z" />
         </svg>
+        WhatsApp
       </button>
-      <button
-        type="button"
-        onClick={copiar}
-        aria-label="Copiar link"
-        className={BOTAO}
-      >
+      <button type="button" onClick={copiar} className={BOTAO}>
         <svg
           aria-hidden="true"
           width="18"
@@ -82,6 +74,7 @@ export function Compartilhar({ titulo }: { titulo: string }) {
         >
           <path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1" />
         </svg>
+        Copiar link
       </button>
       <span
         role="status"

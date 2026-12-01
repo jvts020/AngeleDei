@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cruz } from "@/components/home/Secao";
 import { BarraLeitura } from "@/components/historias/BarraLeitura";
+import { CardHistoria } from "@/components/historias/CardHistoria";
 import { Compartilhar } from "@/components/historias/Compartilhar";
 import { Container } from "@/components/ui/Container";
 import { Imagem } from "@/components/ui/Imagem";
@@ -127,6 +128,7 @@ export default async function HistoriaPage({
   );
 
   const imagem = historia.capa ?? historia.santo?.retrato ?? null;
+  const temTexto = historia.corpo_md.trim().length > 0;
   const anos = anosDeVida(historia.santo);
   const dadosSanto = historia.santo
     ? (
@@ -234,7 +236,8 @@ export default async function HistoriaPage({
                     {t.nome}
                   </li>
                 ))}
-                {historia.tempo_leitura && (
+                {/* Só com texto: corpo vazio não tem tempo de leitura. */}
+                {temTexto && historia.tempo_leitura && (
                   <li className="rounded-full bg-superficie-alt px-3.5 py-2">
                     {historia.tempo_leitura} min de leitura
                   </li>
@@ -249,10 +252,10 @@ export default async function HistoriaPage({
               id="leitura"
               className="min-w-0 max-w-[720px] lg:flex-[999_1_560px]"
             >
-              {historia.corpo_md.trim() ? (
+              {temTexto ? (
                 <Markdown>{historia.corpo_md}</Markdown>
               ) : (
-                <p className="text-texto-suave">
+                <p className="py-10 text-center font-serif text-xl italic text-texto-suave">
                   O texto desta história está sendo preparado.
                 </p>
               )}
@@ -340,22 +343,20 @@ export default async function HistoriaPage({
             >
               Outras histórias
             </h2>
-            <ul className="grid gap-6 md:grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
+            {/* Carrossel com scroll-snap no celular; 3 colunas no desktop. */}
+            <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-7 md:overflow-visible md:px-0 md:pb-0">
               {outras.map((h, i) => (
-                <li key={h.id} {...REVELAR} style={atraso(i + 1)}>
-                  <Link
-                    href={`/historias/${h.slug}`}
-                    className="group flex h-full flex-col gap-2 rounded-xl border border-transparent bg-superficie p-7 transition duration-200 hover:border-destaque motion-safe:hover:-translate-y-0.5"
-                  >
-                    {h.santo && (
-                      <span className="text-xs font-semibold uppercase tracking-[1.5px] text-destaque">
-                        {h.santo.nome}
-                      </span>
-                    )}
-                    <span className="font-serif text-2xl font-semibold text-titulo transition-colors group-hover:text-destaque">
-                      {h.titulo}
-                    </span>
-                  </Link>
+                <li
+                  key={h.id}
+                  {...REVELAR}
+                  style={atraso(i + 1)}
+                  className="w-[260px] shrink-0 snap-start md:w-auto"
+                >
+                  <CardHistoria
+                    historia={h}
+                    compacto
+                    sizes="(min-width: 1240px) 370px, (min-width: 768px) 30vw, 260px"
+                  />
                 </li>
               ))}
             </ul>

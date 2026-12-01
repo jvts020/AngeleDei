@@ -19,6 +19,7 @@ export function CardHistoria({
   resumoSempre = false,
   sizes = SIZES_CARD,
   prioritaria = false,
+  compacto = false,
 }: {
   historia: HistoriaResumo;
   /** Nível do título conforme a hierarquia da página. */
@@ -28,6 +29,9 @@ export function CardHistoria({
   sizes?: string;
   /** Imagem acima da dobra (LCP): carrega já, com prioridade alta. */
   prioritaria?: boolean;
+  /** Variante compacta (ex.: "Outras histórias"): imagem 4:3, título menor
+   *  e resumo em até 2 linhas, também no celular. */
+  compacto?: boolean;
 }) {
   const imagem = imagemDoCard(h);
   const Titulo = nivel;
@@ -47,7 +51,9 @@ export function CardHistoria({
             posicao="topo"
             prioritaria={prioritaria}
             sizes={sizes}
-            className="carregando-brilho aspect-[3/4] transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.06] motion-safe:group-focus-visible:scale-[1.06]"
+            className={`carregando-brilho transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.06] motion-safe:group-focus-visible:scale-[1.06] ${
+              compacto ? "aspect-[4/3]" : "aspect-[3/4]"
+            }`}
           />
         ) : (
           // Sem imagem: bloco mais baixo (4:3) para não ocupar espaço à toa.
@@ -87,12 +93,18 @@ export function CardHistoria({
           {h.santo.nome}
         </span>
       )}
-      <Titulo className="font-serif text-[21px] font-semibold leading-[1.15] text-titulo transition-colors group-hover:text-destaque md:text-[26px]">
+      <Titulo
+        className={`font-serif font-semibold leading-[1.15] text-titulo transition-colors group-hover:text-destaque ${
+          compacto ? "text-[21px] md:text-[23px]" : "text-[21px] md:text-[26px]"
+        }`}
+      >
         {h.titulo}
       </Titulo>
       {h.resumo && (
         <p
-          className={`text-[15px] leading-[1.55] text-texto-suave ${resumoSempre ? "" : "hidden md:block"}`}
+          className={`text-[15px] leading-[1.55] text-texto-suave ${
+            compacto ? "line-clamp-2" : resumoSempre ? "" : "hidden md:block"
+          }`}
         >
           {h.resumo}
         </p>
