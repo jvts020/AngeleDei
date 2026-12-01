@@ -42,3 +42,50 @@ const MESES_CURTOS = [
 export function dataCurta(dia: number, mes: number): string {
   return `${dia} ${MESES_CURTOS[mes - 1]}`;
 }
+
+export const MESES = [
+  "janeiro",
+  "fevereiro",
+  "março",
+  "abril",
+  "maio",
+  "junho",
+  "julho",
+  "agosto",
+  "setembro",
+  "outubro",
+  "novembro",
+  "dezembro",
+];
+
+/** "29 de setembro"; dia 1 vira "1º de outubro" (uso brasileiro). */
+export function dataPorExtenso(dia: number, mes: number): string {
+  return `${dia === 1 ? "1º" : dia} de ${MESES[mes - 1]}`;
+}
+
+/** Dia/mês existem em algum ano? (29/02 vale: existe em anos bissextos). */
+export function diaMesValido(dia: number, mes: number): boolean {
+  if (!Number.isInteger(dia) || !Number.isInteger(mes)) return false;
+  if (mes < 1 || mes > 12 || dia < 1) return false;
+  // 2024 é bissexto: cobre 29/02.
+  return dia <= new Date(Date.UTC(2024, mes, 0)).getUTCDate();
+}
+
+function bissexto(ano: number) {
+  return (ano % 4 === 0 && ano % 100 !== 0) || ano % 400 === 0;
+}
+
+/**
+ * Dias até a próxima ocorrência de dia/mês a partir de `hoje` (0 = hoje).
+ * 29/02 em ano comum pula para o próximo ano bissexto.
+ */
+export function diasAte(dia: number, mes: number, hoje: DataLocal): number {
+  const inicio = Date.UTC(hoje.ano, hoje.mes - 1, hoje.dia);
+  let ano = hoje.ano;
+  for (let tentativas = 0; tentativas < 9; tentativas++, ano++) {
+    if (dia === 29 && mes === 2 && !bissexto(ano)) continue;
+    const alvo = Date.UTC(ano, mes - 1, dia);
+    if (alvo >= inicio) return Math.round((alvo - inicio) / DIA_MS);
+  }
+  return Number.POSITIVE_INFINITY;
+}

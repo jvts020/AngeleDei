@@ -36,3 +36,23 @@ export async function oracaoDoDia(): Promise<Oracao | null> {
 
   return data[numeroDoDia(hojeSaoPaulo()) % data.length];
 }
+
+/** Todas as orações publicadas, na ordem do campo `ordem` (página /oracoes). */
+export async function oracoesPublicadas(): Promise<Oracao[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("oracoes");
+
+  const { data, error } = await createClient()
+    .from("oracoes")
+    .select("id, slug, titulo, texto, origem")
+    .eq("status", "publicado")
+    .order("ordem", { ascending: true, nullsFirst: false })
+    .order("id")
+    .returns<Oracao[]>();
+  if (error) {
+    console.error("oracoesPublicadas:", error.message);
+    return [];
+  }
+  return data ?? [];
+}

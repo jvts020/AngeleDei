@@ -3,8 +3,7 @@ import { mapaDasCatequeses } from "@/lib/dados/catequeses";
 import { mapaDasHistorias, tagsComHistorias } from "@/lib/dados/historias";
 import { urlAbsoluta } from "@/lib/site";
 
-// Só rotas que existem hoje. Ao criar /coros, /oracoes,
-// /calendario e /sobre, adicione-as aqui.
+// Só rotas que existem hoje. Ao criar /coros e /sobre, adicione-as aqui.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [historias, tags, licoes] = await Promise.all([
     mapaDasHistorias(),
@@ -41,5 +40,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    { url: urlAbsoluta("/oracoes"), changeFrequency: "monthly", priority: 0.7 },
+    {
+      url: urlAbsoluta("/calendario"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
   ];
 }

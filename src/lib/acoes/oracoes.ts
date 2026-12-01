@@ -1,0 +1,148 @@
+"use server";
+
+import { updateTag } from "next/cache";
+import { redirect } from "next/navigation";
+import { listarOracoes } from "@/lib/admin/oracoes-festas";
+import { lerSessao } from "@/lib/auth/sessao";
+import type { Status } from "@/lib/historias-regras";
+import { SLUG_RE } from "@/lib/slug";
+import { createClient } from "@/lib/supabase/server";
+
+export type DadosOracao = {
+  titulo: string;
+  slug: string;
+  texto: string;
+  origem: string;
+  status: Status;
+};
+export type ErrosOracao = Partial<Record<keyof DadosOracao | "geral", string>>;
+
+const MSG_SEM_PERMISSAO =
+  "Sua sessão expirou ou você não tem permissão. Entre de novo.";
+
+function validar(e: DadosOracao): ErrosOracao {
+  const erros: ErrosOracao = {};
+  if (!e.titulo) erros.titulo = "Informe o título.";
+  else if (e.titulo.length > 200) erros.titulo = "Máximo de 200 caracteres.";
+  if (!e.slug) erros.slug = "Informe o endereço (slug).";
+  else if (!SLUG_RE.test(e.slug) || e.slug.length > 100)
+    erros.slug = "Use só letras minúsculas, números e hífen.";
+  if (!e.texto.trim()) erros.texto = "Informe o texto da oração.";
+  else if (e.texto.length > 10_000)
+    erros.texto = "Máximo de 10.000 caracteres.";
+  if (e.origem.length > 200) erros.origem = "Máximo de 200 caracteres.";
+  if (e.status !== "rascunho" && e.status !== "publicado")
+    erros.status = "Status inválido.";
+  return erros;
+}
+
+/** Cria (id = null) ou atualiza; sucesso volta à lista com aviso. */
+export async function salvarOracao(
+  id: number | null,
+  entrada: DadosOracao,
+): Promise<{ ok: false; erros: ErrosOracao }> {
+  if ((await lerSessao()).estado !== "ok")
+    return { ok: false, erros: { geral: MSG_SEM_PERMISSAO } };
+
+  const e: DadosOracao = {
+    titulo: String(entrada.titulo ?? "").trim(),
+    slug: String(entrada.slug ?? "")
+      .trim()
+      .toLowerCase(),
+    // Quebras de linha são preservadas; só remove espaços nas pontas.
+    texto: String(entrada.texto ?? "")
+      .replace(/\r\n/g, "\n")
+      .trim(),
+    origem: String(entrada.origem ?? "").trim(),
+    status: entrada.status,
+  };
+  const erros = validar(e);
+  if (Object.keys(erros).length) return { ok: false, erros };
+
+  const supabase = await createClient();
+  const linha = {
+    titulo: e.titulo,
+    slug: e.slug,
+    texto: e.texto,
+    origem: e.origem || null,
+    status: e.status,
+  };
+
+  let error;
+  if (id) {
+    ({ error } = await supabase.from("oracoes").update(linha).eq("id", id));
+  } else {
+    // Nova oração vai para o fim da lista.
+    const atuais = await listarOracoes();
+    const ultima = Math.max(0, ...atuais.map((o) => o.ordem ?? 0));
+    ({ error } = await supabase
+      .from("oracoes")
+      .insert({ ...linha, ordem: ultima + 1 }));
+  }
+
+  if (error) {
+    if (error.code === "23505")
+      return {
+        ok: false,
+        erros: { slug: "Já existe uma oração com este endereço." },
+      };
+    console.error("salvarOracao:", error.code, error.message);
+    return {
+      ok: false,
+      erros: { geral: "Não foi possível salvar. Tente de novo." },
+    };
+  }
+
+  updateTag("oracoes");
+  redirect("/admin/oracoes?aviso=salva");
+}
+
+/**
+ * Sobe/desce uma oração. Como `ordem` não é única e pode ser nula,
+ * renumera a lista inteira (1, 2, 3…) já com a troca aplicada.
+ */
+export async function moverOracao(
+  id: number,
+  direcao: "subir" | "descer",
+): Promise<void> {
+  if ((await lerSessao()).estado !== "ok") redirect("/login");
+
+  const lista = await listarOracoes();
+  const i = lista.findIndex((o) => o.id === id);
+  const j = direcao === "subir" ? i - 1 : i + 1;
+  if (i < 0 || j < 0 || j >= lista.length) redirect("/admin/oracoes");
+  [lista[i], lista[j]] = [lista[j], lista[i]];
+
+  const supabase = await createClient();
+  const mudancas = lista
+    .map((o, k) => ({ id: o.id, ordem: k + 1, antes: o.ordem }))
+    .filter((m) => m.ordem !== m.antes);
+  for (const m of mudancas) {
+    const { error } = await supabase
+      .from("oracoes")
+      .update({ ordem: m.ordem })
+      .eq("id", m.id);
+    if (error) {
+      console.error("moverOracao:", error.message);
+      redirect("/admin/oracoes?aviso=erro-ordem");
+    }
+  }
+
+  updateTag("oracoes");
+  redirect("/admin/oracoes");
+}
+
+export async function excluirOracao(
+  id: number,
+): Promise<{ ok: false; erro: string }> {
+  if ((await lerSessao()).estado !== "ok")
+    return { ok: false, erro: MSG_SEM_PERMISSAO };
+  const supabase = await createClient();
+  const { error } = await supabase.from("oracoes").delete().eq("id", id);
+  if (error) {
+    console.error("excluirOracao:", error.message);
+    return { ok: false, erro: "Não foi possível excluir a oração." };
+  }
+  updateTag("oracoes");
+  redirect("/admin/oracoes?aviso=excluida");
+}

@@ -1,19 +1,14 @@
 import { atraso, REVELAR, REVELAR_LINHA } from "@/lib/revelar";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { Ornamento } from "@/components/ui/Ornamento";
+import { textoParaCopiar } from "@/lib/oracao-texto";
 import type { Oracao } from "@/lib/dados/oracoes";
 import { CopiarOracao } from "./CopiarOracao";
 
 // Seção "Oração do dia" em estilo de missal: faixa de largura total,
 // conteúdo centralizado e ornamento de fio dourado com cruz.
 export function OracaoDoDia({ oracao }: { oracao: Oracao }) {
-  const textoParaCopiar = [
-    oracao.titulo,
-    "",
-    oracao.texto,
-    ...(oracao.origem ? ["", `— ${oracao.origem}`] : []),
-  ].join("\n");
-
   return (
     <section
       aria-labelledby="oracao-do-dia"
@@ -21,32 +16,8 @@ export function OracaoDoDia({ oracao }: { oracao: Oracao }) {
     >
       <Container>
         <div className="mx-auto max-w-[680px] text-center">
-          <div
-            aria-hidden="true"
-            {...REVELAR}
-            className="flex items-center justify-center gap-3 text-dourado"
-          >
-            <span
-              {...REVELAR_LINHA}
-              style={atraso(2)}
-              className="h-px w-12 bg-dourado"
-            />
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-            >
-              <path d="M8 1.5v13M4 5.5h8" />
-            </svg>
-            <span
-              {...REVELAR_LINHA}
-              style={atraso(2)}
-              className="h-px w-12 bg-dourado"
-            />
+          <div {...REVELAR}>
+            <Ornamento fio={{ ...REVELAR_LINHA, style: atraso(2) }} />
           </div>
 
           <p
@@ -88,9 +59,10 @@ export function OracaoDoDia({ oracao }: { oracao: Oracao }) {
             style={atraso(5)}
             className="mt-8 flex flex-wrap items-center justify-center gap-1 md:gap-2"
           >
-            <CopiarOracao texto={textoParaCopiar} />
+            <CopiarOracao texto={textoParaCopiar(oracao)} />
             <Link
-              href="/oracoes"
+              // Âncora da própria oração na página /oracoes.
+              href={`/oracoes#${oracao.slug}`}
               className="group inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm md:px-4 font-medium text-texto-suave transition duration-200 hover:bg-titulo/5 hover:text-destaque"
             >
               Ver todas as orações
