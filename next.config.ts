@@ -5,8 +5,45 @@ if (!supabaseUrl) {
   throw new Error("NEXT_PUBLIC_SUPABASE_URL não definida (veja .env.local).");
 }
 
+const supabaseOrigem = new URL(supabaseUrl).origin;
+const dev = process.env.NODE_ENV !== "production";
+
+// CSP sem nonce: com nonce toda página viraria dinâmica (perde o estático/ISR).
+// Por isso scripts inline são permitidos (Next, next-themes, JSON-LD), mas só
+// de origem própria; nada de iframes, plugins ou formulários para fora.
+// Única origem externa: o Supabase (imagens e, no admin, API/Auth/Storage).
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: ${supabaseOrigem}`,
+  "font-src 'self'",
+  `connect-src 'self' ${supabaseOrigem} ${supabaseOrigem.replace(/^http/, "ws")}`,
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  ...(dev ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
+
+const cabecalhosSeguranca = [
+  { key: "Content-Security-Policy", value: csp },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+  },
+];
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // HSTS a Vercel já envia em todo domínio com HTTPS.
+  async headers() {
+    return [{ source: "/:path*", headers: cabecalhosSeguranca }];
+  },
   images: {
     // AVIF primeiro (bem menor que WebP); WebP para navegadores sem AVIF.
     formats: ["image/avif", "image/webp"],
@@ -16,10 +53,7 @@ const nextConfig: NextConfig = {
     imageSizes: [32, 48, 64, 96, 128, 256, 384, 448],
     // Só imagens públicas do bucket "imagens" do Supabase Storage.
     remotePatterns: [
-      new URL(
-        "/storage/v1/object/public/imagens/**",
-        new URL(supabaseUrl).origin,
-      ),
+      new URL("/storage/v1/object/public/imagens/**", supabaseOrigem),
     ],
   },
   partialPrefetching: true,
