@@ -6,6 +6,7 @@ import { numeroLicao } from "@/components/catequese/CardLicao";
 import { CorosHierarquias } from "@/components/catequese/CorosHierarquias";
 import { NavLicoes } from "@/components/catequese/NavLicoes";
 import { BarraLeitura } from "@/components/historias/BarraLeitura";
+import { Compartilhar } from "@/components/historias/Compartilhar";
 import { Container } from "@/components/ui/Container";
 import { Fontes } from "@/components/ui/Fontes";
 import { Markdown } from "@/components/ui/Markdown";
@@ -196,6 +197,10 @@ export default async function LicaoPage({
               <span className="sr-only">(abre em nova aba)</span>
             </a>
           </aside>
+
+          <div {...REVELAR}>
+            <Compartilhar titulo={licao.titulo} />
+          </div>
 
           {(anterior || proxima) && (
             <nav
