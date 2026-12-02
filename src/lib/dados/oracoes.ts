@@ -1,5 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
-import type { CategoriaOracao } from "@/lib/oracoes-regras";
+import { ehVersaoLatim, type CategoriaOracao } from "@/lib/oracoes-regras";
 import { createClient } from "@/lib/supabase/public";
 import { hojeSaoPaulo, numeroDoDia } from "./tempo";
 
@@ -37,8 +37,8 @@ export async function oracoesPublicadas(): Promise<Oracao[]> {
 }
 
 /**
- * Oração do dia: alterna entre as orações publicadas, na ordem do campo
- * `ordem`, uma por dia. Revalida a cada hora, então a troca acontece até
+ * Oração do dia: alterna entre as orações publicadas em português (sem as
+ * versões em latim de um par), na ordem do campo `ordem`, uma por dia. Revalida a cada hora, então a troca acontece até
  * ~1h depois da meia-noite. Retorna null se não houver oração publicada.
  */
 export async function oracaoDoDia(): Promise<Oracao | null> {
@@ -46,7 +46,8 @@ export async function oracaoDoDia(): Promise<Oracao | null> {
   cacheLife("hours");
   cacheTag("oracoes");
 
-  const oracoes = await oracoesPublicadas();
+  const todas = await oracoesPublicadas();
+  const oracoes = todas.filter((o) => !ehVersaoLatim(o, todas));
   if (oracoes.length === 0) return null;
   return oracoes[numeroDoDia(hojeSaoPaulo()) % oracoes.length];
 }

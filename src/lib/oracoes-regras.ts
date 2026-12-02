@@ -59,10 +59,12 @@ export function ehLatim(o: { slug: string; titulo: string }): boolean {
 }
 
 /**
- * Versão em latim que é par de outra oração da lista: não ganha cartão
- * próprio no índice (o cartão em português leva o selo "também em latim").
+ * Versão em latim de um par: é o par_slug de outra oração da lista e tem
+ * "latim" no título ou um slug latino conhecido. Não ganha cartão próprio no
+ * índice (o cartão em português leva o selo "também em latim"), não entra
+ * em "Outras orações" nem na rotação da oração do dia.
  */
-export function ehVersaoSecundaria(o: ComPar, todas: ComPar[]): boolean {
+export function ehVersaoLatim(o: ComPar, todas: ComPar[]): boolean {
   return ehLatim(o) && todas.some((x) => x.par_slug === o.slug);
 }
 

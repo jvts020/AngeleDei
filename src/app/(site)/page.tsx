@@ -27,8 +27,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { absolute: TITULO },
     description: DESCRICAO,
+    alternates: { canonical: "/" },
     openGraph: {
       images: OG_PADRAO,
+      url: "/",
       title: TITULO,
       description: DESCRICAO,
       siteName: "AngeleDei",

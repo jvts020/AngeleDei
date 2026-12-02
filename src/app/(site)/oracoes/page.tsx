@@ -14,7 +14,7 @@ import {
 } from "@/lib/dados/oracoes";
 import {
   CATEGORIAS_ORACAO,
-  ehVersaoSecundaria,
+  ehVersaoLatim,
   INFO_CATEGORIA,
 } from "@/lib/oracoes-regras";
 import { atraso, REVELAR, REVELAR_LINHA } from "@/lib/revelar";
@@ -64,7 +64,7 @@ export default async function OracoesPage() {
   // Versões em latim não ganham cartão próprio: o cartão em português leva
   // o selo "também em latim".
   const secundarias = new Set(
-    oracoes.filter((o) => ehVersaoSecundaria(o, oracoes)).map((o) => o.slug),
+    oracoes.filter((o) => ehVersaoLatim(o, oracoes)).map((o) => o.slug),
   );
   const secoes = agrupar(oracoes.filter((o) => !secundarias.has(o.slug)));
 

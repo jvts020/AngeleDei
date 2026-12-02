@@ -14,7 +14,7 @@ import { oracaoPorSlug, oracoesPublicadas } from "@/lib/dados/oracoes";
 import { textoParaCopiar } from "@/lib/oracao-texto";
 import {
   INFO_CATEGORIA,
-  ehVersaoSecundaria,
+  ehVersaoLatim,
   rotuloDoPar,
   descricaoOracao,
 } from "@/lib/oracoes-regras";
@@ -94,9 +94,7 @@ export default async function OracaoPage({
   const outras = todas
     .filter(
       (o) =>
-        o.id !== oracao.id &&
-        o.slug !== par?.slug &&
-        !ehVersaoSecundaria(o, todas),
+        o.id !== oracao.id && o.slug !== par?.slug && !ehVersaoLatim(o, todas),
     )
     .sort(
       (a, b) =>
