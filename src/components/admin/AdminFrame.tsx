@@ -13,6 +13,7 @@ const ITENS = [
   { href: "/admin/coros", label: "Coros" },
   { href: "/admin/oracoes", label: "Orações" },
   { href: "/admin/festas", label: "Festas" },
+  { href: "/admin/inscritos", label: "Inscritos" },
 ];
 
 function isAtivo(pathname: string, href: string) {

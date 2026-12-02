@@ -54,5 +54,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
     { url: urlAbsoluta("/coros"), changeFrequency: "monthly", priority: 0.7 },
+    {
+      url: urlAbsoluta("/privacidade"),
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
   ];
 }

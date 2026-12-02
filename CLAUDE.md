@@ -19,7 +19,7 @@ Site católico sobre os Santos Anjos: histórias dos santos com seus anjos da gu
 - Segurança via RLS no Postgres: leitura pública apenas de `status = 'publicado'`; escrita só para `perfis.papel in ('admin','editor')`.
 - Migrations SQL versionadas em `supabase/migrations/`. Nunca alterar schema só pelo painel.
 - Conteúdo longo (histórias, catequeses) em Markdown no campo `corpo_md`.
-- Rotas: `/`, `/historias`, `/historias/[slug]`, `/catequese`, `/catequese/[slug]`, `/coros`, `/oracoes`, `/oracoes/[slug]`, `/calendario`, `/admin/*`.
+- Rotas: `/`, `/historias`, `/historias/[slug]`, `/catequese`, `/catequese/[slug]`, `/coros`, `/oracoes`, `/oracoes/[slug]`, `/calendario`, `/privacidade`, `/admin/*`.
 
 ## Identidade visual (do mockup aprovado)
 - Referência visual: docs/mockup/*.dc.html — seguir estrutura, textos e espaçamentos; placeholders [..] viram conteúdo do banco.

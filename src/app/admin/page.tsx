@@ -101,7 +101,11 @@ async function Contagens() {
     { rotulo: "Santos", valor: santos, href: "/admin/santos" },
     { rotulo: "Imagens", valor: imagens, href: "/admin/imagens" },
     { rotulo: "Orações", valor: oracoes, href: "/admin/oracoes" },
-    { rotulo: "Inscritos na newsletter", valor: inscritos, href: "/admin" },
+    {
+      rotulo: "Inscritos na newsletter",
+      valor: inscritos,
+      href: "/admin/inscritos",
+    },
   ];
 
   return (
