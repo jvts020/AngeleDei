@@ -54,6 +54,10 @@ async function Conteudo({
           mes: f.mes,
           titulo: f.titulo,
           descricao: f.descricao ?? "",
+          tipo: f.tipo,
+          dia_fim: f.dia_fim ?? Number.NaN,
+          mes_fim: f.mes_fim ?? 0,
+          link: f.link ?? "",
         }}
       />
       <div className="mt-12">

@@ -75,6 +75,84 @@ function bissexto(ano: number) {
   return (ano % 4 === 0 && ano % 100 !== 0) || ano % 400 === 0;
 }
 
+const utc = ({ ano, mes, dia }: DataLocal) => Date.UTC(ano, mes - 1, dia);
+
+/** Dias de `a` até `b` (positivo se `b` for depois). */
+export function diferencaDias(a: DataLocal, b: DataLocal): number {
+  return Math.round((utc(b) - utc(a)) / DIA_MS);
+}
+
+/** Data `n` dias depois de `d`. */
+export function somarDias(d: DataLocal, n: number): DataLocal {
+  const t = new Date(utc(d) + n * DIA_MS);
+  return {
+    ano: t.getUTCFullYear(),
+    mes: t.getUTCMonth() + 1,
+    dia: t.getUTCDate(),
+  };
+}
+
+/** Último dia do mês (num ano bissexto, se `ano` não for dado). */
+export function ultimoDiaDoMes(mes: number, ano = 2024): number {
+  return new Date(Date.UTC(ano, mes, 0)).getUTCDate();
+}
+
+const DIAS_SEMANA = [
+  "domingo",
+  "segunda-feira",
+  "terça-feira",
+  "quarta-feira",
+  "quinta-feira",
+  "sexta-feira",
+  "sábado",
+];
+
+/** 0 = domingo … 6 = sábado. */
+export function diaDaSemana(d: DataLocal): number {
+  return new Date(utc(d)).getUTCDay();
+}
+
+/** "terça-feira" */
+export function nomeDiaDaSemana(d: DataLocal): string {
+  return DIAS_SEMANA[diaDaSemana(d)];
+}
+
+/**
+ * Período anual (ex.: 15/08 a 28/09; pode virar o ano, ex.: 20/12 a 06/01)
+ * que contém `hoje`, ou null se hoje estiver fora dele.
+ */
+export function periodoContendo(
+  inicio: { dia: number; mes: number },
+  fim: { dia: number; mes: number },
+  hoje: DataLocal,
+): { inicio: DataLocal; fim: DataLocal } | null {
+  const viraAno =
+    fim.mes < inicio.mes || (fim.mes === inicio.mes && fim.dia < inicio.dia);
+  for (const ano of [hoje.ano - 1, hoje.ano]) {
+    const i = { ano, mes: inicio.mes, dia: inicio.dia };
+    const f = { ano: viraAno ? ano + 1 : ano, mes: fim.mes, dia: fim.dia };
+    if (utc(i) <= utc(hoje) && utc(hoje) <= utc(f))
+      return { inicio: i, fim: f };
+  }
+  return null;
+}
+
+/** Duração em dias (inclusiva) de um período anual. */
+export function duracaoPeriodo(
+  inicio: { dia: number; mes: number },
+  fim: { dia: number; mes: number },
+  ano: number,
+): number {
+  const viraAno =
+    fim.mes < inicio.mes || (fim.mes === inicio.mes && fim.dia < inicio.dia);
+  return (
+    diferencaDias(
+      { ano, ...inicio },
+      { ano: viraAno ? ano + 1 : ano, ...fim },
+    ) + 1
+  );
+}
+
 /**
  * Dias até a próxima ocorrência de dia/mês a partir de `hoje` (0 = hoje).
  * 29/02 em ano comum pula para o próximo ano bissexto.

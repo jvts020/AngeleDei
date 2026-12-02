@@ -17,7 +17,16 @@ export default function NovaFestaPage() {
         Nova festa
       </h1>
       <FestaForm
-        inicial={{ dia: Number.NaN, mes: 0, titulo: "", descricao: "" }}
+        inicial={{
+          dia: Number.NaN,
+          mes: 0,
+          titulo: "",
+          descricao: "",
+          tipo: "festa",
+          dia_fim: Number.NaN,
+          mes_fim: 0,
+          link: "",
+        }}
       />
     </div>
   );

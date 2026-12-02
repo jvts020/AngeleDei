@@ -4,7 +4,8 @@ import { Suspense } from "react";
 import { BOTAO_PRIMARIO } from "@/components/admin/estilos";
 import { listarFestas } from "@/lib/admin/oracoes-festas";
 import { lerSessao } from "@/lib/auth/sessao";
-import { dataPorExtenso } from "@/lib/dados/tempo";
+import { dataCurta, dataPorExtenso } from "@/lib/dados/tempo";
+import { ROTULO_TIPO } from "@/lib/festas-regras";
 
 export const metadata: Metadata = { title: "Festas" };
 
@@ -28,7 +29,7 @@ export default function FestasAdminPage({
             Festas
           </h1>
           <p className="mt-1 text-sm text-texto-suave">
-            Festas litúrgicas dos anjos, por data no ano.
+            Festas, santos e devoções do calendário “O ano com os anjos”.
           </p>
         </div>
         <Link href="/admin/festas/nova" className={BOTAO_PRIMARIO}>
@@ -76,9 +77,17 @@ async function Lista({
               className="flex flex-col gap-1 rounded-xl border border-borda bg-superficie px-4 py-3 transition-colors hover:border-destaque sm:flex-row sm:items-baseline sm:gap-6"
             >
               <span className="font-serif text-xl font-semibold text-destaque sm:w-44 sm:shrink-0">
-                {dataPorExtenso(f.dia, f.mes)}
+                {f.dia_fim && f.mes_fim
+                  ? `${dataCurta(f.dia, f.mes)} – ${dataCurta(f.dia_fim, f.mes_fim)}`
+                  : dataPorExtenso(f.dia, f.mes)}
               </span>
               <span className="min-w-0">
+                <span className="block text-xs text-texto-suave">
+                  <span className="font-semibold uppercase tracking-[1.5px]">
+                    {ROTULO_TIPO[f.tipo]?.um}
+                  </span>
+                  {f.link && <span className="font-mono"> · {f.link}</span>}
+                </span>
                 <span className="block font-semibold text-titulo">
                   {f.titulo}
                 </span>

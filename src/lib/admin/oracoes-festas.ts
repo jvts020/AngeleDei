@@ -1,5 +1,6 @@
 import "server-only";
 import type { Status } from "@/lib/historias-regras";
+import type { TipoFesta } from "@/lib/festas-regras";
 import type { CategoriaOracao } from "@/lib/oracoes-regras";
 import { createClient } from "@/lib/supabase/server";
 
@@ -22,6 +23,10 @@ export type FestaAdmin = {
   mes: number;
   titulo: string;
   descricao: string | null;
+  tipo: TipoFesta;
+  dia_fim: number | null;
+  mes_fim: number | null;
+  link: string | null;
 };
 
 export async function listarOracoes(): Promise<OracaoAdmin[]> {
@@ -51,7 +56,7 @@ export async function listarFestas(): Promise<FestaAdmin[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("festas")
-    .select("id, dia, mes, titulo, descricao")
+    .select("id, dia, mes, titulo, descricao, tipo, dia_fim, mes_fim, link")
     .order("mes")
     .order("dia")
     .order("titulo")
@@ -64,7 +69,7 @@ export async function festaPorId(id: number): Promise<FestaAdmin | null> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("festas")
-    .select("id, dia, mes, titulo, descricao")
+    .select("id, dia, mes, titulo, descricao, tipo, dia_fim, mes_fim, link")
     .eq("id", id)
     .maybeSingle<FestaAdmin>();
   if (error) console.error("festaPorId:", error.message);

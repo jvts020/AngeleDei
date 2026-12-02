@@ -13,7 +13,7 @@ import { Imagem } from "@/components/ui/Imagem";
 import { RevelarAoRolar } from "@/components/ui/RevelarAoRolar";
 import { catequesesLista } from "@/lib/dados/catequeses";
 import { corosPorHierarquia } from "@/lib/dados/coros";
-import { proximasFestas } from "@/lib/dados/festas";
+import { anoDosAnjos } from "@/lib/dados/festas";
 import { historiasDestaque } from "@/lib/dados/historias";
 import { imagemPorChave } from "@/lib/dados/imagens";
 import { oracaoDoDia } from "@/lib/dados/oracoes";
@@ -40,15 +40,16 @@ export async function generateMetadata(): Promise<Metadata> {
 // Ordem: Hero → Oração do Dia → Histórias → Catequese → Coros → Festas + Newsletter.
 // Cada seção some se a consulta vier vazia.
 export default async function Home() {
-  const [hero, oracao, historias, licoes, hierarquias, festas] =
-    await Promise.all([
+  const [hero, oracao, historias, licoes, hierarquias, ano] = await Promise.all(
+    [
       imagemPorChave("hero-home2"),
       oracaoDoDia(),
       historiasDestaque(4),
       catequesesLista(),
       corosPorHierarquia(),
-      proximasFestas(),
-    ]);
+      anoDosAnjos(),
+    ],
+  );
 
   return (
     <>
@@ -128,7 +129,9 @@ export default async function Home() {
       {/* Festas + Newsletter: lado a lado no desktop, empilhados no celular. */}
       <section aria-label="Festas e newsletter" className={ESPACO_SECAO}>
         <Container className="flex flex-col gap-5 md:flex-row md:flex-wrap md:gap-7">
-          {festas.length > 0 && <FestasCalendario festas={festas} />}
+          {ano.festas.length > 0 && (
+            <FestasCalendario festas={ano.festas.slice(0, 3)} />
+          )}
           <NewsletterForm />
         </Container>
       </section>
