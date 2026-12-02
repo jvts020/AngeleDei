@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { CatequeseLista } from "@/components/home/CatequeseLista";
 import { CorosFaixa } from "@/components/home/CorosFaixa";
 import { FestasCalendario } from "@/components/home/FestasCalendario";
@@ -97,7 +97,7 @@ export default async function Home() {
                   imagem={hero}
                   arco
                   prioritaria
-                  sizes="(min-width: 1024px) 560px, (min-width: 768px) 90vw, 100vw"
+                  sizes="(min-width: 1024px) 560px, (min-width: 768px) 90vw, calc(100vw - 2.5rem)"
                   className="carregando-brilho aspect-[4/5] border border-borda md:aspect-[3/4]"
                 />
               ) : (

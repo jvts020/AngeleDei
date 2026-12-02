@@ -1,5 +1,5 @@
 import { atraso, REVELAR, REVELAR_LINHA } from "@/lib/revelar";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Container } from "@/components/ui/Container";
 import { Ornamento } from "@/components/ui/Ornamento";
 import { textoParaCopiar } from "@/lib/oracao-texto";

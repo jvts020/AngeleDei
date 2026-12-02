@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
-import { classeCorpo, componentes, PLUGINS } from "./componentes";
+import { classeCorpo, componentes, LinkConteudo, PLUGINS } from "./componentes";
 
 // Variante "licao" do Markdown (catequese): o texto é dividido pelos títulos
 // "## …" e cada seção ganha um ritmo visual próprio. O conteúdo no banco não
@@ -87,24 +87,20 @@ const componentesRezar: Components = {
       {children}
     </p>
   ),
-  a: ({ href = "", children }) => {
-    const externo = /^https?:\/\//.test(href);
-    return (
-      <a
-        href={href}
-        {...(externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        className="group/link whitespace-nowrap font-medium text-destaque underline decoration-destaque/40 underline-offset-4 transition-colors hover:decoration-destaque"
+  a: ({ href = "", children }) => (
+    <LinkConteudo
+      href={href}
+      className="group/link whitespace-nowrap font-medium text-destaque underline decoration-destaque/40 underline-offset-4 transition-colors hover:decoration-destaque"
+    >
+      {children}
+      <span
+        aria-hidden="true"
+        className="ml-1 inline-block no-underline transition-transform motion-safe:group-hover/link:translate-x-0.5"
       >
-        {children}
-        <span
-          aria-hidden="true"
-          className="ml-1 inline-block no-underline transition-transform motion-safe:group-hover/link:translate-x-0.5"
-        >
-          →
-        </span>
-      </a>
-    );
-  },
+        →
+      </span>
+    </LinkConteudo>
+  ),
 };
 
 // ---------------------------------------------------------------------------

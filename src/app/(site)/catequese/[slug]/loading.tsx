@@ -2,7 +2,7 @@ import { Container } from "@/components/ui/Container";
 
 // Esqueleto da lição: aparece na hora ao navegar (o <Suspense> do
 // loading.tsx envolve a leitura de params). Topo escuro como na página.
-const BLOCO = "carregando-brilho rounded-full";
+const BLOCO = "esqueleto rounded-full";
 
 export default function CarregandoLicao() {
   return (
@@ -20,7 +20,7 @@ export default function CarregandoLicao() {
         <Container className="flex flex-col gap-10 py-10 md:pt-14 lg:flex-row lg:gap-12">
           <div className="hidden w-[260px] shrink-0 flex-col gap-2 lg:flex">
             {Array.from({ length: 6 }, (_, i) => (
-              <div key={i} className="carregando-brilho h-11 rounded-[10px]" />
+              <div key={i} className="esqueleto h-11 rounded-[10px]" />
             ))}
           </div>
           <div className="flex max-w-[720px] flex-1 flex-col gap-4">

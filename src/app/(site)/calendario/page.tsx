@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { GradeAno } from "@/components/calendario/GradeAno";
 import { MarcadorTipo } from "@/components/calendario/MarcadorTipo";
 import { Eyebrow, LinkSeta } from "@/components/home/Secao";

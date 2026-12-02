@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ancoraCoro, infoHierarquia } from "@/lib/coros-info";
 import { atraso, REVELAR } from "@/lib/revelar";
 import { Imagem } from "@/components/ui/Imagem";

@@ -419,3 +419,47 @@ body {
     animation: none;
   }
 }
+
+/* ---------- Transição entre páginas (View Transitions, React <ViewTransition>) ---------- */
+/* Só o conteúdo de <main> (classe "pagina", ver (site)/layout.tsx) faz
+   crossfade; o resto da página (header, rodapé, barras fixas) não é
+   capturado e troca sem animação. */
+:root {
+  view-transition-name: none;
+}
+::view-transition {
+  /* Cliques durante a transição chegam à página. */
+  pointer-events: none;
+}
+::view-transition-group(.pagina) {
+  animation-duration: 200ms;
+}
+::view-transition-old(.pagina),
+::view-transition-new(.pagina) {
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* ---------- Esqueletos de carregamento (loading.tsx) ---------- */
+.esqueleto {
+  background-color: var(--superficie-alt);
+  animation: esqueleto-pulso 1.6s ease-in-out infinite;
+}
+@keyframes esqueleto-pulso {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .esqueleto {
+    animation: none;
+  }
+}

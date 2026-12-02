@@ -2,7 +2,7 @@ import { Container } from "@/components/ui/Container";
 
 // Esqueleto da lista por tema (o <Suspense> do loading.tsx envolve a
 // leitura de params). Mesmo formato de ListaHistorias.
-const BLOCO = "carregando-brilho rounded-full";
+const BLOCO = "esqueleto rounded-full";
 
 export default function CarregandoTema() {
   return (
@@ -21,7 +21,7 @@ export default function CarregandoTema() {
           <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-[repeat(auto-fill,minmax(260px,1fr))] md:gap-x-7">
             {Array.from({ length: 4 }, (_, i) => (
               <div key={i} className="flex flex-col gap-3">
-                <div className="carregando-brilho aspect-[3/4] rounded-xl" />
+                <div className="esqueleto aspect-[3/4] rounded-xl" />
                 <div className={`${BLOCO} h-3 w-2/3`} />
                 <div className={`${BLOCO} h-6 w-full`} />
               </div>

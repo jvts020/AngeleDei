@@ -8,6 +8,8 @@ if (!supabaseUrl) {
 const nextConfig: NextConfig = {
   cacheComponents: true,
   images: {
+    // AVIF primeiro (bem menor que WebP); WebP para navegadores sem AVIF.
+    formats: ["image/avif", "image/webp"],
     // Só imagens públicas do bucket "imagens" do Supabase Storage.
     remotePatterns: [
       new URL(

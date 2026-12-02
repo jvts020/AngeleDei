@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { FestaCalculada } from "@/lib/dados/festas";
 import { dataCurta } from "@/lib/dados/tempo";
 import { REVELAR, atraso } from "@/lib/revelar";

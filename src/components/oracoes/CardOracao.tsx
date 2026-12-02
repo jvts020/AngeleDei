@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { Oracao } from "@/lib/dados/oracoes";
 import { primeiraLinha } from "@/lib/oracoes-regras";
 

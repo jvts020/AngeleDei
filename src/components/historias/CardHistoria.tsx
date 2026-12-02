@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Cruz } from "@/components/home/Secao";
 import { Imagem } from "@/components/ui/Imagem";
 import { imagemDoCard, type HistoriaResumo } from "@/lib/dados/historias";

@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Container";
 // Esqueleto da página de uma oração: aparece ao navegar (o <Suspense> do
 // loading.tsx envolve a leitura de params). As orações publicadas são
 // pré-geradas, então isto só aparece na navegação e em orações novas.
-const BLOCO = "carregando-brilho rounded-full";
+const BLOCO = "esqueleto rounded-full";
 
 export default function CarregandoOracao() {
   return (

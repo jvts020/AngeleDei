@@ -1,3 +1,5 @@
+import Link from "@/components/ui/Link";
+import type { ReactNode } from "react";
 import type { Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -5,6 +7,43 @@ import remarkGfm from "remark-gfm";
 // coros) e pela variante de lição.
 
 export const PLUGINS = [remarkGfm];
+
+/**
+ * Link escrito no conteúdo (Markdown): externo abre em nova aba; interno
+ * ("/oracoes/…") usa next/link, com prefetch; âncora/e-mail ficam como <a>.
+ */
+export function LinkConteudo({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className: string;
+  children: ReactNode;
+}) {
+  if (/^https?:\/\//.test(href))
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+      >
+        {children}
+      </a>
+    );
+  if (href.startsWith("/"))
+    return (
+      <Link href={href} className={className}>
+        {children}
+      </Link>
+    );
+  return (
+    <a href={href} className={className}>
+      {children}
+    </a>
+  );
+}
 
 /** Classes do contêiner do corpo (Literata 18/19px, entrelinha 1,7). */
 export function classeCorpo(compacto = false) {
@@ -37,18 +76,14 @@ export const componentes: Components = {
   p: ({ children }) => (
     <p className="my-[1.1em] max-w-[68ch] first:mt-0 last:mb-0">{children}</p>
   ),
-  a: ({ href = "", children }) => {
-    const externo = /^https?:\/\//.test(href);
-    return (
-      <a
-        href={href}
-        {...(externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        className="text-destaque underline decoration-destaque/40 underline-offset-4 transition-colors hover:decoration-destaque"
-      >
-        {children}
-      </a>
-    );
-  },
+  a: ({ href = "", children }) => (
+    <LinkConteudo
+      href={href}
+      className="text-destaque underline decoration-destaque/40 underline-offset-4 transition-colors hover:decoration-destaque"
+    >
+      {children}
+    </LinkConteudo>
+  ),
   blockquote: ({ children }) => (
     // Citação em destaque: Cormorant itálica, maior, com filete dourado.
     <blockquote className="my-10 max-w-[60ch] border-l-2 border-dourado pl-5 font-serif text-[22px] italic leading-[1.45] text-titulo md:pl-8 md:text-[26px] [&>p]:my-3 [&>p]:max-w-none">

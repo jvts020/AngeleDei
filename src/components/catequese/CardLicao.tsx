@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { CatequeseResumo } from "@/lib/dados/catequeses";
 
 /** Número da lição no percurso público: posição 1, 2, 3… → "01", "02"… */

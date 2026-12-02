@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Eyebrow } from "@/components/home/Secao";
 import { Container } from "@/components/ui/Container";
 import { RevelarAoRolar } from "@/components/ui/RevelarAoRolar";
