@@ -7,6 +7,7 @@ import { AcoesOracao } from "@/components/oracoes/AcoesOracao";
 import { CardOracao } from "@/components/oracoes/CardOracao";
 import { TextoOracao } from "@/components/oracoes/TextoOracao";
 import { Container } from "@/components/ui/Container";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { RevelarAoRolar } from "@/components/ui/RevelarAoRolar";
 import { catequesesLista } from "@/lib/dados/catequeses";
 import { historiaPorSlug } from "@/lib/dados/historias";
@@ -18,6 +19,7 @@ import {
   rotuloDoPar,
   descricaoOracao,
 } from "@/lib/oracoes-regras";
+import { jsonLdTrilha } from "@/lib/json-ld";
 import { atraso, REVELAR } from "@/lib/revelar";
 
 // Pré-gera as orações publicadas; novas são geradas no primeiro acesso.
@@ -106,6 +108,13 @@ export default async function OracaoPage({
   return (
     <>
       <RevelarAoRolar />
+      <JsonLd
+        dados={jsonLdTrilha([
+          { nome: "Início", caminho: "/" },
+          { nome: "Orações", caminho: "/oracoes" },
+          { nome: oracao.titulo, caminho: `/oracoes/${oracao.slug}` },
+        ])}
+      />
       <article className="pb-16 pt-10 md:pb-24 md:pt-14">
         <Container>
           <nav

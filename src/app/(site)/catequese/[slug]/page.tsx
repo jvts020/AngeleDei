@@ -15,6 +15,8 @@ import { SLUG_NOVE_COROS } from "@/lib/catequese-regras";
 import { catequesePorSlug, catequesesLista } from "@/lib/dados/catequeses";
 import { corosPorHierarquia } from "@/lib/dados/coros";
 import { urlImagem } from "@/lib/dados/imagens";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { jsonLdArtigo } from "@/lib/json-ld";
 import { REVELAR } from "@/lib/revelar";
 
 const CATECISMO_URL =
@@ -85,29 +87,25 @@ export default async function LicaoPage({
     licao.slug === SLUG_NOVE_COROS ? await corosPorHierarquia() : [];
   const referencias = licao.referencias_cic?.trim() || "§328–336";
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: licao.titulo,
-    description: licao.resumo ?? undefined,
-    datePublished: licao.criado_em,
-    dateModified: licao.atualizado_em,
-    inLanguage: "pt-BR",
-    image: licao.capa ? urlImagem(licao.capa.storage_path) : undefined,
-    isPartOf: { "@type": "Course", name: "Catequese sobre os Santos Anjos" },
-    publisher: { "@type": "Organization", name: "AngeleDei" },
-  };
+  const jsonLd = jsonLdArtigo({
+    caminho: `/catequese/${licao.slug}`,
+    titulo: licao.titulo,
+    descricao: licao.resumo,
+    publicado: licao.criado_em,
+    modificado: licao.atualizado_em,
+    imagem: licao.capa ? urlImagem(licao.capa.storage_path) : null,
+    trilha: [
+      { nome: "Início", caminho: "/" },
+      { nome: "Catequese", caminho: "/catequese" },
+      { nome: licao.titulo, caminho: `/catequese/${licao.slug}` },
+    ],
+  });
 
   return (
     <>
       <RevelarAoRolar />
       <BarraLeitura alvoId="leitura" />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd dados={jsonLd} />
 
       {/* Topo escuro (fixo nos dois temas) com o percurso N/T. */}
       <section className="bg-noite py-12 text-rodape-titulo md:pb-[72px] md:pt-14">

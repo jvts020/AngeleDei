@@ -18,6 +18,8 @@ import {
   type HistoriaCompleta,
 } from "@/lib/dados/historias";
 import { urlImagem } from "@/lib/dados/imagens";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { jsonLdArtigo } from "@/lib/json-ld";
 import { atraso, REVELAR } from "@/lib/revelar";
 
 // Pré-gera as histórias publicadas; novas são geradas no primeiro acesso.
@@ -105,32 +107,28 @@ export default async function HistoriaPage({
     : [];
 
   // Dados estruturados (schema.org) para buscadores.
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: historia.titulo,
-    description: historia.resumo ?? undefined,
-    datePublished: historia.publicado_em ?? undefined,
-    dateModified: historia.atualizado_em,
-    inLanguage: "pt-BR",
-    image: imagem ? urlImagem(imagem.storage_path) : undefined,
-    about: historia.santo
+  const jsonLd = jsonLdArtigo({
+    caminho: `/historias/${historia.slug}`,
+    titulo: historia.titulo,
+    descricao: historia.resumo,
+    publicado: historia.publicado_em,
+    modificado: historia.atualizado_em,
+    imagem: imagem ? urlImagem(imagem.storage_path) : null,
+    sobre: historia.santo
       ? { "@type": "Person", name: historia.santo.nome }
       : undefined,
-    publisher: { "@type": "Organization", name: "AngeleDei" },
-  };
+    trilha: [
+      { nome: "Início", caminho: "/" },
+      { nome: "Histórias", caminho: "/historias" },
+      { nome: historia.titulo, caminho: `/historias/${historia.slug}` },
+    ],
+  });
 
   return (
     <>
       <RevelarAoRolar />
       <BarraLeitura alvoId="leitura" />
-      <script
-        type="application/ld+json"
-        // "<" escapado para o JSON não fechar a tag <script>.
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd dados={jsonLd} />
 
       <article className="py-10 md:pb-24 md:pt-14">
         <Container>

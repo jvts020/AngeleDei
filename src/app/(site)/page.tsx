@@ -11,6 +11,7 @@ import { NewsletterForm } from "@/components/home/NewsletterForm";
 import { OracaoDoDia } from "@/components/home/OracaoDoDia";
 import { ESPACO_SECAO } from "@/components/home/Secao";
 import { Imagem } from "@/components/ui/Imagem";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { RevelarAoRolar } from "@/components/ui/RevelarAoRolar";
 import { catequesesLista } from "@/lib/dados/catequeses";
 import { corosPorHierarquia } from "@/lib/dados/coros";
@@ -18,6 +19,7 @@ import { anoDosAnjos } from "@/lib/dados/festas";
 import { historiasDestaque } from "@/lib/dados/historias";
 import { imagemPorChave } from "@/lib/dados/imagens";
 import { oracaoDoDia } from "@/lib/dados/oracoes";
+import { jsonLdSite } from "@/lib/json-ld";
 
 const TITULO = "AngeleDei · Os Santos Anjos na fé católica";
 const DESCRICAO =
@@ -59,6 +61,7 @@ export default async function Home() {
     <>
       {/* Seções e cards aparecem ao entrar na tela (só transform/opacity). */}
       <RevelarAoRolar />
+      <JsonLd dados={jsonLdSite(DESCRICAO)} />
       <section className="overflow-hidden bg-fundo-hero pb-12 pt-7 text-texto md:pb-24 md:pt-16 lg:pb-20 lg:pt-12">
         <Container className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:gap-16">
           <div className="flex flex-col gap-4 md:flex-[1_1_520px] md:gap-6">
