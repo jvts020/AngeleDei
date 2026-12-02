@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -53,6 +54,7 @@ export default function NaoEncontrada() {
       </main>
       <Footer />
       <BottomNav />
+      {process.env.NODE_ENV === "production" && <Analytics />}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import { BarraNavegacao } from "@/components/layout/BarraNavegacao";
 import { BotaoTopo } from "@/components/layout/BotaoTopo";
 import { BottomNav } from "@/components/layout/BottomNav";
@@ -28,6 +29,10 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       <Footer />
       <BotaoTopo />
       <BottomNav />
+      {/* Vercel Web Analytics: só em produção; injeta o script depois da
+          hidratação (useEffect), fora do caminho do LCP. Fica neste layout
+          (e na 404) para não medir /admin nem /login. */}
+      {process.env.NODE_ENV === "production" && <Analytics />}
     </div>
   );
 }
