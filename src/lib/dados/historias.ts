@@ -11,6 +11,8 @@ export type HistoriaResumo = {
   capa: Imagem | null;
   /** santos.retrato_id → imagens */
   santo: { nome: string; retrato: Imagem | null } | null;
+  /** Nomes dos temas (só em historiasPublicadas, para a busca). */
+  temas?: { nome: string }[];
 };
 
 /** Imagem do card: capa da história → retrato do santo → nenhuma. */
@@ -130,9 +132,9 @@ export async function historiasPublicadas(
   const consulta = tagSlug
     ? supabase
         .from("historias")
-        .select(`${COLUNAS_CARD}, tags!inner(slug)`)
-        .eq("tags.slug", tagSlug)
-    : supabase.from("historias").select(COLUNAS_CARD);
+        .select(`${COLUNAS_CARD}, temas:tags(nome), filtro:tags!inner(slug)`)
+        .eq("filtro.slug", tagSlug)
+    : supabase.from("historias").select(`${COLUNAS_CARD}, temas:tags(nome)`);
 
   const { data, error } = await consulta
     .eq("status", "publicado")

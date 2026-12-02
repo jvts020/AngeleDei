@@ -1,7 +1,9 @@
 import Link from "@/components/ui/Link";
 import { Eyebrow } from "@/components/home/Secao";
 import { Container } from "@/components/ui/Container";
+import { Busca } from "@/components/ui/Busca";
 import { RevelarAoRolar } from "@/components/ui/RevelarAoRolar";
+import { itemBusca, OCULTAR_NA_BUSCA } from "@/lib/busca";
 import type { HistoriaResumo, Tag } from "@/lib/dados/historias";
 import { atraso, REVELAR } from "@/lib/revelar";
 import { CardHistoria } from "./CardHistoria";
@@ -44,7 +46,7 @@ export function ListaHistorias({
   tagAtiva?: Tag | null;
 }) {
   return (
-    <div className="py-12 md:py-20">
+    <div data-busca-raiz className="py-12 md:py-20">
       <RevelarAoRolar />
       <Container>
         <header className="max-w-[720px]">
@@ -85,7 +87,21 @@ export function ListaHistorias({
           </nav>
         )}
 
-        <p role="status" className="mt-8 text-sm text-texto-suave">
+        {historias.length > 1 && (
+          <Busca
+            rotulo="Buscar histórias"
+            placeholder="Buscar por santo, título ou assunto"
+            singular="história"
+            plural="histórias"
+            className="anim-entrada [--i:3] mt-8"
+          />
+        )}
+
+        <p
+          {...OCULTAR_NA_BUSCA}
+          role="status"
+          className={`${historias.length > 1 ? "mt-4" : "mt-8"} text-sm text-texto-suave`}
+        >
           {historias.length === 0
             ? "Nenhuma história publicada ainda."
             : `${historias.length} ${historias.length === 1 ? "história" : "histórias"}${
@@ -95,7 +111,17 @@ export function ListaHistorias({
 
         <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-[repeat(auto-fill,minmax(260px,1fr))] md:gap-x-7 md:gap-y-12">
           {historias.map((h, i) => (
-            <li key={h.id} {...REVELAR} style={atraso((i % 4) + 1)}>
+            <li
+              key={h.id}
+              {...REVELAR}
+              {...itemBusca(
+                h.titulo,
+                h.resumo,
+                h.santo?.nome,
+                ...(h.temas ?? []).map((t) => t.nome),
+              )}
+              style={atraso((i % 4) + 1)}
+            >
               {/* Os dois primeiros ficam acima da dobra (LCP). */}
               <CardHistoria
                 historia={h}

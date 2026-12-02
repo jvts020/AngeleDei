@@ -6,7 +6,9 @@ import { TextoOracao } from "@/components/oracoes/TextoOracao";
 import { RedirecionarHash } from "@/components/oracoes/RedirecionarHash";
 import { Container } from "@/components/ui/Container";
 import { Ornamento } from "@/components/ui/Ornamento";
+import { Busca } from "@/components/ui/Busca";
 import { RevelarAoRolar } from "@/components/ui/RevelarAoRolar";
+import { GRUPO_BUSCA, itemBusca, OCULTAR_NA_BUSCA } from "@/lib/busca";
 import {
   oracaoDoDia,
   oracoesPublicadas,
@@ -66,10 +68,14 @@ export default async function OracoesPage() {
   const secundarias = new Set(
     oracoes.filter((o) => ehVersaoLatim(o, oracoes)).map((o) => o.slug),
   );
+  // Versão em latim de cada par, para a busca achar também o texto latino.
+  const latim = new Map(
+    oracoes.filter((o) => secundarias.has(o.slug)).map((o) => [o.slug, o]),
+  );
   const secoes = agrupar(oracoes.filter((o) => !secundarias.has(o.slug)));
 
   return (
-    <div className="pb-16 pt-12 md:pb-24 md:pt-20">
+    <div data-busca-raiz className="pb-16 pt-12 md:pb-24 md:pt-20">
       <RevelarAoRolar />
       <RedirecionarHash slugs={oracoes.map((o) => o.slug)} />
       <Container>
@@ -91,11 +97,20 @@ export default async function OracoesPage() {
           </p>
         ) : (
           <>
+            <Busca
+              rotulo="Buscar orações"
+              placeholder="Buscar por nome ou trecho da oração"
+              singular="oração"
+              plural="orações"
+              className="anim-entrada [--i:3] mx-auto mt-10 flex max-w-[880px] flex-col items-center text-center md:mt-12 [&>[role=search]]:w-full"
+            />
+
             {/* Destaque: a mesma oração do dia da home. */}
             {doDia && (
               <section
+                {...OCULTAR_NA_BUSCA}
                 aria-labelledby="oracao-do-dia"
-                className="anim-entrada [--i:3] mx-auto mt-12 max-w-[880px] rounded-2xl border border-borda bg-superficie-alt px-6 py-10 text-center md:mt-16 md:px-14 md:py-14"
+                className="anim-entrada [--i:4] mx-auto mt-8 max-w-[880px] rounded-2xl border border-borda bg-superficie-alt px-6 py-10 text-center md:mt-16 md:px-14 md:py-14"
               >
                 <Ornamento fio={{ ...REVELAR_LINHA, style: atraso(2) }} />
                 <p className="mt-6 text-xs font-semibold uppercase tracking-[3px] text-destaque">
@@ -127,6 +142,7 @@ export default async function OracoesPage() {
             {secoes.map((s) => (
               <section
                 key={s.id}
+                {...GRUPO_BUSCA}
                 aria-labelledby={`categoria-${s.id}`}
                 className="mx-auto mt-16 max-w-[880px] md:mt-20"
               >
@@ -139,7 +155,18 @@ export default async function OracoesPage() {
                 </h2>
                 <ul className="mt-6 grid gap-4 md:grid-cols-2 md:gap-5">
                   {s.oracoes.map((o, i) => (
-                    <li key={o.id} {...REVELAR} style={atraso(i + 1)}>
+                    <li
+                      key={o.id}
+                      {...REVELAR}
+                      {...itemBusca(
+                        o.titulo,
+                        o.texto,
+                        o.origem,
+                        latim.get(o.par_slug ?? "")?.titulo,
+                        latim.get(o.par_slug ?? "")?.texto,
+                      )}
+                      style={atraso(i + 1)}
+                    >
                       <CardOracao
                         oracao={o}
                         selo={
