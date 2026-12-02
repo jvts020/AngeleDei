@@ -14,6 +14,7 @@ export type OracaoAdmin = {
   origem: string | null;
   ordem: number | null;
   categoria: CategoriaOracao | null;
+  par_slug: string | null;
   status: Status;
 };
 
@@ -33,7 +34,9 @@ export async function listarOracoes(): Promise<OracaoAdmin[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("oracoes")
-    .select("id, slug, titulo, texto, origem, categoria, ordem, status")
+    .select(
+      "id, slug, titulo, texto, origem, categoria, par_slug, ordem, status",
+    )
     .order("ordem", { ascending: true, nullsFirst: false })
     .order("id")
     .returns<OracaoAdmin[]>();
@@ -45,7 +48,9 @@ export async function oracaoPorId(id: number): Promise<OracaoAdmin | null> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("oracoes")
-    .select("id, slug, titulo, texto, origem, categoria, ordem, status")
+    .select(
+      "id, slug, titulo, texto, origem, categoria, par_slug, ordem, status",
+    )
     .eq("id", id)
     .maybeSingle<OracaoAdmin>();
   if (error) console.error("oracaoPorId:", error.message);

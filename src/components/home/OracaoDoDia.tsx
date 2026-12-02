@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { Ornamento } from "@/components/ui/Ornamento";
 import { textoParaCopiar } from "@/lib/oracao-texto";
 import type { Oracao } from "@/lib/dados/oracoes";
+import { TextoOracao } from "@/components/oracoes/TextoOracao";
 import { CopiarOracao } from "./CopiarOracao";
 
 // Seção "Oração do dia" em estilo de missal: faixa de largura total,
@@ -41,7 +42,7 @@ export function OracaoDoDia({ oracao }: { oracao: Oracao }) {
             style={atraso(3)}
             className="mt-6 whitespace-pre-line font-serif text-[19px] leading-relaxed text-texto md:text-[22px]"
           >
-            {oracao.texto}
+            <TextoOracao texto={oracao.texto} />
           </p>
 
           {oracao.origem && (

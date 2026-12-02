@@ -19,9 +19,12 @@ import { BOTAO_PRIMARIO, BOTAO_SECUNDARIO, CAMPO } from "../estilos";
 export function OracaoForm({
   id = null,
   inicial,
+  outras,
 }: {
   id?: number | null;
   inicial: DadosOracao;
+  /** Demais orações, para "Versão em outra língua". */
+  outras: { slug: string; titulo: string }[];
 }) {
   const [v, setV] = useState(inicial);
   const [slugManual, setSlugManual] = useState(id !== null);
@@ -173,6 +176,34 @@ export function OracaoForm({
             className={`${CAMPO} h-11`}
           />
           {erroDe("origem")}
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label
+            htmlFor="o-par_slug"
+            className="text-sm font-semibold text-texto"
+          >
+            Versão em outra língua
+          </label>
+          <select
+            id="o-par_slug"
+            value={v.par_slug}
+            onChange={(e) => alterar("par_slug", e.target.value)}
+            aria-invalid={erros.par_slug ? true : undefined}
+            aria-describedby={descrito("par_slug", "o-par_slug-dica")}
+            className={`${CAMPO} h-11`}
+          >
+            <option value="">Nenhuma</option>
+            {outras.map((o) => (
+              <option key={o.slug} value={o.slug}>
+                {o.titulo}
+              </option>
+            ))}
+          </select>
+          <p id="o-par_slug-dica" className="text-xs text-texto-suave">
+            A mesma oração em latim ou em português. A outra recebe este par
+            automaticamente, se ainda não tiver um.
+          </p>
+          {erroDe("par_slug")}
         </div>
         <fieldset className="flex flex-col gap-1">
           <legend className="mb-1.5 text-sm font-semibold text-texto">

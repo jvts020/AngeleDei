@@ -9,9 +9,12 @@ import { primeiraLinha } from "@/lib/oracoes-regras";
 export function CardOracao({
   oracao: o,
   nivel = "h3",
+  selo,
 }: {
   oracao: Oracao;
   nivel?: "h2" | "h3";
+  /** Selo discreto sob o título (ex.: "também em latim"). */
+  selo?: string;
 }) {
   const Titulo = nivel;
   return (
@@ -22,6 +25,11 @@ export function CardOracao({
       <Titulo className="font-serif text-[22px] font-semibold leading-tight text-titulo transition-colors group-hover:text-destaque md:text-[24px]">
         {o.titulo}
       </Titulo>
+      {selo && (
+        <span className="mt-2 self-start rounded-full border border-borda px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[1px] text-destaque">
+          {selo}
+        </span>
+      )}
       <p className="mt-2 line-clamp-2 font-serif text-[17px] italic leading-snug text-texto md:text-[18px]">
         {primeiraLinha(o.texto)}
       </p>

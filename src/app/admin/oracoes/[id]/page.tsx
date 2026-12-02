@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { ExcluirRegistro } from "@/components/admin/ExcluirRegistro";
 import { OracaoForm } from "@/components/admin/oracoes/OracaoForm";
 import { excluirOracao } from "@/lib/acoes/oracoes";
-import { oracaoPorId } from "@/lib/admin/oracoes-festas";
+import { listarOracoes, oracaoPorId } from "@/lib/admin/oracoes-festas";
 import { lerSessao } from "@/lib/auth/sessao";
 
 export const metadata: Metadata = { title: "Editar oração" };
@@ -38,7 +38,7 @@ async function Conteudo({
   if ((await lerSessao()).estado !== "ok") return null;
   const id = Number((await params).id);
   if (!Number.isInteger(id) || id <= 0) notFound();
-  const o = await oracaoPorId(id);
+  const [o, todas] = await Promise.all([oracaoPorId(id), listarOracoes()]);
   if (!o) notFound();
 
   return (
@@ -48,12 +48,16 @@ async function Conteudo({
       </h1>
       <OracaoForm
         id={o.id}
+        outras={todas
+          .filter((x) => x.id !== o.id)
+          .map(({ slug, titulo }) => ({ slug, titulo }))}
         inicial={{
           titulo: o.titulo,
           slug: o.slug,
           texto: o.texto,
           origem: o.origem ?? "",
           categoria: o.categoria ?? "",
+          par_slug: o.par_slug ?? "",
           status: o.status,
         }}
       />

@@ -4,14 +4,17 @@ import { notFound } from "next/navigation";
 import { LinkSeta } from "@/components/home/Secao";
 import { AcoesOracao } from "@/components/oracoes/AcoesOracao";
 import { CardOracao } from "@/components/oracoes/CardOracao";
+import { TextoOracao } from "@/components/oracoes/TextoOracao";
 import { Container } from "@/components/ui/Container";
 import { RevelarAoRolar } from "@/components/ui/RevelarAoRolar";
 import { catequesesLista } from "@/lib/dados/catequeses";
+import { historiaPorSlug } from "@/lib/dados/historias";
 import { oracaoPorSlug, oracoesPublicadas } from "@/lib/dados/oracoes";
 import { textoParaCopiar } from "@/lib/oracao-texto";
 import {
   INFO_CATEGORIA,
-  OUTRA_LINGUA,
+  ehVersaoSecundaria,
+  rotuloDoPar,
   descricaoOracao,
 } from "@/lib/oracoes-regras";
 import { atraso, REVELAR } from "@/lib/revelar";
@@ -47,26 +50,52 @@ export async function generateMetadata({
   };
 }
 
+/** Página relacionada à categoria (lição ou história), se publicada. */
+async function relacionado(
+  href: string,
+): Promise<{ href: string; texto: string } | null> {
+  const slug = href.split("/")[2] ?? "";
+  if (href.startsWith("/catequese/")) {
+    const licao = (await catequesesLista()).find((l) => l.slug === slug);
+    return licao
+      ? { href, texto: `Aprofundar na catequese: ${licao.titulo}` }
+      : null;
+  }
+  if (href.startsWith("/historias/")) {
+    const historia = await historiaPorSlug(slug);
+    return historia
+      ? { href, texto: `Ler a história: ${historia.titulo}` }
+      : null;
+  }
+  return null;
+}
+
 export default async function OracaoPage({
   params,
 }: PageProps<"/oracoes/[slug]">) {
   const { slug } = await params;
-  const [oracao, todas, licoes] = await Promise.all([
+  const [oracao, todas] = await Promise.all([
     oracaoPorSlug(slug),
     oracoesPublicadas(),
-    catequesesLista(),
   ]);
   if (!oracao) notFound();
 
   const info = oracao.categoria ? INFO_CATEGORIA[oracao.categoria] : null;
-  const licao = info ? licoes.find((l) => l.slug === info.licao) : undefined;
-  // Mesma oração em outra língua, se estiver publicada.
-  const par = OUTRA_LINGUA[oracao.slug];
-  const outraLingua = par && todas.find((o) => o.slug === par.slug);
+  const leitura = info ? await relacionado(info.relacionado) : null;
+  // Mesma oração em outra língua (par_slug), se estiver publicada.
+  const par = oracao.par_slug
+    ? todas.find((o) => o.slug === oracao.par_slug)
+    : undefined;
 
-  // Outras orações: primeiro as da mesma categoria, depois as demais.
+  // Outras orações: primeiro as da mesma categoria, depois as demais (sem o
+  // par e sem as versões em latim, que não têm cartão próprio).
   const outras = todas
-    .filter((o) => o.id !== oracao.id && o.slug !== par?.slug)
+    .filter(
+      (o) =>
+        o.id !== oracao.id &&
+        o.slug !== par?.slug &&
+        !ehVersaoSecundaria(o, todas),
+    )
     .sort(
       (a, b) =>
         Number(b.categoria === oracao.categoria) -
@@ -113,7 +142,7 @@ export default async function OracaoPage({
 
           <div className="anim-entrada [--i:2] mx-auto mt-10 max-w-[640px] text-center md:mt-12">
             <p className="whitespace-pre-line font-serif text-[21px] leading-relaxed text-texto md:text-[26px]">
-              {oracao.texto}
+              <TextoOracao texto={oracao.texto} />
             </p>
             {oracao.origem && (
               <p className="mt-6 font-serif text-[16px] italic text-texto-suave md:text-[17px]">
@@ -129,24 +158,22 @@ export default async function OracaoPage({
             />
           </div>
 
-          {(outraLingua || licao) && (
+          {(par || leitura) && (
             <ul
               {...REVELAR}
               aria-label="Relacionados"
               className="mx-auto mt-10 flex max-w-[640px] flex-col items-center gap-1 border-t border-borda pt-8 text-center md:mt-12"
             >
-              {outraLingua && (
+              {par && (
                 <li>
-                  <LinkSeta href={`/oracoes/${outraLingua.slug}`}>
-                    {par.rotulo}
+                  <LinkSeta href={`/oracoes/${par.slug}`}>
+                    {rotuloDoPar(par)}
                   </LinkSeta>
                 </li>
               )}
-              {licao && (
+              {leitura && (
                 <li>
-                  <LinkSeta href={`/catequese/${licao.slug}`}>
-                    Aprofundar na catequese: {licao.titulo}
-                  </LinkSeta>
+                  <LinkSeta href={leitura.href}>{leitura.texto}</LinkSeta>
                 </li>
               )}
             </ul>

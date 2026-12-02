@@ -10,9 +10,11 @@ export type Oracao = {
   texto: string;
   origem: string | null;
   categoria: CategoriaOracao | null;
+  /** Slug da mesma oração em outra língua. */
+  par_slug: string | null;
 };
 
-const COLUNAS = "id, slug, titulo, texto, origem, categoria";
+const COLUNAS = "id, slug, titulo, texto, origem, categoria, par_slug";
 
 /** Todas as orações publicadas, na ordem do campo `ordem`. */
 export async function oracoesPublicadas(): Promise<Oracao[]> {

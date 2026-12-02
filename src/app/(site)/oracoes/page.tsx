@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Eyebrow, LinkSeta } from "@/components/home/Secao";
 import { CardOracao } from "@/components/oracoes/CardOracao";
+import { TextoOracao } from "@/components/oracoes/TextoOracao";
 import { RedirecionarHash } from "@/components/oracoes/RedirecionarHash";
 import { Container } from "@/components/ui/Container";
 import { Ornamento } from "@/components/ui/Ornamento";
@@ -10,7 +11,11 @@ import {
   oracoesPublicadas,
   type Oracao,
 } from "@/lib/dados/oracoes";
-import { CATEGORIAS_ORACAO, INFO_CATEGORIA } from "@/lib/oracoes-regras";
+import {
+  CATEGORIAS_ORACAO,
+  ehVersaoSecundaria,
+  INFO_CATEGORIA,
+} from "@/lib/oracoes-regras";
 import { atraso, REVELAR, REVELAR_LINHA } from "@/lib/revelar";
 
 const DESCRICAO =
@@ -54,7 +59,12 @@ export default async function OracoesPage() {
     oracoesPublicadas(),
     oracaoDoDia(),
   ]);
-  const secoes = agrupar(oracoes);
+  // Versões em latim não ganham cartão próprio: o cartão em português leva
+  // o selo "também em latim".
+  const secundarias = new Set(
+    oracoes.filter((o) => ehVersaoSecundaria(o, oracoes)).map((o) => o.slug),
+  );
+  const secoes = agrupar(oracoes.filter((o) => !secundarias.has(o.slug)));
 
   return (
     <div className="pb-16 pt-12 md:pb-24 md:pt-20">
@@ -96,7 +106,7 @@ export default async function OracoesPage() {
                   {doDia.titulo}
                 </h2>
                 <p className="mx-auto mt-6 max-w-[640px] whitespace-pre-line font-serif text-[19px] leading-relaxed text-texto md:text-[22px]">
-                  {doDia.texto}
+                  <TextoOracao texto={doDia.texto} />
                 </p>
                 {doDia.origem && (
                   <p className="mt-4 font-serif text-[15px] italic text-texto-suave">
@@ -128,7 +138,14 @@ export default async function OracoesPage() {
                 <ul className="mt-6 grid gap-4 md:grid-cols-2 md:gap-5">
                   {s.oracoes.map((o, i) => (
                     <li key={o.id} {...REVELAR} style={atraso(i + 1)}>
-                      <CardOracao oracao={o} />
+                      <CardOracao
+                        oracao={o}
+                        selo={
+                          o.par_slug && secundarias.has(o.par_slug)
+                            ? "também em latim"
+                            : undefined
+                        }
+                      />
                     </li>
                   ))}
                 </ul>

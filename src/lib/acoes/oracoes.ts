@@ -15,6 +15,8 @@ export type DadosOracao = {
   texto: string;
   origem: string;
   categoria: CategoriaOracao | "";
+  /** Slug da mesma oração em outra língua ("" = nenhuma). */
+  par_slug: string;
   status: Status;
 };
 export type ErrosOracao = Partial<Record<keyof DadosOracao | "geral", string>>;
@@ -59,9 +61,20 @@ export async function salvarOracao(
       .trim(),
     origem: String(entrada.origem ?? "").trim(),
     categoria: entrada.categoria ?? "",
+    par_slug: String(entrada.par_slug ?? "").trim(),
     status: entrada.status,
   };
   const erros = validar(e);
+
+  // Versão em outra língua: outra oração existente.
+  const atuais = await listarOracoes();
+  const anterior = id ? atuais.find((o) => o.id === id) : undefined;
+  if (e.par_slug) {
+    if (e.par_slug === e.slug)
+      erros.par_slug = "Escolha outra oração, não a própria.";
+    else if (!atuais.some((o) => o.slug === e.par_slug && o.id !== id))
+      erros.par_slug = "Essa oração não existe mais. Escolha outra.";
+  }
   if (Object.keys(erros).length) return { ok: false, erros };
 
   const supabase = await createClient();
@@ -71,6 +84,7 @@ export async function salvarOracao(
     texto: e.texto,
     origem: e.origem || null,
     categoria: e.categoria || null,
+    par_slug: e.par_slug || null,
     status: e.status,
   };
 
@@ -79,7 +93,6 @@ export async function salvarOracao(
     ({ error } = await supabase.from("oracoes").update(linha).eq("id", id));
   } else {
     // Nova oração vai para o fim da lista.
-    const atuais = await listarOracoes();
     const ultima = Math.max(0, ...atuais.map((o) => o.ordem ?? 0));
     ({ error } = await supabase
       .from("oracoes")
@@ -97,6 +110,23 @@ export async function salvarOracao(
       ok: false,
       erros: { geral: "Não foi possível salvar. Tente de novo." },
     };
+  }
+
+  // Mantém os pares coerentes (falhas aqui não desfazem o salvamento).
+  if (anterior && anterior.slug !== e.slug) {
+    // Slug mudou: quem apontava para o antigo passa a apontar para o novo.
+    await supabase
+      .from("oracoes")
+      .update({ par_slug: e.slug })
+      .eq("par_slug", anterior.slug);
+  }
+  if (e.par_slug) {
+    // A outra oração ganha o par de volta, se ainda não tiver um.
+    await supabase
+      .from("oracoes")
+      .update({ par_slug: e.slug })
+      .eq("slug", e.par_slug)
+      .is("par_slug", null);
   }
 
   updateTag("oracoes");

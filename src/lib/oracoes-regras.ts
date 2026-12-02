@@ -4,6 +4,8 @@ export const CATEGORIAS_ORACAO = [
   "anjo-da-guarda",
   "arcanjos",
   "coros",
+  "nacoes",
+  "igreja",
 ] as const;
 export type CategoriaOracao = (typeof CATEGORIAS_ORACAO)[number];
 
@@ -13,40 +15,67 @@ export function ehCategoriaOracao(v: unknown): v is CategoriaOracao {
 
 /**
  * Por categoria (na ordem das seções de /oracoes): título da seção, rótulo
- * curto (eyebrow, admin) e a lição da catequese ligada a ela.
+ * curto (eyebrow, admin) e a página relacionada (lição ou história).
  */
 export const INFO_CATEGORIA: Record<
   CategoriaOracao,
-  { secao: string; rotulo: string; licao: string }
+  { secao: string; rotulo: string; relacionado: string }
 > = {
   "anjo-da-guarda": {
     secao: "Ao anjo da guarda",
     rotulo: "Anjo da guarda",
-    licao: "o-anjo-da-guarda",
+    relacionado: "/catequese/o-anjo-da-guarda",
   },
   arcanjos: {
     secao: "Aos arcanjos",
     rotulo: "Arcanjos",
-    licao: "os-tres-arcanjos",
+    relacionado: "/catequese/os-tres-arcanjos",
   },
   coros: {
     secao: "Aos coros dos anjos",
     rotulo: "Coros dos anjos",
-    licao: "os-nove-coros",
+    relacionado: "/catequese/os-nove-coros",
+  },
+  nacoes: {
+    secao: "Aos anjos das nações",
+    rotulo: "Anjos das nações",
+    relacionado: "/historias/o-anjo-da-paz",
+  },
+  igreja: {
+    secao: "Orações da Igreja com os anjos",
+    rotulo: "Orações da Igreja",
+    relacionado: "/catequese/os-tres-arcanjos",
   },
 };
 
-/** Mesma oração em outra língua: link mútuo na página de cada uma. */
-export const OUTRA_LINGUA: Record<string, { slug: string; rotulo: string }> = {
-  "santo-anjo-do-senhor": { slug: "angele-dei", rotulo: "Rezar em latim" },
-  "angele-dei": { slug: "santo-anjo-do-senhor", rotulo: "Rezar em português" },
-};
+type ComPar = { slug: string; titulo: string; par_slug: string | null };
+
+// Versões em latim conhecidas pelo slug (além das que têm "latim" no título).
+const SLUGS_LATIM = new Set(["sanctus", "angele-dei", "angelus-latim"]);
+
+/** É a versão em latim de uma oração (título com "latim" ou slug conhecido)? */
+export function ehLatim(o: { slug: string; titulo: string }): boolean {
+  return /latim/i.test(o.titulo) || SLUGS_LATIM.has(o.slug);
+}
+
+/**
+ * Versão em latim que é par de outra oração da lista: não ganha cartão
+ * próprio no índice (o cartão em português leva o selo "também em latim").
+ */
+export function ehVersaoSecundaria(o: ComPar, todas: ComPar[]): boolean {
+  return ehLatim(o) && todas.some((x) => x.par_slug === o.slug);
+}
+
+/** Rótulo do link para o par: "Rezar em latim" ou "Rezar em português". */
+export function rotuloDoPar(par: { slug: string; titulo: string }): string {
+  return ehLatim(par) ? "Rezar em latim" : "Rezar em português";
+}
 
 /** Primeira linha não vazia do texto (prévia dos cartões e description). */
 export function primeiraLinha(texto: string): string {
   return (
     texto
-      .split("\n")
+      .split(/\r?\n/)
       .find((l) => l.trim())
       ?.trim() ?? ""
   );
