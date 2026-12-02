@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/Container";
+import { topoSeMesmaPagina } from "@/lib/rolar-topo";
 import { ThemeToggle } from "./ThemeToggle";
 import { useScrollHeader } from "./useScrollHeader";
 
@@ -58,6 +59,7 @@ export function Header() {
         >
           <Link
             href="/"
+            onClick={(e) => topoSeMesmaPagina(e, "/")}
             className="group flex min-h-11 items-center text-titulo"
           >
             {/* Logo levemente menor no modo compacto (só transform). */}
@@ -95,6 +97,7 @@ export function Header() {
                       <Link
                         href={href}
                         aria-current={ativo ? "page" : undefined}
+                        onClick={(e) => topoSeMesmaPagina(e, href)}
                         // Sublinhado que cresce da esquerda (scaleX) no hover/foco.
                         className={`relative inline-flex min-h-11 items-center transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:bg-destaque after:transition-transform after:duration-300 after:ease-out hover:text-destaque hover:after:scale-x-100 focus-visible:after:scale-x-100 ${
                           ativo
@@ -153,7 +156,10 @@ export function Header() {
                       <Link
                         href={href}
                         aria-current={ativo ? "page" : undefined}
-                        onClick={() => setAberto(false)}
+                        onClick={(e) => {
+                          setAberto(false);
+                          topoSeMesmaPagina(e, href);
+                        }}
                         className={`flex min-h-11 items-center text-[15px] transition duration-200 hover:text-destaque motion-safe:hover:translate-x-1 motion-safe:focus-visible:translate-x-1 ${
                           ativo ? "text-destaque" : "text-texto"
                         }`}

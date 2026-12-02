@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { topoSeMesmaPagina } from "@/lib/rolar-topo";
 
 const ITENS = [
   { href: "/", label: "Início" },
@@ -29,6 +30,7 @@ export function BottomNav() {
               <Link
                 href={href}
                 aria-current={ativo ? "page" : undefined}
+                onClick={(e) => topoSeMesmaPagina(e, href)}
                 className={`flex min-h-11 items-center justify-center py-3 transition duration-150 hover:text-titulo active:scale-95 ${
                   ativo ? "font-semibold text-titulo" : "text-texto-suave"
                 }`}

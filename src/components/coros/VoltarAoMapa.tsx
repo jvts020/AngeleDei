@@ -25,7 +25,7 @@ export function VoltarAoMapa() {
       href="#mapa"
       aria-hidden={visivel ? undefined : true}
       tabIndex={visivel ? undefined : -1}
-      className={`fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] right-4 z-30 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-borda bg-superficie/95 px-4 text-sm font-semibold text-titulo shadow-[0_8px_20px_-10px] shadow-noite-escuro/40 backdrop-blur transition-opacity duration-200 motion-reduce:transition-none md:hidden ${
+      className={`fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] left-4 z-30 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-borda bg-superficie/95 px-4 text-sm font-semibold text-titulo shadow-[0_8px_20px_-10px] shadow-noite-escuro/40 backdrop-blur transition-opacity duration-200 motion-reduce:transition-none md:hidden ${
         visivel ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >
