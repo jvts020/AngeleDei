@@ -40,6 +40,15 @@ export function NewsletterForm({ origem = "home" }: { origem?: Origem }) {
   const formulario = useRef<HTMLFormElement>(null);
   const botaoFechar = useRef<HTMLButtonElement>(null);
 
+  // Ao sair da página, fecha o diálogo. O Next guarda a página anterior
+  // escondida (sem desmontar): um <dialog> modal aberto ali deixaria a
+  // página nova inteira inerte, sem aceitar cliques. O React roda este
+  // cleanup quando a página é escondida ou desmontada.
+  useEffect(() => {
+    const d = dialogo.current;
+    return () => d?.close();
+  }, []);
+
   // Ao salvar, o conteúdo do diálogo muda: o foco vai para "Fechar".
   useEffect(() => {
     if (fase === "salvo") botaoFechar.current?.focus();
@@ -183,6 +192,7 @@ export function NewsletterForm({ origem = "home" }: { origem?: Origem }) {
             <p className="mt-3 text-sm">
               <Link
                 href="/privacidade"
+                onClick={fechar}
                 className="text-destaque underline decoration-destaque/40 underline-offset-4 hover:decoration-destaque"
               >
                 Como usamos seu e-mail

@@ -1,6 +1,13 @@
 "use client";
 
-import { useId, useRef, useState, useTransition, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useTransition,
+  type ReactNode,
+} from "react";
 import { BOTAO_PRIMARIO, BOTAO_SECUNDARIO } from "./estilos";
 
 /**
@@ -29,6 +36,14 @@ export function DialogoConfirmacao({
   const dialogo = useRef<HTMLDialogElement>(null);
   const [erro, setErro] = useState("");
   const [pendente, iniciar] = useTransition();
+
+  // Fecha ao sair da página: a ação costuma redirecionar (o close() abaixo
+  // não roda) e o Next guarda a página anterior escondida; um <dialog>
+  // modal aberto ali deixaria a página nova inerte.
+  useEffect(() => {
+    const d = dialogo.current;
+    return () => d?.close();
+  }, []);
 
   function abrir() {
     setErro("");
