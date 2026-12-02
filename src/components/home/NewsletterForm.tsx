@@ -100,10 +100,12 @@ export function NewsletterForm({ origem = "home" }: { origem?: Origem }) {
           id="newsletter-titulo"
           className="font-serif text-[26px] font-semibold leading-tight text-titulo md:text-[34px]"
         >
-          Uma história por semana
+          Três vezes por mês, no seu{" "}
+          <span className="whitespace-nowrap">e-mail</span>
         </h2>
         <p className="text-[15px] leading-[1.55] text-texto-suave">
-          Receba no e-mail a nova história e a catequese da semana.
+          Receba histórias de santos, catequeses e orações sobre os Santos
+          Anjos.
         </p>
 
         <label

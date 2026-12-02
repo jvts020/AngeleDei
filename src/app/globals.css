@@ -81,6 +81,22 @@ html {
   }
 }
 
+/*
+ * Foco: anel dourado de 2px com afastamento, só na navegação por teclado
+ * (:focus-visible); o clique do mouse não deixa contorno. --anel-foco permite
+ * trocar a cor em fundos fixos escuros (rodapé). Em @layer base: utilitários
+ * focus-visible:* dos componentes continuam valendo.
+ */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--anel-foco, var(--destaque));
+    outline-offset: 3px;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
 body {
   background-color: var(--fundo);
   color: var(--texto);

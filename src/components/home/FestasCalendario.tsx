@@ -1,15 +1,7 @@
 import Link from "@/components/ui/Link";
-import type { FestaCalculada } from "@/lib/dados/festas";
+import { situacaoFesta, type FestaCalculada } from "@/lib/dados/festas";
 import { dataCurta } from "@/lib/dados/tempo";
 import { REVELAR, atraso } from "@/lib/revelar";
-
-function situacao(f: FestaCalculada): string {
-  if (f.ativo && f.diaDoPeriodo && f.totalDias)
-    return `Em curso · dia ${f.diaDoPeriodo} de ${f.totalDias}`;
-  if (f.diasFaltando === 0) return "Hoje";
-  if (f.diasFaltando === 1) return "Amanhã";
-  return `Faltam ${f.diasFaltando.toLocaleString("pt-BR")} dias`;
-}
 
 /**
  * Próximas datas do calendário na home (período em curso primeiro).
@@ -46,7 +38,7 @@ export function FestasCalendario({ festas }: { festas: FestaCalculada[] }) {
                   {f.titulo}
                 </span>
                 <span className="text-[13px] text-rodape-texto">
-                  {situacao(f)}
+                  {situacaoFesta(f)}
                 </span>
               </span>
             </>

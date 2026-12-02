@@ -174,3 +174,12 @@ export async function festasParaAgenda(): Promise<Festa[]> {
   if (error) console.error("festasParaAgenda:", error.message);
   return data ?? [];
 }
+
+/** "Em curso · dia N de T", "Hoje", "Amanhã" ou "Faltam N dias". */
+export function situacaoFesta(f: FestaCalculada): string {
+  if (f.ativo && f.diaDoPeriodo && f.totalDias)
+    return `Em curso · dia ${f.diaDoPeriodo} de ${f.totalDias}`;
+  if (f.diasFaltando === 0) return "Hoje";
+  if (f.diasFaltando === 1) return "Amanhã";
+  return `Faltam ${f.diasFaltando.toLocaleString("pt-BR")} dias`;
+}

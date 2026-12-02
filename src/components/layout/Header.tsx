@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { topoSeMesmaPagina } from "@/lib/rolar-topo";
+import { IconeAsas } from "./IconeAsas";
 import { ThemeToggle } from "./ThemeToggle";
 import { useScrollHeader } from "./useScrollHeader";
 
@@ -68,19 +69,7 @@ export function Header() {
                 compacto ? "scale-[0.88]" : "scale-100"
               }`}
             >
-              <svg
-                aria-hidden="true"
-                width="34"
-                height="34"
-                viewBox="0 0 34 34"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                className="hidden text-dourado transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:group-focus-visible:scale-110 lg:block"
-              >
-                <path d="M17 4v26M10 11h14" />
-                <path d="M17 11c-6-6-13-5-15 1 5-1 9 1 15 6M17 11c6-6 13-5 15 1-5-1-9 1-15 6" />
-              </svg>
+              <IconeAsas className="hidden text-dourado transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:group-focus-visible:scale-110 lg:block" />
               <span className="font-serif text-[22px] font-semibold lg:text-[26px] lg:tracking-[0.5px]">
                 AngeleDei
               </span>
