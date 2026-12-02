@@ -1,3 +1,4 @@
+import { OG_PADRAO } from "@/lib/site";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import Link from "@/components/ui/Link";
@@ -27,6 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { absolute: TITULO },
     description: DESCRICAO,
     openGraph: {
+      images: OG_PADRAO,
       title: TITULO,
       description: DESCRICAO,
       siteName: "AngeleDei",

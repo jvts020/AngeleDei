@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter, Literata } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import { CorDoTema } from "@/components/layout/CorDoTema";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -49,6 +50,12 @@ export const metadata: Metadata = {
   },
 };
 
+// Cor da barra do navegador: noite (tema padrão, escuro). CorDoTema troca
+// para o marfim quando a pessoa escolhe o tema claro.
+export const viewport: Viewport = {
+  themeColor: "#0b1427",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -65,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           defaultTheme="dark"
           enableSystem={false}
         >
+          <CorDoTema />
           {/* Header/Footer/BottomNav ficam em (site)/layout.tsx. */}
           {children}
         </ThemeProvider>

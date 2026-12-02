@@ -1,3 +1,4 @@
+import { OG_PADRAO } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "@/components/ui/Link";
 import { notFound } from "next/navigation";
@@ -57,7 +58,7 @@ export async function generateMetadata({
                 : {}),
             },
           ]
-        : undefined,
+        : OG_PADRAO,
     },
   };
 }

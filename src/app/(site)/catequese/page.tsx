@@ -1,3 +1,4 @@
+import { OG_PADRAO } from "@/lib/site";
 import type { Metadata } from "next";
 import { CardLicao } from "@/components/catequese/CardLicao";
 import { Eyebrow } from "@/components/home/Secao";
@@ -15,6 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: DESCRICAO,
     alternates: { canonical: "/catequese" },
     openGraph: {
+      images: OG_PADRAO,
       title: "Conhecer para amar · Catequese sobre os anjos",
       description: DESCRICAO,
       type: "website",

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Emblema do AngeleDei: cruz com asas, dourado sobre noite. -->
+  <rect width="64" height="64" rx="14" fill="#0f1a33"/>
+  <g transform="translate(5 5) scale(1.59)" fill="none" stroke="#c9a24a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 4v26M10 11h14"/>
+    <path d="M17 11c-6-6-13-5-15 1 5-1 9 1 15 6M17 11c6-6 13-5 15 1-5-1-9 1-15 6"/>
+  </g>
+</svg>

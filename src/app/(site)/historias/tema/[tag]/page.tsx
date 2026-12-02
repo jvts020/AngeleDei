@@ -1,3 +1,4 @@
+import { OG_PADRAO } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ListaHistorias } from "@/components/historias/ListaHistorias";
@@ -28,6 +29,7 @@ export async function generateMetadata({
     description: descricao,
     alternates: { canonical: `/historias/tema/${tag.slug}` },
     openGraph: {
+      images: OG_PADRAO,
       title: `Histórias: ${tag.nome}`,
       description: descricao,
       type: "website",

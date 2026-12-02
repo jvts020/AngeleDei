@@ -1,3 +1,4 @@
+import { OG_PADRAO } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "@/components/ui/Link";
 import { notFound } from "next/navigation";
@@ -40,6 +41,7 @@ export async function generateMetadata({
     description: descricao,
     alternates: { canonical: `/oracoes/${oracao.slug}` },
     openGraph: {
+      images: OG_PADRAO,
       title: oracao.titulo,
       description: descricao,
       type: "article",

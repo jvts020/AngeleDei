@@ -1,3 +1,4 @@
+import { OG_PADRAO } from "@/lib/site";
 import type { Metadata } from "next";
 import { Eyebrow } from "@/components/home/Secao";
 import { Container } from "@/components/ui/Container";
@@ -14,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: DESCRICAO,
     alternates: { canonical: "/privacidade" },
     openGraph: {
+      images: OG_PADRAO,
       title: "Privacidade · AngeleDei",
       description: DESCRICAO,
       type: "website",
@@ -48,7 +50,7 @@ const SECOES: { titulo: string; texto: string }[] = [
   {
     titulo: "Como cancelar ou pedir a exclusão",
     texto:
-      "Todo e-mail terá um link para cancelar. A qualquer momento, você também pode pedir a exclusão do seu e-mail escrevendo para [E-MAIL DE CONTATO].",
+      "Todo e-mail terá um link para cancelar. A qualquer momento, você também pode pedir a exclusão do seu e-mail escrevendo para jvjvjv.rsantos@gmail.com.",
   },
   {
     titulo: "Compartilhamento",

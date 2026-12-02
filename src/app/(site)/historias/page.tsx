@@ -1,3 +1,4 @@
+import { OG_PADRAO } from "@/lib/site";
 import type { Metadata } from "next";
 import { ListaHistorias } from "@/components/historias/ListaHistorias";
 import { historiasPublicadas, tagsComHistorias } from "@/lib/dados/historias";
@@ -11,6 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: DESCRICAO,
     alternates: { canonical: "/historias" },
     openGraph: {
+      images: OG_PADRAO,
       title: "Os santos e seus anjos da guarda",
       description: DESCRICAO,
       type: "website",

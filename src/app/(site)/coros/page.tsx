@@ -1,3 +1,4 @@
+import { OG_PADRAO } from "@/lib/site";
 import type { Metadata } from "next";
 import { ChegadaCoro } from "@/components/coros/ChegadaCoro";
 import { MapaCoros } from "@/components/coros/MapaCoros";
@@ -40,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
                 : {}),
             },
           ]
-        : undefined,
+        : OG_PADRAO,
     },
   };
 }

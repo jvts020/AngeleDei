@@ -1,3 +1,4 @@
+import { OG_PADRAO } from "@/lib/site";
 import type { Metadata } from "next";
 import { Eyebrow, LinkSeta } from "@/components/home/Secao";
 import { CardOracao } from "@/components/oracoes/CardOracao";
@@ -27,6 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: DESCRICAO,
     alternates: { canonical: "/oracoes" },
     openGraph: {
+      images: OG_PADRAO,
       title: "Rezar com os anjos",
       description: DESCRICAO,
       type: "website",

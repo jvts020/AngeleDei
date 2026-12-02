@@ -1,3 +1,4 @@
+import { OG_PADRAO } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "@/components/ui/Link";
 import { GradeAno } from "@/components/calendario/GradeAno";
@@ -19,6 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: DESCRICAO,
     alternates: { canonical: "/calendario" },
     openGraph: {
+      images: OG_PADRAO,
       title: "O ano com os anjos",
       description: DESCRICAO,
       type: "website",
