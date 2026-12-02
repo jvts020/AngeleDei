@@ -14,6 +14,8 @@ const cormorant = Cormorant_Garamond({
 });
 
 // Fonte de leitura dos textos longos (Markdown de histórias e catequeses).
+// Sem preload: não aparece acima da dobra da home, e os arquivos pré-
+// carregados disputavam a rede com a imagem do hero (LCP).
 // next/font combina pesos x estilos: o itálico vem também em 600.
 const literata = Literata({
   variable: "--font-literata",
@@ -21,6 +23,7 @@ const literata = Literata({
   weight: ["400", "600"],
   style: ["normal", "italic"],
   display: "swap",
+  preload: false,
 });
 
 const inter = Inter({

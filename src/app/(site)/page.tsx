@@ -96,7 +96,8 @@ export default async function Home() {
                 <Imagem
                   imagem={hero}
                   arco
-                  prioritaria
+                  preload
+                  quality={70}
                   sizes="(min-width: 1024px) 560px, (min-width: 768px) 90vw, calc(100vw - 2.5rem)"
                   className="carregando-brilho aspect-[4/5] border border-borda md:aspect-[3/4]"
                 />

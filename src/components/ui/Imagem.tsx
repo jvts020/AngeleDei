@@ -14,6 +14,15 @@ type Props = {
    */
   prioritaria?: boolean;
   /**
+   * Só para o LCP da home (hero): <link rel="preload"> no <head> (com
+   * fetchPriority high, que o next/image repassa ao preload), para a
+   * imagem começar a baixar antes de o parser chegar ao <body>. Substitui
+   * `prioritaria`.
+   */
+  preload?: boolean;
+  /** Qualidade (precisa estar em images.qualities do next.config). */
+  quality?: number;
+  /**
    * Classes do container. Sem largura/altura no banco a imagem usa `fill`,
    * então o container precisa de tamanho (ex.: `aspect-[4/5]`).
    */
@@ -30,15 +39,19 @@ export function Imagem({
   arco = false,
   sizes = "(min-width: 768px) 50vw, 100vw",
   prioritaria = false,
+  preload = false,
+  quality,
   className = "",
   posicao = "centro",
 }: Props) {
   const enquadramento = posicao === "topo" ? "object-top" : "object-center";
   const src = urlImagem(imagem.storage_path);
   const temDimensoes = imagem.largura != null && imagem.altura != null;
-  const carregamento = prioritaria
-    ? ({ loading: "eager", fetchPriority: "high" } as const)
-    : {};
+  const carregamento = preload
+    ? ({ preload: true, fetchPriority: "high" } as const)
+    : prioritaria
+      ? ({ loading: "eager", fetchPriority: "high" } as const)
+      : {};
   const container = `${arco ? ARCO : ""} ${className}`.trim();
 
   if (temDimensoes) {
@@ -51,6 +64,7 @@ export function Imagem({
           height={imagem.altura!}
           sizes={sizes}
           {...carregamento}
+          quality={quality}
           className={`block h-full w-full object-cover ${enquadramento}`}
         />
       </div>
@@ -65,6 +79,7 @@ export function Imagem({
         fill
         sizes={sizes}
         {...carregamento}
+        quality={quality}
         className={`object-cover ${enquadramento}`}
       />
     </div>
