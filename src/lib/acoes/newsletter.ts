@@ -36,6 +36,14 @@ export async function salvarInscricao(entrada: {
     origem,
   });
 
+  // 53400 = limite de inscrições por janela (trigger inscritos_limitar).
+  if (error?.code === "53400") {
+    return {
+      ok: false,
+      mensagem:
+        "Recebemos muitas inscrições agora. Tente de novo em alguns minutos.",
+    };
+  }
   // 23505 = e-mail já inscrito (índice único em lower(email)): sucesso silencioso.
   if (error && error.code !== "23505") {
     console.error("salvarInscricao:", error.code, error.message);
