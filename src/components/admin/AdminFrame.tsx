@@ -13,6 +13,7 @@ const ITENS = [
   { href: "/admin/coros", label: "Coros" },
   { href: "/admin/oracoes", label: "Orações" },
   { href: "/admin/festas", label: "Festas" },
+  { href: "/admin/perguntas", label: "Perguntas" },
   { href: "/admin/inscritos", label: "Inscritos" },
 ];
 

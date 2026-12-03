@@ -9,6 +9,10 @@ import { HeroFigura } from "@/components/home/HeroFigura";
 import { HistoriasDestaque } from "@/components/home/HistoriasDestaque";
 import { NewsletterForm } from "@/components/home/NewsletterForm";
 import { OracaoDoDia } from "@/components/home/OracaoDoDia";
+import {
+  escolherPerguntas,
+  PerguntasFrequentes,
+} from "@/components/home/PerguntasFrequentes";
 import { ESPACO_SECAO } from "@/components/home/Secao";
 import { Imagem } from "@/components/ui/Imagem";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -19,6 +23,7 @@ import { anoDosAnjos } from "@/lib/dados/festas";
 import { historiasDestaque } from "@/lib/dados/historias";
 import { imagemPorChave } from "@/lib/dados/imagens";
 import { oracaoDoDia } from "@/lib/dados/oracoes";
+import { perguntasPublicadas } from "@/lib/dados/perguntas";
 import { jsonLdSite } from "@/lib/json-ld";
 
 const TITULO = "AngeleDei · Os Santos Anjos na fé católica";
@@ -43,19 +48,21 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // Home (docs/mockup/Main.dc.html e Mobile.dc.html).
-// Ordem: Hero → Oração do Dia → Histórias → Catequese → Coros → Festas + Newsletter.
+// Ordem: Hero → Oração do Dia → Histórias → Catequese → Perguntas → Coros →
+// Festas + Newsletter.
 // Cada seção some se a consulta vier vazia.
 export default async function Home() {
-  const [hero, oracao, historias, licoes, hierarquias, ano] = await Promise.all(
-    [
+  const [hero, oracao, historias, licoes, hierarquias, ano, todasPerguntas] =
+    await Promise.all([
       imagemPorChave("hero-home2"),
       oracaoDoDia(),
       historiasDestaque(4),
       catequesesLista(),
       corosPorHierarquia(),
       anoDosAnjos(),
-    ],
-  );
+      perguntasPublicadas(),
+    ]);
+  const perguntas = escolherPerguntas(todasPerguntas);
 
   return (
     <>
@@ -125,11 +132,14 @@ export default async function Home() {
         </Container>
       </section>
       {oracao && <OracaoDoDia oracao={oracao} />}
-      {/* Histórias e Catequese dividem o mesmo fundo: o espaço entre elas é o gap. */}
-      {(historias.length > 0 || licoes.length > 0) && (
+      {/* Histórias, Catequese e Perguntas dividem o mesmo fundo: o espaço entre elas é o gap. */}
+      {(historias.length > 0 || licoes.length > 0 || perguntas.length > 0) && (
         <div className={`${ESPACO_SECAO} flex flex-col gap-[72px] md:gap-28`}>
           {historias.length > 0 && <HistoriasDestaque historias={historias} />}
           {licoes.length > 0 && <CatequeseLista licoes={licoes} />}
+          {perguntas.length > 0 && (
+            <PerguntasFrequentes perguntas={perguntas} />
+          )}
         </div>
       )}
       {hierarquias.length > 0 && <CorosFaixa hierarquias={hierarquias} />}

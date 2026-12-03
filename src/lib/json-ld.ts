@@ -90,3 +90,55 @@ export function jsonLdArtigo(a: {
 export function jsonLdTrilha(itens: { nome: string; caminho: string }[]) {
   return { "@context": "https://schema.org", ...trilha(itens) };
 }
+
+/** /perguntas: todas as perguntas publicadas (respostas em texto puro). */
+export function jsonLdFaq(itens: { pergunta: string; resposta: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: "pt-BR",
+    mainEntity: itens.map((i) => ({
+      "@type": "Question",
+      name: i.pergunta,
+      acceptedAnswer: { "@type": "Answer", text: i.resposta },
+    })),
+  };
+}
+
+/** /perguntas/[slug]: uma pergunta com a resposta aceita, e a trilha. */
+export function jsonLdPergunta(p: {
+  caminho: string;
+  pergunta: string;
+  resposta: string;
+  criado?: string | null;
+  trilha: { nome: string; caminho: string }[];
+}): Objeto {
+  const url = urlAbsoluta(p.caminho);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "QAPage",
+        "@id": `${url}#pagina`,
+        url,
+        inLanguage: "pt-BR",
+        mainEntity: {
+          "@type": "Question",
+          name: p.pergunta,
+          text: p.pergunta,
+          answerCount: 1,
+          datePublished: p.criado ?? undefined,
+          author: organizacao(),
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: p.resposta,
+            url,
+            datePublished: p.criado ?? undefined,
+            author: organizacao(),
+          },
+        },
+      },
+      trilha(p.trilha),
+    ],
+  };
+}

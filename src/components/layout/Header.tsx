@@ -16,6 +16,7 @@ const LINKS = [
   { href: "/coros", label: "Os nove coros" },
   { href: "/oracoes", label: "Orações" },
   { href: "/calendario", label: "Calendário" },
+  { href: "/perguntas", label: "Perguntas" },
 ];
 
 function isAtivo(pathname: string, href: string) {

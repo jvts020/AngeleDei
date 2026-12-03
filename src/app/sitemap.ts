@@ -2,15 +2,17 @@ import type { MetadataRoute } from "next";
 import { mapaDasCatequeses } from "@/lib/dados/catequeses";
 import { mapaDasHistorias, tagsComHistorias } from "@/lib/dados/historias";
 import { oracoesPublicadas } from "@/lib/dados/oracoes";
+import { perguntasPublicadas } from "@/lib/dados/perguntas";
 import { urlAbsoluta } from "@/lib/site";
 
 // Todas as páginas públicas. Ao criar uma nova, adicione-a aqui.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [historias, tags, licoes, oracoes] = await Promise.all([
+  const [historias, tags, licoes, oracoes, perguntas] = await Promise.all([
     mapaDasHistorias(),
     tagsComHistorias(),
     mapaDasCatequeses(),
     oracoesPublicadas(),
+    perguntasPublicadas(),
   ]);
 
   return [
@@ -54,6 +56,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
     { url: urlAbsoluta("/coros"), changeFrequency: "monthly", priority: 0.7 },
+    {
+      url: urlAbsoluta("/perguntas"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    ...perguntas.map((p) => ({
+      url: urlAbsoluta(`/perguntas/${p.slug}`),
+      lastModified: new Date(p.atualizado_em),
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
     {
       url: urlAbsoluta("/privacidade"),
       changeFrequency: "yearly",
