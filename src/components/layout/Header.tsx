@@ -13,16 +13,15 @@ const LINKS = [
   { href: "/", label: "Início" },
   { href: "/historias", label: "Histórias" },
   { href: "/catequese", label: "Catequese" },
-  { href: "/coros", label: "Os nove coros" },
-  { href: "/oracoes", label: "Orações" },
-  { href: "/calendario", label: "Calendário" },
-  { href: "/perguntas", label: "Perguntas" },
   // No desktop aparece só "Quaresma" (para caber numa linha a partir de 1024px).
   {
     href: "/quaresma-de-sao-miguel",
     label: "Quaresma de São Miguel",
     curto: "Quaresma",
   },
+  { href: "/oracoes", label: "Orações" },
+  { href: "/calendario", label: "Calendário" },
+  { href: "/perguntas", label: "Perguntas" },
 ];
 
 function isAtivo(pathname: string, href: string) {

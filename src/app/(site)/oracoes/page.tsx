@@ -139,21 +139,21 @@ export default async function OracoesPage() {
               </section>
             )}
 
-            {/* Destaque: Coroinha guiada (Quaresma de São Miguel). */}
+            {/* Destaque: orações da Quaresma de São Miguel. */}
             <Link
               {...OCULTAR_NA_BUSCA}
-              href="/quaresma-de-sao-miguel#coroinha"
+              href="/quaresma-de-sao-miguel#oracoes"
               className="group anim-entrada [--i:5] mx-auto mt-6 flex max-w-[880px] items-center justify-between gap-5 rounded-2xl border border-borda bg-superficie px-6 py-5 transition duration-200 hover:border-destaque md:px-8"
             >
               <span>
                 <span className="block text-xs font-semibold uppercase tracking-[2.5px] text-destaque">
-                  Oração guiada · Quaresma de São Miguel
+                  15 de agosto a 29 de setembro
                 </span>
                 <span className="mt-1 block font-serif text-[24px] font-semibold leading-tight text-titulo transition-colors group-hover:text-destaque md:text-[28px]">
-                  Rezar a Coroinha de São Miguel
+                  Orações da Quaresma de São Miguel
                 </span>
                 <span className="mt-1 block text-[15px] text-texto-suave">
-                  Os nove coros, passo a passo, no seu ritmo.
+                  Para rezar todos os dias, em português ou em latim.
                 </span>
               </span>
               <span

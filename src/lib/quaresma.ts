@@ -44,6 +44,38 @@ export function situacaoQuaresma(hoje: DataLocal): SituacaoQuaresma {
 }
 
 // ---------------------------------------------------------------------------
+// Lembrete: 3 dias antes do início (12/8), todo ano.
+
+export const LEMBRETE = {
+  dia: 12,
+  mes: 8,
+  titulo: "Quaresma de São Miguel começa em 3 dias",
+  descricao:
+    "Em 15 de agosto começa a Quaresma de São Miguel, que vai até a festa dos Arcanjos, em 29 de setembro. Prepare uma vela abençoada e uma imagem de São Miguel, escolha a penitência que vai oferecer e separe um horário para as orações de cada dia.",
+  caminho: "/quaresma-de-sao-miguel",
+  arquivo: "/lembrete-quaresma-de-sao-miguel.ics",
+} as const;
+
+/**
+ * Link do Google Agenda com o lembrete já preenchido (evento anual de dia
+ * inteiro). O ano inicial é fixo: com a repetição, o calendário mostra as
+ * próximas datas.
+ */
+export function linkGoogleAgenda(url: string): string {
+  const d = String(LEMBRETE.dia).padStart(2, "0");
+  const m = String(LEMBRETE.mes).padStart(2, "0");
+  const prox = String(LEMBRETE.dia + 1).padStart(2, "0");
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: LEMBRETE.titulo,
+    dates: `2026${m}${d}/2026${m}${prox}`,
+    recur: "RRULE:FREQ=YEARLY",
+    details: `${LEMBRETE.descricao}\n\n${url}`,
+  });
+  return `https://calendar.google.com/calendar/render?${params}`;
+}
+
+// ---------------------------------------------------------------------------
 // Orações de base (texto usual no Brasil).
 
 export type Conta = "pai-nosso" | "ave-maria" | "gloria";

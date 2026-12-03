@@ -9,6 +9,10 @@ import { hojeSaoPaulo, type DataLocal } from "@/lib/dados/tempo";
 
 const EVENTO = "angeledei:armazenamento";
 
+/** Onde a Coroinha guarda onde parou e os dias em que foi concluída. */
+export const CHAVE_PROGRESSO = "angeledei:coroinha";
+export const CHAVE_DIAS = "angeledei:coroinha:dias";
+
 function assinar(avisar: () => void) {
   window.addEventListener("storage", avisar);
   window.addEventListener(EVENTO, avisar);

@@ -2,44 +2,17 @@ import { cacheLife, cacheTag } from "next/cache";
 import { festasParaAgenda, type Festa } from "@/lib/dados/festas";
 import { hojeSaoPaulo } from "@/lib/dados/tempo";
 import { ROTULO_TIPO } from "@/lib/festas-regras";
+import {
+  dataIcs,
+  escaparIcs as escapar,
+  FUSO_SAO_PAULO,
+  montarIcs,
+} from "@/lib/ics";
 import { urlAbsoluta } from "@/lib/site";
 
 // /calendario.ics: as datas de "O ano com os anjos" para assinar ou importar
 // (Google Agenda, iPhone, Outlook). Um evento de dia inteiro por data, que
 // se repete todo ano.
-
-/** Escapa texto (RFC 5545, 3.3.11). */
-const escapar = (t: string) =>
-  t
-    .replace(/\\/g, "\\\\")
-    .replace(/;/g, "\\;")
-    .replace(/,/g, "\\,")
-    .replace(/\r?\n/g, "\\n");
-
-/** Dobra linhas em 75 bytes (UTF-8) sem partir caracteres. */
-function dobrar(linha: string): string {
-  const partes: string[] = [];
-  let atual = "";
-  let bytes = 0;
-  for (const ch of linha) {
-    const n = Buffer.byteLength(ch);
-    // Linhas de continuação começam com um espaço (conta como 1 byte).
-    const limite = partes.length === 0 ? 75 : 74;
-    if (bytes + n > limite) {
-      partes.push(atual);
-      atual = "";
-      bytes = 0;
-    }
-    atual += ch;
-    bytes += n;
-  }
-  partes.push(atual);
-  return partes.join("\r\n ");
-}
-
-const dois = (n: number) => String(n).padStart(2, "0");
-const dataIcs = (ano: number, mes: number, dia: number) =>
-  `${ano}${dois(mes)}${dois(dia)}`;
 
 function bissexto(ano: number) {
   return (ano % 4 === 0 && ano % 100 !== 0) || ano % 400 === 0;
@@ -98,20 +71,11 @@ async function gerarIcs(): Promise<string> {
     "X-WR-CALNAME:O ano com os anjos",
     `X-WR-CALDESC:${escapar("Festas dos Santos Anjos, santos e devoções. AngeleDei.")}`,
     "X-WR-TIMEZONE:America/Sao_Paulo",
-    // O Brasil não tem horário de verão desde 2019: UTC−3 o ano todo.
-    "BEGIN:VTIMEZONE",
-    "TZID:America/Sao_Paulo",
-    "BEGIN:STANDARD",
-    "DTSTART:19700101T000000",
-    "TZOFFSETFROM:-0300",
-    "TZOFFSETTO:-0300",
-    "TZNAME:-03",
-    "END:STANDARD",
-    "END:VTIMEZONE",
+    ...FUSO_SAO_PAULO,
     ...festas.flatMap((f) => evento(f, ano, carimbo)),
     "END:VCALENDAR",
   ];
-  return linhas.map(dobrar).join("\r\n") + "\r\n";
+  return montarIcs(linhas);
 }
 
 export async function GET() {

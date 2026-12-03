@@ -9,6 +9,8 @@ import {
   situacaoQuaresma,
 } from "@/lib/quaresma";
 import {
+  CHAVE_DIAS,
+  CHAVE_PROGRESSO,
   gravar,
   lerJson,
   useArmazenado,
@@ -24,9 +26,6 @@ import {
  * Tudo fica no aparelho (localStorage): onde parou e os dias em que a
  * Coroinha foi concluída. Nada vai para o servidor.
  */
-
-const CHAVE_PROGRESSO = "angeledei:coroinha";
-const CHAVE_DIAS = "angeledei:coroinha:dias";
 
 type Modo = "inicio" | "rezando" | "concluida";
 type Progresso = { passo: number; conta: number };

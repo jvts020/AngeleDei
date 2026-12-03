@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import Link from "@/components/ui/Link";
 import { CatequeseLista } from "@/components/home/CatequeseLista";
-import { CorosFaixa } from "@/components/home/CorosFaixa";
+import { QuaresmaDestaque } from "@/components/home/QuaresmaDestaque";
 import { FestasCalendario } from "@/components/home/FestasCalendario";
 import { HeroFigura } from "@/components/home/HeroFigura";
 import { HistoriasDestaque } from "@/components/home/HistoriasDestaque";
@@ -18,7 +18,6 @@ import { Imagem } from "@/components/ui/Imagem";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { RevelarAoRolar } from "@/components/ui/RevelarAoRolar";
 import { catequesesLista } from "@/lib/dados/catequeses";
-import { corosPorHierarquia } from "@/lib/dados/coros";
 import { anoDosAnjos } from "@/lib/dados/festas";
 import { historiasDestaque } from "@/lib/dados/historias";
 import { imagemPorChave } from "@/lib/dados/imagens";
@@ -48,17 +47,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // Home (docs/mockup/Main.dc.html e Mobile.dc.html).
-// Ordem: Hero → Oração do Dia → Histórias → Catequese → Perguntas → Coros →
-// Festas + Newsletter.
+// Ordem: Hero → Oração do Dia → Histórias → Catequese → Perguntas → Quaresma
+// de São Miguel → Festas + Newsletter.
 // Cada seção some se a consulta vier vazia.
 export default async function Home() {
-  const [hero, oracao, historias, licoes, hierarquias, ano, todasPerguntas] =
+  const [hero, oracao, historias, licoes, ano, todasPerguntas] =
     await Promise.all([
       imagemPorChave("hero-home2"),
       oracaoDoDia(),
       historiasDestaque(4),
       catequesesLista(),
-      corosPorHierarquia(),
       anoDosAnjos(),
       perguntasPublicadas(),
     ]);
@@ -142,7 +140,7 @@ export default async function Home() {
           )}
         </div>
       )}
-      {hierarquias.length > 0 && <CorosFaixa hierarquias={hierarquias} />}
+      <QuaresmaDestaque />
 
       {/* Festas + Newsletter: lado a lado no desktop, empilhados no celular. */}
       <section aria-label="Festas e newsletter" className={ESPACO_SECAO}>
