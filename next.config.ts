@@ -38,11 +38,36 @@ const cabecalhosSeguranca = [
   },
 ];
 
+// Domínio próprio: os endereços *.vercel.app de produção redirecionam (308)
+// para ele. Previews de branch (outros hosts *.vercel.app) não entram.
+const DOMINIO = "https://angeledei.blog.br";
+const HOSTS_ANTIGOS = ["santosanjos.vercel.app", "angeledei-omega.vercel.app"];
+// Arquivo de verificação do Search Console: continua respondendo no host
+// antigo durante a migração (fica fora do redirect).
+const VERIFICACAO_GOOGLE = "googlec968673aa2a0471e\\.html";
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   // HSTS a Vercel já envia em todo domínio com HTTPS.
   async headers() {
     return [{ source: "/:path*", headers: cabecalhosSeguranca }];
+  },
+  async redirects() {
+    return HOSTS_ANTIGOS.flatMap((host) => [
+      // Raiz à parte: o parâmetro com regex abaixo não casa com "/".
+      {
+        source: "/",
+        has: [{ type: "host" as const, value: host }],
+        destination: `${DOMINIO}/`,
+        permanent: true,
+      },
+      {
+        source: `/:caminho((?!${VERIFICACAO_GOOGLE}$).+)`,
+        has: [{ type: "host" as const, value: host }],
+        destination: `${DOMINIO}/:caminho`,
+        permanent: true,
+      },
+    ]);
   },
   images: {
     // AVIF primeiro (bem menor que WebP); WebP para navegadores sem AVIF.

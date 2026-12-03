@@ -1,5 +1,5 @@
 // URL pública do site (sitemap, robots, canonical, Open Graph).
-// Em produção, defina NEXT_PUBLIC_SITE_URL na Vercel (ex.: https://angeledei.com.br).
+// Em produção, defina NEXT_PUBLIC_SITE_URL na Vercel (https://angeledei.blog.br).
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
