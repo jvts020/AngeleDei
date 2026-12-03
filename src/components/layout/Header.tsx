@@ -17,6 +17,12 @@ const LINKS = [
   { href: "/oracoes", label: "Orações" },
   { href: "/calendario", label: "Calendário" },
   { href: "/perguntas", label: "Perguntas" },
+  // No desktop aparece só "Quaresma" (para caber numa linha a partir de 1024px).
+  {
+    href: "/quaresma-de-sao-miguel",
+    label: "Quaresma de São Miguel",
+    curto: "Quaresma",
+  },
 ];
 
 function isAtivo(pathname: string, href: string) {
@@ -79,8 +85,10 @@ export function Header() {
 
           <div className="hidden items-center gap-4 lg:flex">
             <nav aria-label="Principal">
-              <ul className="flex flex-wrap gap-7 text-[15px]">
-                {LINKS.map(({ href, label }) => {
+              <ul className="flex flex-wrap gap-5 text-[15px] xl:gap-7">
+                {LINKS.map((link) => {
+                  const { href, label } = link;
+                  const curto = "curto" in link ? link.curto : undefined;
                   const ativo = isAtivo(pathname, href);
                   return (
                     <li key={href}>
@@ -95,7 +103,17 @@ export function Header() {
                             : "text-texto after:scale-x-0"
                         }`}
                       >
-                        {label}
+                        {curto ? (
+                          <>
+                            {curto}
+                            {/* Leitor de tela ouve o nome completo. */}
+                            <span className="sr-only">
+                              {label.slice(curto.length)}
+                            </span>
+                          </>
+                        ) : (
+                          label
+                        )}
                       </Link>
                     </li>
                   );

@@ -57,6 +57,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     { url: urlAbsoluta("/coros"), changeFrequency: "monthly", priority: 0.7 },
     {
+      url: urlAbsoluta("/quaresma-de-sao-miguel"),
+      changeFrequency: "yearly",
+      priority: 0.8,
+    },
+    {
       url: urlAbsoluta("/perguntas"),
       changeFrequency: "monthly",
       priority: 0.8,

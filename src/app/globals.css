@@ -122,6 +122,16 @@ body {
   }
 }
 
+/* Coroinha guiada: cada passo (e cada conta) entra com um fade curto. */
+/* Enquanto reza (data-rezando no <html>), o botão de topo some. */
+[data-rezando] [data-botao-topo] {
+  display: none;
+}
+
+.anim-passo {
+  animation: entrada 360ms ease-out both;
+}
+
 .hero-perspectiva {
   perspective: 1000px;
 }
@@ -202,6 +212,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .anim-entrada,
+  .anim-passo,
   .hero-brilho,
   .hero-reflexo,
   .hero-tilt:hover .hero-reflexo {

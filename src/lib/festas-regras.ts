@@ -21,6 +21,7 @@ export const LINK_INTERNO_RE = /^\/[a-z0-9/_#-]*$/;
 export function rotuloDoLink(link: string): string {
   if (link.startsWith("/historias/")) return "Ler a história";
   if (link.startsWith("/catequese/")) return "Ir para a lição";
-  if (link.startsWith("/oracoes")) return "Rezar agora";
+  if (link.startsWith("/oracoes") || link.startsWith("/quaresma-de-sao-miguel"))
+    return "Rezar agora";
   return "Saiba mais";
 }

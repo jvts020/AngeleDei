@@ -7,6 +7,7 @@ import { RedirecionarHash } from "@/components/oracoes/RedirecionarHash";
 import { Container } from "@/components/ui/Container";
 import { Ornamento } from "@/components/ui/Ornamento";
 import { Busca } from "@/components/ui/Busca";
+import Link from "@/components/ui/Link";
 import { RevelarAoRolar } from "@/components/ui/RevelarAoRolar";
 import { GRUPO_BUSCA, itemBusca, OCULTAR_NA_BUSCA } from "@/lib/busca";
 import {
@@ -137,6 +138,31 @@ export default async function OracoesPage() {
                 </div>
               </section>
             )}
+
+            {/* Destaque: Coroinha guiada (Quaresma de São Miguel). */}
+            <Link
+              {...OCULTAR_NA_BUSCA}
+              href="/quaresma-de-sao-miguel#coroinha"
+              className="group anim-entrada [--i:5] mx-auto mt-6 flex max-w-[880px] items-center justify-between gap-5 rounded-2xl border border-borda bg-superficie px-6 py-5 transition duration-200 hover:border-destaque md:px-8"
+            >
+              <span>
+                <span className="block text-xs font-semibold uppercase tracking-[2.5px] text-destaque">
+                  Oração guiada · Quaresma de São Miguel
+                </span>
+                <span className="mt-1 block font-serif text-[24px] font-semibold leading-tight text-titulo transition-colors group-hover:text-destaque md:text-[28px]">
+                  Rezar a Coroinha de São Miguel
+                </span>
+                <span className="mt-1 block text-[15px] text-texto-suave">
+                  Os nove coros, passo a passo, no seu ritmo.
+                </span>
+              </span>
+              <span
+                aria-hidden="true"
+                className="shrink-0 text-2xl text-destaque transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </Link>
 
             {/* Orações por categoria. */}
             {secoes.map((s) => (

@@ -32,6 +32,7 @@ export function BotaoTopo() {
     <button
       type="button"
       onClick={rolarAoTopo}
+      data-botao-topo=""
       aria-label="Voltar ao topo"
       title="Voltar ao topo"
       aria-hidden={visivel ? undefined : true}
