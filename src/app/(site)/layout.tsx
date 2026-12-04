@@ -5,6 +5,7 @@ import { BottomNav } from "@/components/layout/BottomNav";
 import { FocoAoNavegar } from "@/components/layout/FocoAoNavegar";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { RegistrarApp } from "@/components/layout/RegistrarApp";
 import { TransicaoPagina } from "@/components/layout/TransicaoPagina";
 
 // Layout das páginas públicas: header fixo, rodapé e barra de atalhos.
@@ -33,6 +34,9 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
           hidratação (useEffect), fora do caminho do LCP. Fica neste layout
           (e na 404) para não medir /admin nem /login. */}
       {process.env.NODE_ENV === "production" && <Analytics />}
+      {/* App instalável: service worker só em produção (em dev atrapalharia
+          o recarregamento do código). */}
+      {process.env.NODE_ENV === "production" && <RegistrarApp />}
     </div>
   );
 }

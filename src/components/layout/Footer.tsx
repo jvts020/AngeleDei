@@ -1,6 +1,7 @@
 import Link from "@/components/ui/Link";
 import { Container } from "@/components/ui/Container";
 import { anoAtual } from "@/lib/dados/ano";
+import { BotaoInstalar } from "./BotaoInstalar";
 import { IconeAsas } from "./IconeAsas";
 
 // Rodapé mínimo: uma faixa escura nos dois temas (tokens fixos noite-escuro,
@@ -33,6 +34,7 @@ export async function Footer() {
         </div>
 
         <div className="flex flex-col items-center gap-x-3 md:flex-row md:flex-wrap">
+          <BotaoInstalar />
           <Link
             href="/privacidade"
             className="inline-flex min-h-11 items-center underline decoration-rodape-texto/40 underline-offset-4 transition-colors hover:text-noite-destaque"
