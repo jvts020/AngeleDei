@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter, Literata } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import { AberturaApp } from "@/components/layout/AberturaApp";
 import { CorDoTema } from "@/components/layout/CorDoTema";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -67,6 +68,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           cz-shortcut-listen) injetam atributos no <body> antes da hidratação.
           Vale só para os atributos do próprio <body>, não para os filhos. */}
       <body suppressHydrationWarning className="flex min-h-full flex-col">
+        {/* Abertura animada: só no app instalado (ver globals.css). */}
+        <AberturaApp />
         <ThemeProvider
           attribute="data-theme"
           defaultTheme="dark"
