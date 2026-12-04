@@ -78,7 +78,6 @@ export default async function PerguntaPage({
           caminho: `/perguntas/${p.slug}`,
           pergunta: p.pergunta,
           resposta: markdownParaTexto(p.resposta_md),
-          criado: p.criado_em,
           trilha: [
             { nome: "Início", caminho: "/" },
             { nome: "Perguntas", caminho: "/perguntas" },

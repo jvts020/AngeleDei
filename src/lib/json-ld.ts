@@ -105,12 +105,14 @@ export function jsonLdFaq(itens: { pergunta: string; resposta: string }[]) {
   };
 }
 
-/** /perguntas/[slug]: uma pergunta com a resposta aceita, e a trilha. */
+/**
+ * /perguntas/[slug]: FAQPage com uma pergunta (respostas editoriais, não de
+ * usuários, sem votos) e a trilha.
+ */
 export function jsonLdPergunta(p: {
   caminho: string;
   pergunta: string;
   resposta: string;
-  criado?: string | null;
   trilha: { nome: string; caminho: string }[];
 }): Objeto {
   const url = urlAbsoluta(p.caminho);
@@ -118,25 +120,17 @@ export function jsonLdPergunta(p: {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "QAPage",
+        "@type": "FAQPage",
         "@id": `${url}#pagina`,
         url,
         inLanguage: "pt-BR",
-        mainEntity: {
-          "@type": "Question",
-          name: p.pergunta,
-          text: p.pergunta,
-          answerCount: 1,
-          datePublished: p.criado ?? undefined,
-          author: organizacao(),
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: p.resposta,
-            url,
-            datePublished: p.criado ?? undefined,
-            author: organizacao(),
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: p.pergunta,
+            acceptedAnswer: { "@type": "Answer", text: p.resposta },
           },
-        },
+        ],
       },
       trilha(p.trilha),
     ],
